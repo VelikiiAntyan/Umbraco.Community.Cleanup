@@ -1,0 +1,14 @@
+{
+  "id": "Umbraco.Community.Cleanup",
+  "name": "Umbraco.Community.Cleanup",
+  "version": "1.0.0-beta.1",
+  "allowTelemetry": true,
+  "extensions": [
+    {
+      "name": "Umbraco Community Cleanup Bundle",
+      "alias": "Umbraco.Community.Cleanup.Bundle",
+      "type": "bundle",
+      "js": "/App_Plugins/UmbracoCommunityCleanup/umbraco-community-cleanup.js"
+    }
+  ]
+}

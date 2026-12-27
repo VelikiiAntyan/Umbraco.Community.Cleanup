@@ -1,0 +1,88 @@
+export default {
+  overview: "Overview",
+  overviewIntro: "Each tab lists items that the site does not seem to use. You choose what to remove.",
+  overviewBefore: "Before you delete",
+  overviewBefore1: "Look through the list: the plugin can miss a use.",
+  overviewBefore2: "Take a database backup.",
+  overviewAccess: "Who sees a tab",
+  overviewAccess1:
+    'Users with the Cleanup section and the section named next to the tab in the "Tabs" box. To give a user the Cleanup section, add the "Cleanup" group to them (Users > user > Groups).',
+  overviewCanBeFreed: "%0% can be freed",
+  overviewNumberFailed: "The number could not be loaded.",
+  overviewTabs: "Tabs",
+  overviewNeeds: "needs the %0% section",
+  overviewLists: "What it lists",
+  overviewButton: 'What "%0%" does',
+  overviewCareful: "Be careful",
+  overviewMediaLists1: "Files that no content, media or member used at the last check.",
+  overviewMediaLists2: "Hidden by the filters: files added in the last 30 days, files used only in the recycle bin.",
+  overviewMediaButton: "The files go to the media recycle bin. You can restore them from there.",
+  overviewMediaCareful1: "The plugin does not see files that only code or another app uses.",
+  overviewMediaCareful2:
+    'The same goes for your own database tables, unless you add them to ExtraSources (see the "Settings" box).',
+  overviewPagesLists1: "Pages that are not published and that nothing uses. Pages with a scheduled publish are not listed.",
+  overviewPagesLists2: "Hidden by the filters: pages edited in the last year, pages with published pages below.",
+  overviewPagesButton1:
+    "The page and all pages below it go to the content recycle bin. You can restore them from there.",
+  overviewPagesButton2: "Nothing moves if one of these pages is published, scheduled, in use or kept by the settings.",
+  overviewPagesCareful1: "Someone may still need the draft. Check who edited it last, and when.",
+  overviewPagesCareful2: "The plugin does not see pages that only code or another app uses.",
+  overviewPagesCareful3:
+    'The same goes for your own database tables, unless you add them to ExtraSources (see the "Settings" box).',
+  overviewDictionaryLists1: "Items whose key is not found in the site's code, views or backoffice labels.",
+  overviewDictionaryLists2: "An item with a used item below it is not listed.",
+  overviewDictionaryButton1: "The item and all items below it are deleted for good.",
+  overviewDictionaryButton2: 'To keep a copy, click "Download" first.',
+  overviewDictionaryCareful:
+    "A key can look unused when the code puts it together from parts, or when another app reads it. Check each item.",
+  overviewUnusedPropertiesLists1: "Properties whose alias is not found in the site's code, views, settings or block labels.",
+  overviewUnusedPropertiesLists2: "Hidden by the filters: properties with saved values, properties with a custom editor.",
+  overviewUnusedPropertiesButton1: "The property and all its values are deleted for good.",
+  overviewUnusedPropertiesButton2: "If its type is a composition, the types that use it lose the property too.",
+  overviewUnusedPropertiesCareful1:
+    "A property can look unused when another app or the Delivery API reads it, or when the site builds its ModelsBuilder models at runtime (Umbraco's default).",
+  overviewUnusedPropertiesCareful2: "The tab warns you about the Delivery API and the models.",
+  overviewDataTypesLists: "Data types that no property and no collection uses. Umbraco's default data types are never listed.",
+  overviewDataTypesButton: "The data type is deleted for good. Data types have no recycle bin.",
+  overviewDataTypesCareful: "The plugin does not see data types that only code uses.",
+  overviewAllTabs1: "Every item is checked again just before it is removed. If a use is found, the item stays.",
+  overviewAllTabs2:
+    'Unused media, Unpublished pages and Unused properties rely on the last check of the saved content. Click "Run again" on the tab for a new one. On a large site it takes a few minutes.',
+  overviewSettings: "Settings",
+  overviewSettingsIntro:
+    'Optional, for developers. Paste this next to "Umbraco" in appsettings.json and restart the site. Each setting is a list in [ ]. Every server has its own file: the current values below come from the server that runs this backoffice.',
+  overviewMistakes: (count: number, shown: string) => (count === 1 ? "1 mistake" : `${shown} mistakes`),
+  overviewCurrentValue: "Current value",
+  overviewNotSet: "Not set",
+  overviewOn: "On",
+  overviewOff: "Off",
+  overviewSettingsFailed: "The current values could not be loaded.",
+  overviewUnknownName: "%0%: the plugin has no setting with this name, so it does nothing.",
+  overviewWrongForm: "This is not a list in [ ], or an entry has the wrong form. The wrong part does nothing.",
+  overviewProblemUnknownFormat: '%0%: "Format" can only be "Id" or "Text". The entry is skipped.',
+  overviewProblemColumnNotFound: "%0%: there is no such table or column. The entry is skipped.",
+  overviewProblemDocumentTypeNotFound: "%0%: no document type has this alias.",
+  overviewProblemPagePropertyNotFound: "%0%: no page has a property with this alias.",
+  overviewProblemAssemblyNotFound: "%0%: there is no such DLL.",
+  overviewProblemTabNotFound: "%0%: no tab or group has this name or alias.",
+  overviewProblemTypeNotFound: "%0%: no type has this alias.",
+  overviewProblemPropertyNotFound: "%0%: there is no such property.",
+  overviewUmbracoSetting: "Umbraco's own setting",
+  overviewExtraSources1: "Your own database tables that refer to media or pages, one entry per column:",
+  overviewExtraSources2:
+    'Format "Id": the column holds ids. "Text" (default): it holds text with keys, umb:// links or media file paths.',
+  overviewExtraSources3:
+    'An entry with a mistake, or a table outside the default schema (dbo), is skipped. The warning is on this page and in the log. For media, click "Run again" after the restart.',
+  overviewSkipDocumentTypes:
+    "Aliases of document types whose pages are never listed. Such a page still moves together with a page above it.",
+  overviewKeepPages:
+    "Aliases of properties. A page with a value in one of them is never listed, and neither are the unpublished pages above it. Use it when another system refers to the page, for example a property with the id from that system.",
+  overviewAssemblies:
+    "The only DLLs to search for uses, by name without .dll. When empty, or when none is found: every DLL that references Umbraco, except Umbraco's own.",
+  overviewSkipRules1: "These properties are never listed or removed. No restart needed.",
+  overviewSkipRules2: "SkipTabs: names or aliases of tabs and groups.",
+  overviewSkipRules3: "SkipTypes: aliases of types, for the properties that the type itself defines.",
+  overviewSkipRules4: 'SkipProperties: "alias" (on every type) or "typeAlias.alias".',
+  overviewDisableDelete:
+    "Off by default. When on, Umbraco refuses to move an item that another item refers to, even if that other item is in the recycle bin.",
+};

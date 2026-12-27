@@ -1,0 +1,77 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Umbraco.Community.Cleanup</PackageId>
+    <Product>Umbraco.Community.Cleanup</Product>
+    <Title>Umbraco.Community.Cleanup</Title>
+    <Version>1.0.0-beta.1</Version>
+    <Authors>Anton Olefirenko</Authors>
+    <Copyright>Copyright (c) 2026 Anton Olefirenko</Copyright>
+    <Description>Finds what your Umbraco 17 site no longer uses: media, unpublished pages, dictionary items, properties and data types. You look through the lists in the backoffice and decide what goes.</Description>
+    <PackageTags>umbraco;umbraco-cms;backoffice;cleanup;unused;media;dictionary;data-types</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <!-- Without it the DLL holds the full path of the folder it was built in -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PathMap>$(MSBuildProjectDirectory)=/_</PathMap>
+  </PropertyGroup>
+
+  <!-- Write the Version above into umbraco-package.json, so the backoffice cache-buster and the Packages section follow it -->
+  <Target Name="WriteUmbracoPackageVersion" BeforeTargets="BeforeBuild">
+    <PropertyGroup>
+      <_PackageVersionPattern>"version":\s*"[^"]*"</_PackageVersionPattern>
+      <_PackageVersionText>"version": "$(Version)"</_PackageVersionText>
+      <_ClientManifest>$(MSBuildProjectDirectory)\Client\public\umbraco-package.json</_ClientManifest>
+      <_OutputManifest>$(MSBuildProjectDirectory)\wwwroot\App_Plugins\UmbracoCommunityCleanup\umbraco-package.json</_OutputManifest>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="Exists('$(_ClientManifest)')">
+      <_ClientManifestText>$([System.IO.File]::ReadAllText('$(_ClientManifest)').TrimEnd())</_ClientManifestText>
+      <_ClientManifestNewText>$([System.Text.RegularExpressions.Regex]::Replace('$(_ClientManifestText)', '$(_PackageVersionPattern)', '$(_PackageVersionText)'))</_ClientManifestNewText>
+    </PropertyGroup>
+    <WriteLinesToFile Condition="Exists('$(_ClientManifest)') And '$(_ClientManifestText)' != '$(_ClientManifestNewText)'" File="$(_ClientManifest)" Lines="$([MSBuild]::Escape('$(_ClientManifestNewText)'))" Overwrite="true" />
+
+    <PropertyGroup Condition="Exists('$(_OutputManifest)')">
+      <_OutputManifestText>$([System.IO.File]::ReadAllText('$(_OutputManifest)').TrimEnd())</_OutputManifestText>
+      <_OutputManifestNewText>$([System.Text.RegularExpressions.Regex]::Replace('$(_OutputManifestText)', '$(_PackageVersionPattern)', '$(_PackageVersionText)'))</_OutputManifestNewText>
+    </PropertyGroup>
+    <WriteLinesToFile Condition="Exists('$(_OutputManifest)') And '$(_OutputManifestText)' != '$(_OutputManifestNewText)'" File="$(_OutputManifest)" Lines="$([MSBuild]::Escape('$(_OutputManifestNewText)'))" Overwrite="true" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Api.Common" Version="[17.8.2, 18)" />
+    <PackageReference Include="Umbraco.Cms.Api.Management" Version="[17.8.2, 18)" />
+    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[17.8.2, 18)" />
+
+    <!--
+      The Umbraco packages bring Swashbuckle too. The direct reference keeps its version, and that of Microsoft.OpenApi,
+      the same as at compile time: with another version the Swagger document of the package can fail to appear.
+    -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The client sources are not a part of the package, only the build in wwwroot is -->
+    <Content Remove="Client\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Visual Studio opens a readme.txt in the root of a package after the install -->
+    <None Update="README.txt" Pack="true" PackagePath="readme.txt" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Update="icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

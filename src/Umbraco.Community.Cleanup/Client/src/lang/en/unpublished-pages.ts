@@ -1,0 +1,52 @@
+export default {
+  unpublishedPages: "Unpublished pages",
+  pagesDescription: "Unpublished pages that nothing seems to use. A page moves together with all pages below it.",
+  pagesColumnRootPage: "Root page",
+  pagesColumnState: "State",
+  pagesColumnLastEdited: "Last edited",
+  pagesColumnLastPublished: "Last published",
+  pagesColumnUnpublished: "Unpublished",
+  pagesColumnPagesBelow: "Subpages",
+  pagesStateNeverPublished: "Never published",
+  pagesStateUnpublished: "Published before",
+  pagesFilterRootPage: "Root page",
+  pagesFilterState: "State",
+  pagesFilterLastEditedFrom: "Last edited from",
+  pagesFilterLastEditedTo: "Last edited to",
+  pagesHidePublishedPagesBelow: "Hide pages with published pages below",
+  pagesHasPublishedPagesBelow: "Has published pages below",
+  pagesUnit: (count: number) => (count === 1 ? "page" : "pages"),
+  pagesEmpty: "No unpublished pages found.",
+  pagesEmptyFiltered: "No unpublished pages match the filters.",
+  pagesHiddenEditedLastYear: "pages edited in the last year",
+  pagesHiddenPublishedPagesBelow: "pages with published pages below",
+  pagesShowHidden: "Show these pages",
+  pagesFirstRun: "The check reads all content to find pages that nothing uses. It takes a few minutes.",
+  pagesMoveHeadline: "Move pages to the recycle bin",
+  pagesMoveText: (count: number, shown: string) =>
+    count === 1
+      ? "Move this page to the recycle bin? The pages below it move with it."
+      : `Move these ${shown} pages to the recycle bin? The pages below them move with them.`,
+  pagesNothingToMove: "None of the selected pages can be moved to the recycle bin.",
+  pagesBelowNote: (count: number, shown: string) =>
+    count === 1 ? "1 page below it moves with it." : `${shown} pages below it move with it.`,
+  pagesTrashedOnlyNote: "Used only in the recycle bin. If the item that uses it is restored, its link will be broken.",
+  pagesMovedMessage: (count: number, shown: string) =>
+    count === 1 ? "1 page" : `${shown} pages`,
+  pagesNotMovedHeadline: (count: number, shown: string) =>
+    count === 1 ? "1 page was not moved" : `${shown} pages were not moved`,
+  pagesNotFoundOrNotAllowed: "it was not found, or you have no permission",
+  pagesStatusNotAnalyzed: "no analysis has run yet",
+  pagesStatusSkipped: "its document type is skipped in the settings",
+  pagesStatusPublished: "it is published",
+  pagesStatusHasPublishedPagesBelow: "published pages are below it",
+  pagesStatusPublishedPagesBelowCount: (count: number, shown: string) =>
+    count === 1 ? "1 published page is below it" : `${shown} published pages are below it`,
+  pagesStatusInUse: "it is in use",
+  pagesStatusHasUsedPagesBelow: "a page below it is in use",
+  pagesStatusKept: "the KeepPagesWithValueIn setting keeps it",
+  pagesStatusHasKeptPagesBelow: "the KeepPagesWithValueIn setting keeps a page below it",
+  pagesStatusScheduled: "a publish is scheduled",
+  pagesStatusHasScheduledPagesBelow: "a page below it has a scheduled publish",
+  pagesStatusMoveRefused: "another item refers to it and the DisableDeleteWhenReferenced setting is on",
+};
