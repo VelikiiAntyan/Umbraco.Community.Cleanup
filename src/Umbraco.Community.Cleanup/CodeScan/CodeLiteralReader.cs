@@ -261,6 +261,7 @@ namespace Umbraco.Community.Cleanup.CodeScan
                 texts.Literals.Add(value.ReadUTF16(value.Length));
             }
 
+            AttributeTextFinder.AddFromAssembly(reader, texts.Literals);
             DictionaryKeyStartFinder.AddFromAssembly(peReader, reader, texts.DictionaryKeyStarts);
         }
 

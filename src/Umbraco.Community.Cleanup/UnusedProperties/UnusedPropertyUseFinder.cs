@@ -80,6 +80,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         private const string _keepPagesSettingPrefix = UnpublishedPagesConfiguration.ConfigurationName + ":" + nameof(UnpublishedPagesConfiguration.KeepPagesWithValueIn) + ":";
         private const string _umbracoDataFolder = "umbraco";
         private const string _blockElementTypeKey = "contentElementTypeKey";
+        private const string _blockSettingsTypeKey = "settingsElementTypeKey";
         private const string _blockLabel = "label";
         private const string _collectionColumns = "includeProperties";
         private const string _collectionColumnAlias = "alias";
@@ -263,6 +264,12 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             if (hasElementType && hasLabel && label.ValueKind == JsonValueKind.String)
             {
                 AddLabelUses(elementTypeKey, label.GetString(), schema, labelUses);
+
+                // A label reads the settings of the block as $settings.alias
+                if (element.TryGetProperty(_blockSettingsTypeKey, out JsonElement settingsTypeKey))
+                {
+                    AddLabelUses(settingsTypeKey, label.GetString(), schema, labelUses);
+                }
             }
 
             bool hasColumns = element.TryGetProperty(_collectionColumns, out JsonElement columns);

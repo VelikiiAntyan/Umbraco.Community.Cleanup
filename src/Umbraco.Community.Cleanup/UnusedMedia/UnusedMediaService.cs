@@ -531,6 +531,15 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 useRows.Add(useRow);
             }
 
+            HashSet<(int MediaId, string Source)> sourceUses = _mediaUsageReader.FindExtraSourceUses(scope, finder, cancellationToken);
+            foreach ((int mediaId, string source) in sourceUses)
+            {
+                if (listedIds.Contains(mediaId))
+                {
+                    useRows.Add(new MediaUseRowModel { MediaId = mediaId, Source = source });
+                }
+            }
+
             ILookup<int, MediaUseRowModel> useRowsByMediaId = useRows.ToLookup(x => x.MediaId);
             Dictionary<Guid, MediaUsesItemResponseModel> itemsById = items.ToDictionary(x => x.Id);
 

@@ -30,6 +30,7 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 
 - Razor class library, `net10.0`, with `Nullable` and `ImplicitUsings` on. The client is built into `P/wwwroot/App_Plugins/UmbracoCommunityCleanup/`. The built files and `package-lock.json` are committed, so a build in Visual Studio needs no npm.
 - The solution is `Umbraco.Community.Cleanup.sln` in the root of the repository. It needs Visual Studio 2026 (.NET 10).
+- `tests/Umbraco.Community.Cleanup.Tests` holds the tests of how the plugin finds uses, see "Tests". It is not a part of the package.
 - Package versions are in `P/Umbraco.Community.Cleanup.csproj`. The Umbraco packages have the range `[17.4.0, 18)`, see "NuGet package".
 - Version: one `<Version>` in the csproj. The target `WriteUmbracoPackageVersion` writes it into both `umbraco-package.json` files before each build. The backoffice uses it as the cache buster of the bundle URL, so raise it with every release.
 - Client (`P/Client`): Vite, TypeScript, Lit, `@umbraco-cms/backoffice`, Node 24.13 or newer. `npm run build` builds it, `npm run watch` rebuilds on change.
@@ -154,6 +155,7 @@ Relations and values are both needed: links in rich texts converted from 13 have
 - The file size and the file type are saved by the analysis, because reading them for the list is slow. The size is that of the original files, without the resized copies of the image cache.
 - Folder filter: a folder includes everything below it. The list holds the folders with the most files (`_maxFolderOptions`) and always the chosen one.
 - The list joins the candidates to `umbracoNode` instead of checking `umbracoRelation` per row: that table has no index on `childId` alone.
+- `delete` and `uses` check an item again: the relations, the values saved since the last analysis and the extra tables.
 - `DisableDeleteWhenReferenced`: when on, Umbraco refuses the move while any relation except "relate parent on delete" points to the item, also from the recycle bin. The dialog shows such items under "Will not be moved".
 
 ## Unpublished pages
@@ -184,12 +186,13 @@ How it works:
 Code: `P/UnusedDictionaryItems/`, `P/CodeScan/`, client `P/Client/src/unused-dictionary-items/`.
 
 A key counts as used when one of these holds, case ignored:
-- it is a string literal in a scanned assembly (`CodeLiteralReader`: the metadata of the DLLs, read once per app run);
+- it is a string literal in a scanned assembly, also in an attribute (`CodeLiteralReader`: the metadata of the DLLs, read once per app run);
 - it is a text in double quotes in `Views/**/*.cshtml` outside `@* *@` (`ViewLiteralReader`: read again when a file changes);
 - it starts with a literal of at least 4 characters that ends in `.`, `-` or `_`;
 - it starts with a text that the code joins with something else and passes to a dictionary read (`DictionaryKeyStartFinder`);
-- a backoffice label names it: `#Key`, `{#Key}` or `{umbLocalize: Key}` in names and descriptions of properties, groups and types, and in data type settings. `.` and `_` are the same there, because a site can offer its dictionary items as backoffice terms with `_` for `.`.
+- a backoffice label names it: `#Key`, `{#Key}` or `{umbLocalize: Key}` in names and descriptions of properties, groups and types, in the mandatory and validation messages of properties, and in data type settings. `.` and `_` are the same there, because a site can offer its dictionary items as backoffice terms with `_` for `.`.
 
+- Attributes (`AttributeTextFinder`) are, for example, a validation message or the JSON name of a field. Those of the compiler and of the project file are skipped (`System.Runtime`, `System.Reflection`, `System.Diagnostics`), they hold names from the code.
 - "Found" only means that the same text is somewhere, also in code that never runs. "Not found" is not a proof: a key built from parts without a fixed start, or read by another app, is not seen.
 - A delete takes everything below the item, so a parent is listed only when nothing below it is used.
 - There is no date column: Umbraco stores no dates for dictionary items.
@@ -203,18 +206,18 @@ Code: `P/UnusedProperties/`, `P/CodeScan/`, client `P/Client/src/unused-properti
 One row per property type, on the type that owns it. A property of a composition is one row, and a removal takes it from every type that composes it.
 
 An alias counts as used when it is found in one of these places (`UnusedPropertyUseFinder`), case ignored:
-1. compiled code: an exact string literal of the scanned assemblies;
+1. compiled code: an exact string literal of the scanned assemblies, also in an attribute;
 2. views: a text in double quotes in `Views/**/*.cshtml`;
 3. a string value in a `*.json` file of the app folder, without the web root, Umbraco's data folder and build files;
 4. a value in the settings, without the plugin's own section. An alias in `KeepPagesWithValueIn` is a use;
 5. a whole word in the `.js`, `.json` and `.html` files under `App_Plugins`, without the plugin's own folder;
-6. data type settings: block labels of the element type, collection columns;
+6. data type settings: block labels, for the element type of the block and for the type of its settings (`$settings.alias`), and collection columns;
 7. Umbraco's own property aliases (`Constants.Conventions`), and member properties with "Member can edit".
 
 - A property found nowhere whose data type has an editor UI that is not Umbraco's gets the tag "Custom editor": the editor itself can be the reason for the property. A filter that is on by default hides it.
 - "Has saved values" is "No" by default (decided), so the tab opens with the properties that have no content to lose.
 - The analysis counts per property type the items with a value of their own, and the items with a value inside blocks (`BlockValueCounter`: Block List, Block Grid, Single Block and rich text with blocks, nested blocks too). Empty values, `[]`, `{}` and a true/false property that is off don't count. Only blocks that the layout names count, as in the editor.
-- Models (`UnusedPropertiesSiteCheck`): with ModelsBuilder `InMemoryAuto` a read as `Model.X` is not found, so the removal is off. Source code models name every alias, so nothing of these types is listed. The Delivery API can read a property without its alias. The tab says so in each case.
+- Models (`UnusedPropertiesSiteCheck`): with ModelsBuilder `InMemoryAuto` a read as `Model.X` is not found, so the removal is off. Source code models name every alias, in the getters and in the attribute `ImplementPropertyType`, so nothing of these types is listed. The Delivery API can read a property without its alias. The tab says so in each case.
 - Removal: one save per owning type. Umbraco deletes the values of every version. Values inside blocks stay in the stored JSON, and Umbraco drops them when the item is saved.
 - With `ContentTypeRebuildMode` `Immediate` (Umbraco's default) Umbraco re-indexes every item of the type inside the request, so the tab sends one type per request.
 - Not seen: aliases built at runtime, aliases in content values, other apps and headless front ends, code that reads all properties.
@@ -247,7 +250,22 @@ Section `UmbracoCommunityCleanup` in `appsettings.json`. Each server reads its o
 - `ExtraSources` entries: `Table`, `Column`, `Format`. `Id`: the column holds ids. `Text` or empty: it holds text with keys, UDIs or paths.
 - An entry with a mistake is skipped and named once per app run in the log, and on the Overview.
 
+## Tests
+
+They cover the rules that decide if an item is in use, for all five lists, so that a change can't silently list something in use. Not covered: the client, sorting, filters, permissions.
+
+- Run: `dotnet test` in the root of the repository, or the Test Explorer of Visual Studio. It takes about half a minute and needs no database server.
+- With another Umbraco: `dotnet test -p:UmbracoVersion=17.9.0`. Without it the tests use the lowest version of the plugin.
+- A change of a rule changes its test in the same commit. A new rule gets a test for a use and a test for something that only looks like one. Then break the rule in the code once: the test has to fail.
+- `Site/SiteFolder.cs`: the folder of a made-up site. A test puts views, JSON files and DLLs into it, compiled from the text in the test. While it exists it is the base directory of the app.
+- `Site/UmbracoSite.cs`: a real Umbraco with the plugin on a new SQLite database, started once for all tests that need a database. A test makes its own items and looks only at them. The settings and the site's DLL are given at the start, views can be added later.
+- The tests run one after another, because the base directory is one for the whole process.
+- They run on SQLite only. After a change of a SQL query check it on SQL Server too.
+- Only made-up names and data, the repository is public.
+
 ## After an Umbraco update
+
+Run the tests with the new version first, see "Tests".
 
 Relies on in the server code: core tables read with SQL (`umbracoPropertyData`, `umbracoContentVersion`, `umbracoDocumentVersion`, `umbracoRelation`, `cmsPropertyType` and others), the file size in `umbracoBytes`, the file type in `umbracoExtension`, the lock `Constants.Locks.KeyValues`, the format of links in saved texts (`umb://document/` UDIs, `{localLink:<guid>}`), the name of the service `IEnvironmentPermissions` and of its permissions. Check:
 - every tab opens, "Run again" ends without an error;
@@ -307,7 +325,7 @@ Result, for each list: how many items were checked, which are used and where, an
 - Nothing of a private site goes into the repository or the package: names, addresses, emails, data, local paths.
 - `PathMap` in the csproj: without it the DLL holds the full path of the folder it was built in.
 - Lowest version 17.4.0 (decided). On 17.3 nobody can sign in to the backoffice while the plugin is installed: there `configureClient` ends the session at once ("Your session has timed out"), fixed in 17.4.0. 17.0 to 17.2 also miss `configureClient` and `umbInfoModal` in the client, 17.0 and 17.1 `FilterAuthorizedAccessAsync` on the server.
-- The plugin is built against the lowest version, so a newer API does not compile: the range in the csproj and `@umbraco-cms/backoffice` in `P/Client/package.json`, without `^`. Change both together. A build does not show everything, the bug of 17.3 for one: sign in and open every tab on a running site with that version.
+- The plugin is built against the lowest version, so a newer API does not compile: the range in the csproj and `@umbraco-cms/backoffice` in `P/Client/package.json`, without `^`. Change both together, and `UmbracoVersion` in the csproj of the tests. A build does not show everything, the bug of 17.3 for one: sign in and open every tab on a running site with that version.
 - On an older 17 NuGet gives no error: it raises the packages that the plugin names and leaves the others (`Umbraco.Cms`, the database packages) as they are. `Umbraco.Cms.StaticAssets` is named for that reason, without it the old client meets the new server and the lists stay empty. `Umbraco.Cms` is not named, it would bring every database package and ImageSharp to each site.
 - Umbraco 18 has no `OperationIdHandler` (`P/Composers/UmbracoCommunityCleanupApiComposer.cs`), so it needs a build of its own.
 
