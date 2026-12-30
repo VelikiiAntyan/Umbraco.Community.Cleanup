@@ -108,12 +108,12 @@ const s = {
   overviewDictionaryButton1: "The item and all items below it are deleted for good.",
   overviewDictionaryButton2: 'To keep a copy, click "Download" first.',
   overviewDictionaryCareful: "A key can look unused when the code puts it together from parts, or when another app reads it. Check each item.",
-  overviewUnusedPropertiesLists1: "Properties whose alias is not found in the site's code, views, settings or block labels.",
+  overviewUnusedPropertiesLists1: "Properties whose alias or model name is not found in the site's code, views, settings or block labels.",
   overviewUnusedPropertiesLists2: "Hidden by the filters: properties with saved values, properties with a custom editor.",
   overviewUnusedPropertiesButton1: "The property and all its values are deleted for good.",
   overviewUnusedPropertiesButton2: "If its type is a composition, the types that use it lose the property too.",
-  overviewUnusedPropertiesCareful1: "A property can look unused when another app or the Delivery API reads it, or when the site builds its ModelsBuilder models at runtime (Umbraco's default).",
-  overviewUnusedPropertiesCareful2: "The tab warns you about the Delivery API and the models.",
+  overviewUnusedPropertiesCareful1: "A property can look unused when another app or the Delivery API reads it, or when the code reads a whole page at once, for example to send it as JSON.",
+  overviewUnusedPropertiesCareful2: "The tab warns you when the Delivery API is on or the site has ModelsBuilder models.",
   overviewDataTypesLists: "Data types that no property and no collection uses. Umbraco's default data types are never listed.",
   overviewDataTypesButton: "The data type is deleted for good. Data types have no recycle bin.",
   overviewDataTypesCareful: "The plugin does not see data types that only code uses.",
@@ -143,7 +143,7 @@ const s = {
   overviewExtraSources3: 'An entry with a mistake, or a table outside the default schema (dbo), is skipped. The warning is on this page and in the log. For media, click "Run again" after the restart.',
   overviewSkipDocumentTypes: "Aliases of document types whose pages are never listed. Such a page still moves together with a page above it.",
   overviewKeepPages: "Aliases of properties. A page with a value in one of them is never listed, and neither are the unpublished pages above it. Use it when another system refers to the page, for example a property with the id from that system.",
-  overviewAssemblies: "The only DLLs to search for uses, by name without .dll. When empty, or when none is found: every DLL that references Umbraco, except Umbraco's own.",
+  overviewAssemblies: "The only DLLs to search for uses, by name without .dll. DLLs that use ModelsBuilder models are always searched. When empty, or when none is found: every DLL that references Umbraco, except Umbraco's own.",
   overviewSkipRules1: "These properties are never listed or removed. No restart needed.",
   overviewSkipRules2: "SkipTabs: names or aliases of tabs and groups.",
   overviewSkipRules3: "SkipTypes: aliases of types, for the properties that the type itself defines.",
@@ -151,7 +151,7 @@ const s = {
   overviewDisableDelete: "Off by default. When on, Umbraco refuses to move an item that another item refers to, even if that other item is in the recycle bin."
 }, n = {
   unusedProperties: "Unused properties",
-  propertiesDescription: "Properties that no code, view or setting names. Remove deletes their values too, for good, so check each one first.",
+  propertiesDescription: "Properties that no code, view or setting names. Remove is final, so check each one first.",
   propertiesColumnKind: "Kind",
   propertiesColumnTabGroup: "Tab / group",
   propertiesColumnDataType: "Data type",
@@ -173,13 +173,11 @@ const s = {
   propertiesUnit: (e) => e === 1 ? "property" : "properties",
   propertiesEmpty: "No unused properties found.",
   propertiesEmptyFiltered: "No unused properties match the filters.",
-  propertiesEmptySourceCodeModels: "No unused properties found. The ModelsBuilder models in the site's code name every property alias, so the properties of types that have models are never listed.",
   propertiesHiddenWithValues: "properties with saved values",
   propertiesHiddenCustomEditor: "properties with a custom editor",
   propertiesShowHidden: "Show these properties",
   propertiesFirstRun: "The check counts the saved values of every property. It takes a few minutes.",
-  propertiesInMemoryModelsNotice: "This site builds its ModelsBuilder models at runtime (InMemoryAuto). A property that a view reads as Model.PropertyName is not found, so a property in use can be listed. Remove is turned off.",
-  propertiesSourceCodeModelsNotice: "This site has ModelsBuilder models in its code. The models name every property alias, so the properties of types that have models are not listed.",
+  propertiesModelsNotice: "Code that reads a whole page at once, for example to send it as JSON, is not seen here. Check each property before you remove it.",
   propertiesDeliveryApiNotice: "The Delivery API is on. A headless front end can read any property without its alias appearing in the site's code. Check each property before you remove it.",
   propertiesForbiddenNotice: "This site forbids changes to some types (Environment Permissions). Properties of these kinds can't be removed: %0%.",
   propertiesRemoveHeadline: "Remove properties",
@@ -380,4 +378,4 @@ const s = {
 export {
   h as default
 };
-//# sourceMappingURL=en-DG6Z7Bzs.js.map
+//# sourceMappingURL=en-AvtxS0et.js.map

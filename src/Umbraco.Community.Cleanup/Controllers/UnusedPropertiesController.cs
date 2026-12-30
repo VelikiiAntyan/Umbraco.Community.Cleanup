@@ -140,7 +140,7 @@ namespace Umbraco.Community.Cleanup.Controllers
         public async Task<IActionResult> DeleteUnusedProperties(DeleteUnusedPropertiesRequestModel request)
         {
             bool hasTooManyIds = request.Ids.Count > _maxDeleteIds;
-            if (hasTooManyIds || _unusedPropertiesSiteCheck.HasInMemoryModels())
+            if (hasTooManyIds)
             {
                 return BadRequest();
             }
@@ -164,8 +164,7 @@ namespace Umbraco.Community.Cleanup.Controllers
         private UnusedPropertiesAnalysisResponseModel GetAnalysisStatus()
         {
             UnusedPropertiesAnalysisResponseModel status = _unusedPropertiesAnalysisService.GetStatus();
-            status.HasInMemoryModels = _unusedPropertiesSiteCheck.HasInMemoryModels();
-            status.HasSourceCodeModels = _unusedPropertiesSiteCheck.HasSourceCodeModels();
+            status.HasModels = _unusedPropertiesSiteCheck.HasModels();
             status.IsDeliveryApiEnabled = _unusedPropertiesSiteCheck.IsDeliveryApiEnabled();
             status.ForbiddenKinds = _unusedPropertiesService.GetForbiddenKinds();
             status.History = _analysisHistoryService.GetState(UnusedPropertiesAnalysisService.AnalysisName);

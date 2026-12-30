@@ -1,6 +1,6 @@
 export default {
   unusedProperties: "Unused properties",
-  propertiesDescription: "Properties that no code, view or setting names. Remove deletes their values too, for good, so check each one first.",
+  propertiesDescription: "Properties that no code, view or setting names. Remove is final, so check each one first.",
   propertiesColumnKind: "Kind",
   propertiesColumnTabGroup: "Tab / group",
   propertiesColumnDataType: "Data type",
@@ -24,16 +24,12 @@ export default {
   propertiesUnit: (count: number) => (count === 1 ? "property" : "properties"),
   propertiesEmpty: "No unused properties found.",
   propertiesEmptyFiltered: "No unused properties match the filters.",
-  propertiesEmptySourceCodeModels: 
-    "No unused properties found. The ModelsBuilder models in the site's code name every property alias, so the properties of types that have models are never listed.",
   propertiesHiddenWithValues: "properties with saved values",
   propertiesHiddenCustomEditor: "properties with a custom editor",
   propertiesShowHidden: "Show these properties",
   propertiesFirstRun: "The check counts the saved values of every property. It takes a few minutes.",
-  propertiesInMemoryModelsNotice:
-    "This site builds its ModelsBuilder models at runtime (InMemoryAuto). A property that a view reads as Model.PropertyName is not found, so a property in use can be listed. Remove is turned off.",
-  propertiesSourceCodeModelsNotice:
-    "This site has ModelsBuilder models in its code. The models name every property alias, so the properties of types that have models are not listed.",
+  propertiesModelsNotice:
+    "Code that reads a whole page at once, for example to send it as JSON, is not seen here. Check each property before you remove it.",
   propertiesDeliveryApiNotice:
     "The Delivery API is on. A headless front end can read any property without its alias appearing in the site's code. Check each property before you remove it.",
   propertiesForbiddenNotice:

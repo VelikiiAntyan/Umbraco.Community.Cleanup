@@ -13,7 +13,7 @@ A backoffice section "Cleanup" with an Overview and five tabs. Each tab lists it
 | Unused media | files that no reference, saved value or extra table uses | to the media recycle bin | Media |
 | Unpublished pages | pages that are not published and that nothing outside the recycle bin uses | to the content recycle bin, with all pages below | Content |
 | Unused dictionary items | items whose key is not in the site's code, views or backoffice labels | for good | Translation |
-| Unused properties | property types whose alias is not in code, views, settings, labels or `App_Plugins` | for good, with all values | Settings |
+| Unused properties | property types whose alias or model name is not in code, views, settings, labels or `App_Plugins` | for good, with all values | Settings |
 | Unused data types | data types that no property and no collection uses | for good | Settings |
 
 Rules of the plugin (decided):
@@ -97,7 +97,7 @@ Every tab extends `CleanupListWorkspaceBase` (`P/Client/src/components/list-work
 ### Table
 - `P/Client/src/components/table.element.ts` extends `umb-table` and relies on its inner markup.
 - With the side menu open every table fits without a sideways scroll on a 1,920 px screen and in a window of 1,536 px, a laptop with 125% scaling (decided). Unpublished pages uses all the room in both, so a new column needs narrower others.
-- Laptop widths: a container query on the box of the table (`narrowTable` in `list-workspace-base.ts`, up to 1,500 px) sets smaller cell paddings and lets the headers break into lines. Unpublished pages and Unused properties also have narrower columns there: the widths are CSS variables in the styles of the tab. Unused properties needs them only with the two columns of the values.
+- Laptop widths: a container query on the box of the table (`narrowTable` in `list-workspace-base.ts`, up to 1,500 px) sets smaller cell paddings and lets the headers break into lines. Unpublished pages and Unused properties also have narrower columns there: the widths are CSS variables in the styles of the tab. With them Unused properties fits in 1,280 px too, a laptop with 150% scaling, but not with the two columns of the values.
 - The box of the table is a size container, so a table that is too wide scrolls inside it. Without that it pushes the whole page out of the window: after the side menu was resized, Umbraco's split panel grows with its content. To see that state, set `umb-split-panel-position` in the localStorage to `15.625%`, use a window of 1,536 or 1,280 px and reload.
 - `umb-table` has the automatic table layout. A fixed column needs a `width` and a `div` with the same `min-width` in the cell, otherwise the columns move on every page change.
 - The table has no vertical scroll of its own, the page scrolls (decided). `overflow-x: auto` with `overflow-y: clip` lets the header stick to the page.
@@ -187,7 +187,7 @@ Code: `P/UnusedDictionaryItems/`, `P/CodeScan/`, client `P/Client/src/unused-dic
 
 A key counts as used when one of these holds, case ignored:
 - it is a string literal in a scanned assembly, also in an attribute (`CodeLiteralReader`: the metadata of the DLLs, read once per app run);
-- it is a text in double quotes in `Views/**/*.cshtml` outside `@* *@` (`ViewLiteralReader`: read again when a file changes);
+- it is a text in double quotes in a `*.cshtml` file outside `@* *@` (`ViewLiteralReader`: every folder of the site without the web root, `bin`, `obj`, `umbraco` and `node_modules`, read again when a file changes);
 - it starts with a literal of at least 4 characters that ends in `.`, `-` or `_`;
 - it starts with a text that the code joins with something else and passes to a dictionary read (`DictionaryKeyStartFinder`);
 - a backoffice label names it: `#Key`, `{#Key}` or `{umbLocalize: Key}` in names and descriptions of properties, groups and types, in the mandatory and validation messages of properties, and in data type settings. `.` and `_` are the same there, because a site can offer its dictionary items as backoffice terms with `_` for `.`.
@@ -207,17 +207,24 @@ One row per property type, on the type that owns it. A property of a composition
 
 An alias counts as used when it is found in one of these places (`UnusedPropertyUseFinder`), case ignored:
 1. compiled code: an exact string literal of the scanned assemblies, also in an attribute;
-2. views: a text in double quotes in `Views/**/*.cshtml`;
+2. views: a text in double quotes in a `*.cshtml` file, as for the dictionary items;
 3. a string value in a `*.json` file of the app folder, without the web root, Umbraco's data folder and build files;
 4. a value in the settings, without the plugin's own section. An alias in `KeepPagesWithValueIn` is a use;
 5. a whole word in the `.js`, `.json` and `.html` files under `App_Plugins`, without the plugin's own folder;
 6. data type settings: block labels, for the element type of the block and for the type of its settings (`$settings.alias`), and collection columns;
-7. Umbraco's own property aliases (`Constants.Conventions`), and member properties with "Member can edit".
+7. Umbraco's own property aliases (`Constants.Conventions`), and member properties with "Member can edit";
+8. on a site with models: something reads the property by its name in the model, see "Models" below.
 
 - A property found nowhere whose data type has an editor UI that is not Umbraco's gets the tag "Custom editor": the editor itself can be the reason for the property. A filter that is on by default hides it.
 - "Has saved values" is "No" by default (decided), so the tab opens with the properties that have no content to lose.
 - The analysis counts per property type the items with a value of their own, and the items with a value inside blocks (`BlockValueCounter`: Block List, Block Grid, Single Block and rich text with blocks, nested blocks too). Empty values, `[]`, `{}` and a true/false property that is off don't count. Only blocks that the layout names count, as in the editor.
-- Models (`UnusedPropertiesSiteCheck`): with ModelsBuilder `InMemoryAuto` a read as `Model.X` is not found, so the removal is off. Source code models name every alias, in the getters and in the attribute `ImplementPropertyType`, so nothing of these types is listed. The Delivery API can read a property without its alias. The tab says so in each case.
+- Models: a site has them when Umbraco builds them in memory or when a DLL holds generated ones (`UnusedPropertiesSiteCheck`). The setting `ModelsMode` does not tell it: in production Umbraco requires `Nothing`, also with compiled models.
+  - The name in the model is made from the alias with Umbraco's own method (`UmbracoServices.GetClrName`). A compiled model can have an older name, so the names in the DLL count too, and `Get` + name, the static method of a composition.
+  - Views: the name as a whole word, in its exact case, outside `@* *@`. That is more than a real read, for example a word in a text counts too, but a property in use must not be listed.
+  - Code: a call of a getter or a method with that name, also in an expression (`MethodCodeReader`), a text with the name (`nameof`, `dynamic`), or a property with that name in a class of the site, because a mapper such as AutoMapper fills it without naming it. The type is not compared: a name that two models share counts for both.
+  - Generated code is not a use (`GeneratedModelReader`): it is known by `[GeneratedCode("Umbraco.ModelsBuilder…")]` on each member. The part of a partial class that a developer wrote has no such attribute, so what it reads counts.
+  - These rules apply to the DLLs with models, those with an interface of a model, and every DLL that references one of them, also when it does not reference Umbraco or when `CodeScan:Assemblies` leaves it out. When the code of such a DLL can't be read, every property of the models counts as used and the log has a warning.
+- Warnings: on a site with models the tab and the dialog say that code which reads a whole page at once is not seen. It can't be found reliably: the code names no property, and often not the type either. The Delivery API can read a property without its alias, the tab says so when it is on.
 - Removal: one save per owning type. Umbraco deletes the values of every version. Values inside blocks stay in the stored JSON, and Umbraco drops them when the item is saved.
 - With `ContentTypeRebuildMode` `Immediate` (Umbraco's default) Umbraco re-indexes every item of the type inside the request, so the tab sends one type per request.
 - Not seen: aliases built at runtime, aliases in content values, other apps and headless front ends, code that reads all properties.
@@ -242,7 +249,7 @@ Section `UmbracoCommunityCleanup` in `appsettings.json`. Each server reads its o
 | `UnpublishedPages:ExtraSources` | the same for pages |
 | `UnpublishedPages:SkipDocumentTypes` | types whose pages are never listed |
 | `UnpublishedPages:KeepPagesWithValueIn` | a page with a value in one of these properties stays |
-| `CodeScan:Assemblies` | the only DLLs to scan; empty: every DLL that references Umbraco, without Umbraco's own |
+| `CodeScan:Assemblies` | the only DLLs to scan; empty: every DLL that references Umbraco, without Umbraco's own. DLLs that can read ModelsBuilder models are always scanned |
 | `UnusedProperties:SkipTabs` | tabs and groups whose properties are never listed |
 | `UnusedProperties:SkipTypes` | the same for the properties that a type owns |
 | `UnusedProperties:SkipProperties` | `alias` or `typeAlias.alias` |
@@ -258,6 +265,7 @@ They cover the rules that decide if an item is in use, for all five lists, so th
 - With another Umbraco: `dotnet test -p:UmbracoVersion=17.9.0`. Without it the tests use the lowest version of the plugin.
 - A change of a rule changes its test in the same commit. A new rule gets a test for a use and a test for something that only looks like one. Then break the rule in the code once: the test has to fail.
 - `Site/SiteFolder.cs`: the folder of a made-up site. A test puts views, JSON files and DLLs into it, compiled from the text in the test. While it exists it is the base directory of the app.
+- `Site/SiteModels.cs`: ModelsBuilder models of made-up types, written by the generator of Umbraco, so a change of its output shows up in the tests.
 - `Site/UmbracoSite.cs`: a real Umbraco with the plugin on a new SQLite database, started once for all tests that need a database. A test makes its own items and looks only at them. The settings and the site's DLL are given at the start, views can be added later.
 - The tests run one after another, because the base directory is one for the whole process.
 - They run on SQLite only. After a change of a SQL query check it on SQL Server too.
@@ -285,7 +293,7 @@ When 17.11.0 is the lowest version, remove the `element` line in the tab manifes
 
 ## Test sites
 
-- A new empty site with SQLite: `dotnet new umbraco --development-database-type SQLite` in a folder outside the repository, with a reference to the project of the plugin. Add the admin to the user group "Cleanup" and start the site with `Umbraco__CMS__ModelsBuilder__ModelsMode=Nothing`, otherwise the removal of properties answers 400.
+- A new empty site with SQLite: `dotnet new umbraco --development-database-type SQLite` in a folder outside the repository, with a reference to the project of the plugin. Add the admin to the user group "Cleanup".
 - A fresh install on a database that already has the plugin: stop the site, drop the `cleanup*` tables, delete the `umbracoKeyValue` rows with `Umbraco.Community.Cleanup` in the key, start it. The first analyses run by themselves.
 
 ## Screenshots
@@ -345,5 +353,6 @@ A version on nuget.org can't be replaced, only hidden, so the checks of "NuGet p
 - The filter options send the users' emails to the browser. This is a decision: the plugin is made for admins.
 - Pages: `SkipDocumentTypes` is checked only for the page itself. A page of a skipped type below another page moves with it. The Overview says so.
 - Dictionary: a key that starts like the keys that the code builds counts as used, for example `SearchTitle` when the code reads `"Search" + name`.
+- Properties: after a removal from several types the type editor of Umbraco can still show a removed property of the last type, until a type is saved or its cache expires. The database is right, and a save does not bring the property back. Two quick saves over Umbraco's own API do the same (17.9.0): something loads the types while the next save is running.
 - SQLite: a move can fail when something else writes to the database during it. Umbraco takes the write lock late in the transaction (`ContentEditingServiceBase.HandleDeletionAsync`), SQLite then refuses it (error 517). Umbraco 17 and 18 try again for about 5 minutes, then the item gets "it failed" and the next one goes on.
 - Speed of Unpublished pages: every page click, sort and filter reads the hidden pages again, and the filter options read them a second time.

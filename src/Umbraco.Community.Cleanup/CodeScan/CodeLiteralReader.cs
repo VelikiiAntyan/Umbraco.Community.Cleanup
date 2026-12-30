@@ -13,6 +13,12 @@ namespace Umbraco.Community.Cleanup.CodeScan
 
         IReadOnlySet<string> GetDictionaryKeyStarts();
 
+        // The names in the generated models of the site by alias, empty when no DLL has such models
+        IReadOnlyDictionary<string, HashSet<string>> GetModelNames();
+
+        // The names of the properties that the code reads or declares outside the generated models. Only of the DLLs that can read a model
+        IReadOnlySet<string> GetPropertyNames();
+
         IReadOnlyList<string> GetAssemblyNames();
     }
 
@@ -21,11 +27,14 @@ namespace Umbraco.Community.Cleanup.CodeScan
         private const string _umbracoCompany = "Umbraco HQ";
         private const string _assembliesSetting = CodeScanConfiguration.ConfigurationName + ":" + nameof(CodeScanConfiguration.Assemblies);
         private const string _assemblyCompanyAttribute = "AssemblyCompanyAttribute";
+        private const string _getterPrefix = "get_";
+        private const string _staticGetterPrefix = "Get";
 
         private readonly CodeScanConfiguration _configuration;
         private readonly ILogger<CodeLiteralReader> _logger;
         private readonly Lazy<CodeTextsModel> _texts;
         private readonly Lazy<List<AssemblyFileModel>> _assemblyFiles;
+        private readonly Lazy<Dictionary<string, HashSet<string>>> _modelNames;
 
         public CodeLiteralReader(IOptions<CodeScanConfiguration> configuration, ILogger<CodeLiteralReader> logger)
         {
@@ -33,6 +42,7 @@ namespace Umbraco.Community.Cleanup.CodeScan
             _logger = logger;
             _texts = new Lazy<CodeTextsModel>(ReadTexts, LazyThreadSafetyMode.ExecutionAndPublication);
             _assemblyFiles = new Lazy<List<AssemblyFileModel>>(ReadAssemblyFiles, LazyThreadSafetyMode.ExecutionAndPublication);
+            _modelNames = new Lazy<Dictionary<string, HashSet<string>>>(JoinModelNames, LazyThreadSafetyMode.ExecutionAndPublication);
         }
 
         public IReadOnlySet<string> GetLiterals()
@@ -43,6 +53,16 @@ namespace Umbraco.Community.Cleanup.CodeScan
         public IReadOnlySet<string> GetDictionaryKeyStarts()
         {
             return _texts.Value.DictionaryKeyStarts;
+        }
+
+        public IReadOnlyDictionary<string, HashSet<string>> GetModelNames()
+        {
+            return _modelNames.Value;
+        }
+
+        public IReadOnlySet<string> GetPropertyNames()
+        {
+            return _texts.Value.PropertyNames;
         }
 
         public IReadOnlyList<string> GetAssemblyNames()
@@ -59,14 +79,17 @@ namespace Umbraco.Community.Cleanup.CodeScan
             var stopwatch = Stopwatch.StartNew();
 
             List<AssemblyFileModel> assemblies = _assemblyFiles.Value;
-            List<AssemblyFileModel> scannedAssemblies = SelectAssemblies(assemblies);
+            List<AssemblyFileModel> modelAssemblies = SelectModelAssemblies(assemblies);
+            List<AssemblyFileModel> scannedAssemblies = SelectAssemblies(assemblies)
+                .Union(modelAssemblies)
+                .ToList();
 
             var texts = new CodeTextsModel();
             foreach (AssemblyFileModel assembly in scannedAssemblies)
             {
                 try
                 {
-                    AddTexts(assembly.Path, texts);
+                    AddTexts(assembly, modelAssemblies.Contains(assembly), texts);
                 }
                 catch (Exception ex)
                 {
@@ -140,44 +163,53 @@ namespace Umbraco.Community.Cleanup.CodeScan
             {
                 Name = reader.GetString(definition.Name),
                 Path = path,
-                Company = GetCompany(reader, definition),
-                References = references
+                Company = AttributeReader.GetText(reader, definition.GetCustomAttributes(), _assemblyCompanyAttribute),
+                References = references,
+                Models = GeneratedModelReader.Read(reader)
             };
 
             return assembly;
         }
 
-        private static string? GetCompany(MetadataReader reader, AssemblyDefinition definition)
+        private Dictionary<string, HashSet<string>> JoinModelNames()
         {
-            foreach (CustomAttributeHandle handle in definition.GetCustomAttributes())
+            Dictionary<string, HashSet<string>> namesByAlias = _assemblyFiles.Value
+                .Where(x => x.Models != null)
+                .SelectMany(x => x.Models!.NamesByAlias)
+                .GroupBy(x => x.Key, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(x => x.Key, x => x.SelectMany(y => y.Value).ToHashSet(), StringComparer.OrdinalIgnoreCase);
+
+            return namesByAlias;
+        }
+
+        // The DLLs that can read a generated model: those that hold models or an interface of a model, and every DLL that references one of them.
+        // Such a DLL does not have to reference Umbraco, and without it a property in use would look unused, so the setting does not leave it out
+        private static List<AssemblyFileModel> SelectModelAssemblies(List<AssemblyFileModel> assemblies)
+        {
+            List<GeneratedModels> models = assemblies
+                .Where(x => x.Models != null)
+                .Select(x => x.Models!)
+                .ToList();
+
+            var selectedAssemblies = new HashSet<AssemblyFileModel>();
+            List<AssemblyFileModel> newAssemblies = assemblies
+                .Where(x => x.Models != null || models.Any(y => y.InterfaceAssemblies.Contains(x.Name)))
+                .Where(x => IsUmbracoAssembly(x) == false)
+                .ToList();
+
+            while (newAssemblies.Count > 0)
             {
-                CustomAttribute attribute = reader.GetCustomAttribute(handle);
-                if (attribute.Constructor.Kind != HandleKind.MemberReference)
-                {
-                    continue;
-                }
+                selectedAssemblies.UnionWith(newAssemblies);
+                HashSet<string> newNames = newAssemblies
+                    .Select(x => x.Name)
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-                MemberReference constructor = reader.GetMemberReference((MemberReferenceHandle)attribute.Constructor);
-                if (constructor.Parent.Kind != HandleKind.TypeReference)
-                {
-                    continue;
-                }
-
-                TypeReference type = reader.GetTypeReference((TypeReferenceHandle)constructor.Parent);
-                string typeName = reader.GetString(type.Name);
-                if (typeName != _assemblyCompanyAttribute)
-                {
-                    continue;
-                }
-
-                BlobReader value = reader.GetBlobReader(attribute.Value);
-                value.ReadUInt16();
-                string? company = value.ReadSerializedString();
-
-                return company;
+                newAssemblies = assemblies
+                    .Where(x => selectedAssemblies.Contains(x) == false && x.References.Any(newNames.Contains))
+                    .ToList();
             }
 
-            return null;
+            return selectedAssemblies.ToList();
         }
 
         private List<AssemblyFileModel> SelectAssemblies(List<AssemblyFileModel> assemblies)
@@ -235,24 +267,36 @@ namespace Umbraco.Community.Cleanup.CodeScan
             return string.Equals(assembly.Company, _umbracoCompany, StringComparison.OrdinalIgnoreCase);
         }
 
-        private static void AddTexts(string path, CodeTextsModel texts)
+        private void AddTexts(AssemblyFileModel assembly, bool canReadModels, CodeTextsModel texts)
         {
-            using FileStream stream = File.OpenRead(path);
+            using FileStream stream = File.OpenRead(assembly.Path);
             using var peReader = new PEReader(stream);
             MetadataReader reader = peReader.GetMetadataReader();
 
-            UserStringHandle userString = MetadataTokens.UserStringHandle(1);
-            while (userString.IsNil == false)
+            if (canReadModels)
             {
-                texts.Literals.Add(reader.GetUserString(userString));
-                userString = reader.GetNextHandle(userString);
+                try
+                {
+                    AddMethodTexts(peReader, reader, assembly.Models, texts);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "Could not read the code of {assembly}, so every property of the generated models counts as used", assembly.Name);
+                    AddUserStrings(reader, texts.Literals);
+                    texts.Literals.UnionWith(_modelNames.Value.Keys);
+                }
+            }
+            else
+            {
+                AddUserStrings(reader, texts.Literals);
             }
 
             int constantCount = reader.GetTableRowCount(TableIndex.Constant);
             for (int row = 1; row <= constantCount; row++)
             {
                 Constant constant = reader.GetConstant(MetadataTokens.ConstantHandle(row));
-                if (constant.TypeCode != ConstantTypeCode.String)
+                bool isOfModel = assembly.Models?.Members.Contains(constant.Parent) == true;
+                if (constant.TypeCode != ConstantTypeCode.String || isOfModel)
                 {
                     continue;
                 }
@@ -261,8 +305,58 @@ namespace Umbraco.Community.Cleanup.CodeScan
                 texts.Literals.Add(value.ReadUTF16(value.Length));
             }
 
-            AttributeTextFinder.AddFromAssembly(reader, texts.Literals);
+            AttributeTextFinder.AddFromAssembly(reader, assembly.Models, texts.Literals);
             DictionaryKeyStartFinder.AddFromAssembly(peReader, reader, texts.DictionaryKeyStarts);
+        }
+
+        private static void AddUserStrings(MetadataReader reader, HashSet<string> literals)
+        {
+            UserStringHandle userString = MetadataTokens.UserStringHandle(1);
+            while (userString.IsNil == false)
+            {
+                literals.Add(reader.GetUserString(userString));
+                userString = reader.GetNextHandle(userString);
+            }
+        }
+
+        private static void AddMethodTexts(PEReader peReader, MetadataReader reader, GeneratedModels? models, CodeTextsModel texts)
+        {
+            foreach (MethodDefinitionHandle handle in reader.MethodDefinitions)
+            {
+                if (models?.Members.Contains(handle) == true)
+                {
+                    continue;
+                }
+
+                foreach (MethodCodeItem item in MethodCodeReader.Read(peReader, reader, handle))
+                {
+                    if (item.Text != null)
+                    {
+                        texts.Literals.Add(item.Text);
+                        continue;
+                    }
+
+                    string methodName = MethodCodeReader.GetMethodName(reader, item.Method).Split('.', 2)[1];
+                    if (methodName.StartsWith(_getterPrefix, StringComparison.Ordinal))
+                    {
+                        texts.PropertyNames.Add(methodName[_getterPrefix.Length..]);
+                    }
+                    else if (methodName.StartsWith(_staticGetterPrefix, StringComparison.Ordinal))
+                    {
+                        texts.PropertyNames.Add(methodName);
+                    }
+                }
+            }
+
+            // A mapper copies a model to a class of the site by the names of the properties, and no code reads the model then
+            foreach (PropertyDefinitionHandle handle in reader.PropertyDefinitions)
+            {
+                PropertyDefinition property = reader.GetPropertyDefinition(handle);
+                if (GeneratedModelReader.IsGenerated(reader, property.GetCustomAttributes()) == false)
+                {
+                    texts.PropertyNames.Add(reader.GetString(property.Name));
+                }
+            }
         }
 
         private class CodeTextsModel
@@ -270,6 +364,8 @@ namespace Umbraco.Community.Cleanup.CodeScan
             public HashSet<string> Literals { get; } = new(StringComparer.OrdinalIgnoreCase);
 
             public HashSet<string> DictionaryKeyStarts { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+            public HashSet<string> PropertyNames { get; } = new(StringComparer.OrdinalIgnoreCase);
         }
 
         private class AssemblyFileModel
@@ -281,6 +377,8 @@ namespace Umbraco.Community.Cleanup.CodeScan
             public string? Company { get; set; }
 
             public List<string> References { get; set; } = new();
+
+            public GeneratedModels? Models { get; set; }
         }
     }
 }

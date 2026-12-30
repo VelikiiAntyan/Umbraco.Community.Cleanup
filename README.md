@@ -38,7 +38,7 @@ Items whose key is not in your compiled code, your views or the labels of the ba
 
 ### Unused properties
 
-Properties of document, element, media and member types whose alias is not in your code, views, settings or `App_Plugins`. Properties with saved values are hidden at first.
+Properties of document, element, media and member types whose alias is not in your code, views, settings or `App_Plugins`. A property that is read from a ModelsBuilder model, for example as `Model.HeroTitle`, counts as used. Properties with saved values are hidden at first.
 
 ![The list of unused properties with their type, tab and data type](https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unused-properties.png)
 
@@ -88,7 +88,7 @@ The Overview page shows the optional settings, with the JSON for `appsettings.js
 
 - **The plugin can miss a use**, so look through a list before you delete. It does not see what another app or a headless front end reads, or a key that the code builds from parts.
 - **Media and pages:** a file or page that only your code, views or CSS name is listed as unused.
-- **Unused properties and ModelsBuilder:** in the mode `InMemoryAuto`, the default of Umbraco, the list can hold properties in use, so it is only for reading and nothing can be removed. With models in the code of the site, the properties of these types are not listed at all. Only `Nothing` gives the full list.
+- **Unused properties:** code that reads a whole page at once, for example to send it as JSON, is not seen. On a site with ModelsBuilder models the tab says so.
 - **Large cleanups take time.** Moving media to the recycle bin can take seconds per file, and the browser tab has to stay open.
 - **Versions:** Umbraco 17.4 or newer, not 18. On an older 17 update Umbraco first, the install would raise only a part of its packages.
 - **Not included:** unused document types, duplicate files, and files on the disk without a media item.

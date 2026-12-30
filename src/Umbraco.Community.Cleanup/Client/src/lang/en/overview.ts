@@ -35,13 +35,13 @@ export default {
   overviewDictionaryButton2: 'To keep a copy, click "Download" first.',
   overviewDictionaryCareful:
     "A key can look unused when the code puts it together from parts, or when another app reads it. Check each item.",
-  overviewUnusedPropertiesLists1: "Properties whose alias is not found in the site's code, views, settings or block labels.",
+  overviewUnusedPropertiesLists1: "Properties whose alias or model name is not found in the site's code, views, settings or block labels.",
   overviewUnusedPropertiesLists2: "Hidden by the filters: properties with saved values, properties with a custom editor.",
   overviewUnusedPropertiesButton1: "The property and all its values are deleted for good.",
   overviewUnusedPropertiesButton2: "If its type is a composition, the types that use it lose the property too.",
   overviewUnusedPropertiesCareful1:
-    "A property can look unused when another app or the Delivery API reads it, or when the site builds its ModelsBuilder models at runtime (Umbraco's default).",
-  overviewUnusedPropertiesCareful2: "The tab warns you about the Delivery API and the models.",
+    "A property can look unused when another app or the Delivery API reads it, or when the code reads a whole page at once, for example to send it as JSON.",
+  overviewUnusedPropertiesCareful2: "The tab warns you when the Delivery API is on or the site has ModelsBuilder models.",
   overviewDataTypesLists: "Data types that no property and no collection uses. Umbraco's default data types are never listed.",
   overviewDataTypesButton: "The data type is deleted for good. Data types have no recycle bin.",
   overviewDataTypesCareful: "The plugin does not see data types that only code uses.",
@@ -78,7 +78,7 @@ export default {
   overviewKeepPages:
     "Aliases of properties. A page with a value in one of them is never listed, and neither are the unpublished pages above it. Use it when another system refers to the page, for example a property with the id from that system.",
   overviewAssemblies:
-    "The only DLLs to search for uses, by name without .dll. When empty, or when none is found: every DLL that references Umbraco, except Umbraco's own.",
+    "The only DLLs to search for uses, by name without .dll. DLLs that use ModelsBuilder models are always searched. When empty, or when none is found: every DLL that references Umbraco, except Umbraco's own.",
   overviewSkipRules1: "These properties are never listed or removed. No restart needed.",
   overviewSkipRules2: "SkipTabs: names or aliases of tabs and groups.",
   overviewSkipRules3: "SkipTypes: aliases of types, for the properties that the type itself defines.",

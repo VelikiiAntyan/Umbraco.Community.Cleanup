@@ -12,12 +12,14 @@ New since 1.0.0-beta.1:
 
 - It installs on Umbraco 17.4 and newer. The beta needed 17.8.2.
 - It respects the Environment Permissions of Umbraco (since 17.9): dictionary items, data types and properties that a site protects can't be deleted.
-- The dialog before a removal says more clearly where an item is used.
+- "Unused properties" works in every ModelsBuilder mode. A property that a view or the code reads from a model, for example as `Model.HeroTitle`, counts as used. With `InMemoryAuto` you can remove properties now, and with models in the code of the site their unused properties are listed too.
+- The dialog before a removal says more clearly where an item is used, and it fits into a low window, for example on a laptop.
 - Fixed: on SQLite the check of the media could wait up to an hour when something else wrote to the database at the same moment.
 - Fixed: these were listed as unused although they are in use:
   - a dictionary item or a property that the code names only in an attribute, for example in a validation message;
   - a dictionary item in the mandatory or validation message of a property;
-  - a property of the settings of a block that the label of the block shows.
+  - a property of the settings of a block that the label of the block shows;
+  - a dictionary item or a property that only a view outside the folder `Views` names, for example in `App_Plugins` or `Areas`.
 - Fixed: the last check before media goes to the recycle bin did not read the extra tables from the settings again.
 
 An update from the beta needs no extra steps. The results and the history of the checks stay.

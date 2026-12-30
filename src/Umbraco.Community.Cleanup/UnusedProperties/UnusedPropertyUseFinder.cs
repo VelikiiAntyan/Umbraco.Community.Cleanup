@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Logging;
+using Umbraco.Cms.Core.Strings;
+using Umbraco.Cms.Infrastructure.ModelsBuilder;
 using Umbraco.Community.Cleanup.CodeScan;
 using Umbraco.Community.Cleanup.UnusedProperties.Models;
 using Umbraco.Community.Cleanup.UnpublishedPages;
@@ -21,6 +23,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
     {
         private readonly IReadOnlySet<string> _codeLiterals;
         private readonly IReadOnlySet<string> _viewLiterals;
+        private readonly HashSet<string> _modelReads;
         private readonly UnusedPropertyFileWords _fileWords;
         private readonly HashSet<string> _settingValues;
         private readonly HashSet<string> _collectionColumnAliases;
@@ -30,6 +33,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         public UnusedPropertyUses(
             IReadOnlySet<string> codeLiterals,
             IReadOnlySet<string> viewLiterals,
+            HashSet<string> modelReads,
             UnusedPropertyFileWords fileWords,
             HashSet<string> settingValues,
             HashSet<string> collectionColumnAliases,
@@ -38,6 +42,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         {
             _codeLiterals = codeLiterals;
             _viewLiterals = viewLiterals;
+            _modelReads = modelReads;
             _fileWords = fileWords;
             _settingValues = settingValues;
             _collectionColumnAliases = collectionColumnAliases;
@@ -51,6 +56,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
 
             bool isUsed = _codeLiterals.Contains(alias)
                 || _viewLiterals.Contains(alias)
+                || _modelReads.Contains(alias)
                 || _fileWords.JsonStrings.Contains(alias)
                 || _fileWords.AppPluginsWords.Contains(alias)
                 || _settingValues.Contains(alias)
@@ -85,6 +91,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         private const string _collectionColumns = "includeProperties";
         private const string _collectionColumnAlias = "alias";
         private const string _collectionColumnIsSystem = "isSystem";
+        private const string _staticGetterPrefix = "Get";
 
         private static readonly List<string> _skippedJsonFileSuffixes = new List<string>
         {
@@ -150,6 +157,8 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
 
         private readonly ICodeLiteralReader _codeLiteralReader;
         private readonly IViewLiteralReader _viewLiteralReader;
+        private readonly IUnusedPropertiesSiteCheck _unusedPropertiesSiteCheck;
+        private readonly IShortStringHelper _shortStringHelper;
         private readonly IConfiguration _configuration;
         private readonly IWebHostEnvironment _webHostEnvironment;
         private readonly ILogger<UnusedPropertyUseFinder> _logger;
@@ -158,12 +167,16 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         public UnusedPropertyUseFinder(
             ICodeLiteralReader codeLiteralReader,
             IViewLiteralReader viewLiteralReader,
+            IUnusedPropertiesSiteCheck unusedPropertiesSiteCheck,
+            IShortStringHelper shortStringHelper,
             IConfiguration configuration,
             IWebHostEnvironment webHostEnvironment,
             ILogger<UnusedPropertyUseFinder> logger)
         {
             _codeLiteralReader = codeLiteralReader;
             _viewLiteralReader = viewLiteralReader;
+            _unusedPropertiesSiteCheck = unusedPropertiesSiteCheck;
+            _shortStringHelper = shortStringHelper;
             _configuration = configuration;
             _webHostEnvironment = webHostEnvironment;
             _logger = logger;
@@ -174,6 +187,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         {
             IReadOnlySet<string> codeLiterals = _codeLiteralReader.GetLiterals();
             IReadOnlySet<string> viewLiterals = _viewLiteralReader.GetLiterals();
+            HashSet<string> modelReads = GetModelReads(schema);
             UnusedPropertyFileWords fileWords = _fileWords.Value;
             HashSet<string> settingValues = GetSettingValues();
 
@@ -200,6 +214,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             var uses = new UnusedPropertyUses(
                 codeLiterals,
                 viewLiterals,
+                modelReads,
                 fileWords,
                 settingValues,
                 collectionColumnAliases,
@@ -341,6 +356,42 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                     collectionColumnAliases.Add(alias.GetString() ?? string.Empty);
                 }
             }
+        }
+
+        // The aliases of the properties that something reads by their name in a model, for example Model.HeroTitle
+        private HashSet<string> GetModelReads(PropertySchema schema)
+        {
+            var modelReads = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (_unusedPropertiesSiteCheck.HasModels() == false)
+            {
+                return modelReads;
+            }
+
+            IReadOnlyDictionary<string, HashSet<string>> compiledNames = _codeLiteralReader.GetModelNames();
+            IReadOnlySet<string> codeLiterals = _codeLiteralReader.GetLiterals();
+            IReadOnlySet<string> codePropertyNames = _codeLiteralReader.GetPropertyNames();
+            IReadOnlySet<string> viewWords = _viewLiteralReader.GetWords();
+
+            IEnumerable<string> aliases = schema.PropertyTypes
+                .Select(x => x.Alias)
+                .Distinct(StringComparer.OrdinalIgnoreCase);
+
+            foreach (string alias in aliases)
+            {
+                // Umbraco makes the name from the alias. A compiled model can still have an older name
+                string modelName = UmbracoServices.GetClrName(_shortStringHelper, null, alias);
+                IEnumerable<string> otherNames = compiledNames.TryGetValue(alias, out HashSet<string>? names)
+                    ? names
+                    : new[] { _staticGetterPrefix + modelName };
+
+                bool isRead = otherNames.Prepend(modelName).Any(x => viewWords.Contains(x) || codePropertyNames.Contains(x) || codeLiterals.Contains(x));
+                if (isRead)
+                {
+                    modelReads.Add(alias);
+                }
+            }
+
+            return modelReads;
         }
 
         private HashSet<string> GetSettingValues()

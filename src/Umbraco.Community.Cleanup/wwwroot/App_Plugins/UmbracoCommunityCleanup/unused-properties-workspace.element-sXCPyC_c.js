@@ -1,23 +1,23 @@
-import { html as p, nothing as T, css as ft, state as C, customElement as bt } from "@umbraco-cms/backoffice/external/lit";
+import { html as p, nothing as T, css as ft, state as y, customElement as bt } from "@umbraco-cms/backoffice/external/lit";
 import { UMB_EDIT_DOCUMENT_TYPE_WORKSPACE_PATH_PATTERN as vt } from "@umbraco-cms/backoffice/document-type";
 import { UMB_EDIT_MEDIA_TYPE_WORKSPACE_PATH_PATTERN as gt } from "@umbraco-cms/backoffice/media-type";
-import { UMB_EDIT_MEMBER_TYPE_WORKSPACE_PATH_PATTERN as It } from "@umbraco-cms/backoffice/member-type";
-import { J as Tt, e as wt, p as At, c as Et, K as Nt, L as kt, M as zt, N as Mt } from "./tab-icon.element-BpcrKapV.js";
-import { C as St, i as b, s as xt, c as Pt, n as Dt } from "./list-workspace-base-Bj24wwQI.js";
+import { UMB_EDIT_MEMBER_TYPE_WORKSPACE_PATH_PATTERN as Tt } from "@umbraco-cms/backoffice/member-type";
+import { J as It, e as wt, p as At, c as Et, K as Nt, L as kt, M as zt, N as St } from "./tab-icon.element-BpcrKapV.js";
+import { C as Mt, i as f, s as xt, c as Pt, n as Dt } from "./list-workspace-base-euLUZbu5.js";
 var Ut = Object.defineProperty, Ot = Object.getOwnPropertyDescriptor, F = (t) => {
   throw TypeError(t);
-}, y = (t, e, i, n) => {
+}, _ = (t, e, i, n) => {
   for (var r = n > 1 ? void 0 : n ? Ot(e, i) : e, o = t.length - 1, u; o >= 0; o--)
     (u = t[o]) && (r = (n ? u(e, i, r) : u(r)) || r);
   return n && r && Ut(e, i, r), r;
-}, H = (t, e, i) => e.has(t) || F("Cannot " + i), l = (t, e, i) => (H(t, e, "read from private field"), i ? i.call(t) : e.get(t)), I = (t, e, i) => e.has(t) ? F("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), a = (t, e, i) => (H(t, e, "access private method"), i), s, d, S, x, P, D, W, f, L, B, K, Y, q, G, Q, j, J, U, X, Z, _, v, tt, et, it, st, ot, nt, w, O, at, rt;
-const A = "Name", lt = "Type", ut = "Kind", pt = "TabGroup", mt = "DataType", V = "Items", R = "LastValue", Vt = [V, R], Rt = ["Document", "Element", "Media", "Member"], $t = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i, Ft = "var(--name-min-width)", ct = "var(--type-width)", ht = "var(--kind-width)", dt = "var(--tab-group-width)", _t = "var(--data-type-width)", yt = "var(--items-width)", Ct = "var(--date-width)", Ht = "icon-document", Wt = 50, E = "kind", N = "type", k = "editor", z = "hasValues", M = "customEditor", $ = "show", g = "true", m = "false";
-let c = class extends St {
+}, H = (t, e, i) => e.has(t) || F("Cannot " + i), l = (t, e, i) => (H(t, e, "read from private field"), i ? i.call(t) : e.get(t)), g = (t, e, i) => e.has(t) ? F("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), a = (t, e, i) => (H(t, e, "access private method"), i), s, I, M, x, P, D, W, C, L, B, U, K, Y, q, G, Q, j, J, X, Z, d, b, tt, et, it, st, ot, nt, w, O, at, rt;
+const A = "Name", lt = "Type", ut = "Kind", pt = "TabGroup", ct = "DataType", V = "Items", $ = "LastValue", Vt = [V, $], $t = ["Document", "Element", "Media", "Member"], Rt = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i, Ft = "var(--name-min-width)", mt = "var(--type-width)", ht = "var(--kind-width)", dt = "var(--tab-group-width)", _t = "var(--data-type-width)", yt = "var(--items-width)", Ct = "var(--date-width)", Ht = "icon-document", Wt = 50, E = "kind", N = "type", k = "editor", z = "hasValues", S = "customEditor", R = "show", v = "true", c = "false";
+let m = class extends Mt {
   constructor() {
-    super(), I(this, s), this.section = "settings", this._kind = "", this._typeId = "", this._editorAlias = "", this._hasValues = m, this._hideCustomEditor = !0, I(this, x, () => Et()), I(this, P, () => Nt()), I(this, D, () => kt()), this._orderBy = A;
+    super(), g(this, s), this.section = "settings", this._kind = "", this._typeId = "", this._editorAlias = "", this._hasValues = c, this._hideCustomEditor = !0, g(this, x, () => Et()), g(this, P, () => Nt()), g(this, D, () => kt()), this._orderBy = A;
   }
   async loadFilterOptions() {
-    const t = await this.requestFilterOptions(Tt({ query: l(this, s, S) }));
+    const t = await this.requestFilterOptions(It({ query: l(this, s, M) }));
     t && (this._options = t, this.onFilterOptionsLoaded());
   }
   reconcileFilters() {
@@ -26,7 +26,7 @@ let c = class extends St {
   }
   fetchPage(t, e) {
     const i = {
-      ...l(this, s, S),
+      ...l(this, s, M),
       skip: t,
       take: e,
       orderBy: this._orderBy,
@@ -35,7 +35,7 @@ let c = class extends St {
     return this.request(wt({ query: i }));
   }
   itemName(t) {
-    return `${b(t.typeName)}: ${b(t.name)} (${t.alias})`;
+    return `${f(t.typeName)}: ${f(t.name)} (${t.alias})`;
   }
   buildRow(t) {
     return {
@@ -43,43 +43,40 @@ let c = class extends St {
       icon: t.typeIcon || Ht,
       data: [
         { columnAlias: A, value: a(this, s, et).call(this, t) },
-        { columnAlias: V, value: a(this, s, _).call(this, yt, a(this, s, nt).call(this, t)) },
+        { columnAlias: V, value: a(this, s, d).call(this, yt, a(this, s, nt).call(this, t)) },
         {
-          columnAlias: R,
-          value: a(this, s, _).call(this, Ct, t.lastValueDate ? a(this, s, O).call(this, t.lastValueDate) : "")
+          columnAlias: $,
+          value: a(this, s, d).call(this, Ct, t.lastValueDate ? a(this, s, O).call(this, t.lastValueDate) : "")
         },
-        { columnAlias: lt, value: a(this, s, _).call(this, ct, a(this, s, it).call(this, t)) },
-        { columnAlias: ut, value: a(this, s, _).call(this, ht, a(this, s, w).call(this, t.kind)) },
+        { columnAlias: lt, value: a(this, s, d).call(this, mt, a(this, s, it).call(this, t)) },
+        { columnAlias: ut, value: a(this, s, d).call(this, ht, a(this, s, w).call(this, t.kind)) },
         {
           columnAlias: pt,
-          value: a(this, s, _).call(this, dt, this.renderName(a(this, s, st).call(this, t)))
+          value: a(this, s, d).call(this, dt, this.renderName(a(this, s, st).call(this, t)))
         },
-        { columnAlias: mt, value: a(this, s, _).call(this, _t, a(this, s, ot).call(this, t)) }
+        { columnAlias: ct, value: a(this, s, d).call(this, _t, a(this, s, ot).call(this, t)) }
       ]
     };
   }
   hasFilters() {
-    return this._kind !== "" || this._typeId !== "" || this._editorAlias !== "" || this._hasValues !== m || !this._hideCustomEditor;
+    return this._kind !== "" || this._typeId !== "" || this._editorAlias !== "" || this._hasValues !== c || !this._hideCustomEditor;
   }
   hasNarrowingFilters() {
-    return this._kind !== "" || this._typeId !== "" || this._editorAlias !== "" || this._hasValues === g;
+    return this._kind !== "" || this._typeId !== "" || this._editorAlias !== "" || this._hasValues === v;
   }
   writeFilterState(t) {
-    this._kind && t.set(E, this._kind), this._typeId && t.set(N, this._typeId), this._editorAlias && t.set(k, this._editorAlias), this._hasValues !== m && t.set(z, this._hasValues), this._hideCustomEditor || t.set(M, $);
+    this._kind && t.set(E, this._kind), this._typeId && t.set(N, this._typeId), this._editorAlias && t.set(k, this._editorAlias), this._hasValues !== c && t.set(z, this._hasValues), this._hideCustomEditor || t.set(S, R);
   }
   readFilterState(t) {
     const e = t.get(E) ?? "";
-    this._kind = Rt.includes(e) ? e : "";
+    this._kind = $t.includes(e) ? e : "";
     const i = t.get(N) ?? "";
-    this._typeId = $t.test(i) ? i.toLowerCase() : "", this._editorAlias = t.get(k) ?? "", this._hideCustomEditor = t.get(M) !== $;
+    this._typeId = Rt.test(i) ? i.toLowerCase() : "", this._editorAlias = t.get(k) ?? "", this._hideCustomEditor = t.get(S) !== R;
     const n = t.get(z);
-    a(this, s, f).call(this, n === g || n === "" ? n : m);
+    a(this, s, C).call(this, n === v || n === "" ? n : c);
   }
   resetFilters() {
-    this._kind = "", this._typeId = "", this._editorAlias = "", this._hideCustomEditor = !0, a(this, s, f).call(this, m);
-  }
-  willUpdate(t) {
-    super.willUpdate(t), this.toggleAttribute("data-value-columns", l(this, s, U));
+    this._kind = "", this._typeId = "", this._editorAlias = "", this._hideCustomEditor = !0, a(this, s, C).call(this, c);
   }
   get filters() {
     return [
@@ -131,11 +128,11 @@ let c = class extends St {
         label: this.localize.term("umbracoCommunityCleanup_propertiesFilterHasSavedValues"),
         value: this._hasValues,
         options: l(this, s, at),
-        onChange: (t) => a(this, s, f).call(this, t)
+        onChange: (t) => a(this, s, C).call(this, t)
       },
       {
         type: "toggle",
-        key: M,
+        key: S,
         label: this.localize.term("umbracoCommunityCleanup_propertiesHideCustomEditor"),
         value: this._hideCustomEditor,
         onChange: (t) => this._hideCustomEditor = t
@@ -143,12 +140,11 @@ let c = class extends St {
     ];
   }
   render() {
-    const t = l(this, s, d)?.hasInMemoryModels === !0, e = l(this, s, d)?.hasSourceCodeModels === !0, i = this.localize.term("umbracoCommunityCleanup_propertiesEmptySourceCodeModels");
     return this.renderLayout({
       icon: At,
       headline: this.localize.term("umbracoCommunityCleanup_unusedProperties"),
       description: this.localize.term("umbracoCommunityCleanup_propertiesDescription"),
-      unitText: (n) => this.localize.term("umbracoCommunityCleanup_propertiesUnit", n),
+      unitText: (t) => this.localize.term("umbracoCommunityCleanup_propertiesUnit", t),
       analysis: {
         load: l(this, x),
         start: l(this, P),
@@ -162,27 +158,27 @@ let c = class extends St {
           look="primary"
           color="danger"
           label=${this.localize.term("umbracoCommunityCleanup_propertiesRemoveConfirm")}
-          ?disabled=${this._selection.length === 0 || this._busy || t}
+          ?disabled=${this._selection.length === 0 || this._busy}
           .state=${this._busy ? "waiting" : void 0}
           @click=${a(this, s, L)}></uui-button>
       `,
       columns: l(this, s, Z),
-      emptyText: e ? i : this.localize.term("umbracoCommunityCleanup_propertiesEmpty"),
-      emptyFilteredText: e ? i : this.localize.term("umbracoCommunityCleanup_propertiesEmptyFiltered"),
+      emptyText: this.localize.term("umbracoCommunityCleanup_propertiesEmpty"),
+      emptyFilteredText: this.localize.term("umbracoCommunityCleanup_propertiesEmptyFiltered"),
       hiddenItems: l(this, s, W)
     });
   }
 };
 s = /* @__PURE__ */ new WeakSet();
-d = function() {
+I = function() {
   return this._analysisStatus;
 };
-S = function() {
+M = function() {
   return {
     kind: this._kind ? this._kind : void 0,
     typeId: this._typeId || void 0,
     editorAlias: this._editorAlias || void 0,
-    hasValues: this._hasValues ? this._hasValues === g : void 0,
+    hasValues: this._hasValues ? this._hasValues === v : void 0,
     hideCustomEditor: this._hideCustomEditor
   };
 };
@@ -191,16 +187,16 @@ P = /* @__PURE__ */ new WeakMap();
 D = /* @__PURE__ */ new WeakMap();
 W = function() {
   const t = [];
-  return this._hasValues === m && t.push(this.localize.term("umbracoCommunityCleanup_propertiesHiddenWithValues")), this._hideCustomEditor && t.push(this.localize.term("umbracoCommunityCleanup_propertiesHiddenCustomEditor")), {
+  return this._hasValues === c && t.push(this.localize.term("umbracoCommunityCleanup_propertiesHiddenWithValues")), this._hideCustomEditor && t.push(this.localize.term("umbracoCommunityCleanup_propertiesHiddenCustomEditor")), {
     names: t,
     showLabel: this.localize.term("umbracoCommunityCleanup_propertiesShowHidden"),
     show: () => {
-      this._hideCustomEditor = !1, a(this, s, f).call(this, "");
+      this._hideCustomEditor = !1, a(this, s, C).call(this, "");
     }
   };
 };
-f = function(t) {
-  this._hasValues = t, t === m && Vt.includes(this._orderBy) && (this._orderBy = A, this._orderDescending = !1);
+C = function(t) {
+  this._hasValues = t, t === c && Vt.includes(this._orderBy) && (this._orderBy = A, this._orderDescending = !1);
 };
 L = function() {
   return this.runAction(async () => {
@@ -222,7 +218,7 @@ L = function() {
       verb: "remove",
       parts: a(this, s, Q).call(this, i),
       skipped: n,
-      send: (o) => Mt({ body: { ids: o } }),
+      send: (o) => St({ body: { ids: o } }),
       readResult: (o) => ({
         id: o.id,
         name: this.nameOf(o.id, a(this, s, j).call(this, o)),
@@ -238,10 +234,12 @@ B = function(t, e) {
   const i = t.typeName.localeCompare(e.typeName);
   return i !== 0 ? i : t.name.localeCompare(e.name);
 };
+U = function() {
+  const t = [];
+  return l(this, s, I)?.hasModels && t.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesModelsNotice") }), l(this, s, I)?.isDeliveryApiEnabled && t.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesDeliveryApiNotice") }), t;
+};
 K = function(t) {
-  const e = [];
-  l(this, s, d)?.isDeliveryApiEnabled && e.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesDeliveryApiNotice") });
-  const i = t.filter((r) => r.hasValues).length;
+  const e = l(this, s, U), i = t.filter((r) => r.hasValues).length;
   i > 0 && e.push({
     level: "danger",
     text: this.countTerm("umbracoCommunityCleanup_propertiesWithValuesWarning", i)
@@ -265,7 +263,7 @@ Y = function(t, e) {
         "umbracoCommunityCleanup_propertiesReindexNote",
         h,
         this.localize.number(h),
-        b(o.typeName)
+        f(o.typeName)
       )
     }), n.add(o.typeId), r.push({ id: o.id, name: this.itemName(o), notes: u });
   }
@@ -285,7 +283,7 @@ q = function(t, e) {
       a(this, s, O).call(this, e)
     )
   }), t.hasCustomEditor && i.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesCustomEditorNote") }), t.totalComposingTypes > 0) {
-    const n = t.composingTypes.map((u) => b(u)).join(", "), r = t.totalComposingTypes - t.composingTypes.length, o = r > 0 ? ` ${this.localize.term("umbracoCommunityCleanup_propertiesMoreTypes", this.localize.number(r))}` : "";
+    const n = t.composingTypes.map((u) => f(u)).join(", "), r = t.totalComposingTypes - t.composingTypes.length, o = r > 0 ? ` ${this.localize.term("umbracoCommunityCleanup_propertiesMoreTypes", this.localize.number(r))}` : "";
     i.push({
       level: "info",
       text: `${this.localize.term("umbracoCommunityCleanup_propertiesComposingTypesNote")} ${n}${o}`
@@ -333,7 +331,7 @@ Q = function(t) {
 };
 j = function(t) {
   if (!(!t.alias || !t.typeName))
-    return `${b(t.typeName)}: ${t.alias}`;
+    return `${f(t.typeName)}: ${t.alias}`;
 };
 J = function(t) {
   switch (t.status) {
@@ -349,11 +347,8 @@ J = function(t) {
       return this.failedText(t.message);
   }
 };
-U = function() {
-  return this._hasValues !== m;
-};
 X = function() {
-  return l(this, s, U) ? [
+  return this._hasValues === c ? [] : [
     {
       name: this.localize.term("umbracoCommunityCleanup_propertiesColumnSavedValues"),
       alias: V,
@@ -362,11 +357,11 @@ X = function() {
     },
     {
       name: this.localize.term("umbracoCommunityCleanup_propertiesColumnLastValue"),
-      alias: R,
+      alias: $,
       allowSorting: !0,
       width: Ct
     }
-  ] : [];
+  ];
 };
 Z = function() {
   return [
@@ -376,7 +371,7 @@ Z = function() {
       name: this.localize.term("umbracoCommunityCleanup_columnType"),
       alias: lt,
       allowSorting: !0,
-      width: ct
+      width: mt
     },
     {
       name: this.localize.term("umbracoCommunityCleanup_propertiesColumnKind"),
@@ -392,16 +387,16 @@ Z = function() {
     },
     {
       name: this.localize.term("umbracoCommunityCleanup_propertiesColumnDataType"),
-      alias: mt,
+      alias: ct,
       allowSorting: !0,
       width: _t
     }
   ];
 };
-_ = function(t, e) {
+d = function(t, e) {
   return p`<div style="min-width: ${t}; max-width: ${t}; overflow-wrap: anywhere;">${e}</div>`;
 };
-v = function(t) {
+b = function(t) {
   return p`<div style="color: var(--uui-color-text-alt); font-size: var(--uui-type-small-size);">${t}</div>`;
 };
 tt = function(t) {
@@ -409,7 +404,7 @@ tt = function(t) {
     case "Media":
       return gt.generateAbsolute({ unique: t.typeId });
     case "Member":
-      return It.generateAbsolute({ unique: t.typeId });
+      return Tt.generateAbsolute({ unique: t.typeId });
     default:
       return vt.generateAbsolute({ unique: t.typeId });
   }
@@ -417,7 +412,7 @@ tt = function(t) {
 et = function(t) {
   return p`
       <div style="min-width: ${Ft}; overflow-wrap: anywhere;">
-        ${this.renderName(t.name, a(this, s, tt).call(this, t))} ${a(this, s, v).call(this, t.alias)}
+        ${this.renderName(t.name, a(this, s, tt).call(this, t))} ${a(this, s, b).call(this, t.alias)}
         ${t.hasCustomEditor ? p`<div style="display: flex; margin-top: var(--uui-size-space-1);">
               <uui-tag look="primary" color="warning">
                 ${this.localize.term("umbracoCommunityCleanup_propertiesCustomEditor")}
@@ -430,8 +425,8 @@ et = function(t) {
 it = function(t) {
   return p`
       <div>${this.renderName(t.typeName)}</div>
-      ${a(this, s, v).call(this, t.typeAlias)}
-      ${t.composingTypes > 0 ? a(this, s, v).call(this, this.countTerm("umbracoCommunityCleanup_propertiesCompositionOf", t.composingTypes)) : T}
+      ${a(this, s, b).call(this, t.typeAlias)}
+      ${t.composingTypes > 0 ? a(this, s, b).call(this, this.countTerm("umbracoCommunityCleanup_propertiesCompositionOf", t.composingTypes)) : T}
     `;
 };
 st = function(t) {
@@ -441,7 +436,7 @@ st = function(t) {
 ot = function(t) {
   return p`
       <div>${this.renderName(t.dataTypeName)}</div>
-      ${a(this, s, v).call(this, t.editorAlias)}
+      ${a(this, s, b).call(this, t.editorAlias)}
     `;
 };
 nt = function(t) {
@@ -459,21 +454,19 @@ O = function(t) {
 at = function() {
   const t = new Map(this._options?.hasValues.map((i) => [String(i.hasValues), i.count]));
   return [
-    { name: this.localize.term("umbracoCommunityCleanup_filterYes"), value: g, count: t.get(g) },
-    { name: this.localize.term("umbracoCommunityCleanup_filterNo"), value: m, count: t.get(m) }
+    { name: this.localize.term("umbracoCommunityCleanup_filterYes"), value: v, count: t.get(v) },
+    { name: this.localize.term("umbracoCommunityCleanup_filterNo"), value: c, count: t.get(c) }
   ].sort((i, n) => (n.count ?? 0) - (i.count ?? 0));
 };
 rt = function() {
-  const t = [];
-  l(this, s, d)?.hasInMemoryModels && t.push({ level: "danger", text: this.localize.term("umbracoCommunityCleanup_propertiesInMemoryModelsNotice") });
-  const e = l(this, s, d)?.forbiddenKinds ?? [];
+  const t = [], e = l(this, s, I)?.forbiddenKinds ?? [];
   if (e.length > 0) {
     const i = e.map((n) => a(this, s, w).call(this, n)).join(", ");
     t.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesForbiddenNotice", i) });
   }
-  return l(this, s, d)?.hasSourceCodeModels && t.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesSourceCodeModelsNotice") }), l(this, s, d)?.isDeliveryApiEnabled && t.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesDeliveryApiNotice") }), p`${t.map((i) => this.renderNotice(i))}`;
+  return t.push(...l(this, s, U)), p`${t.map((i) => this.renderNotice(i))}`;
 };
-c.styles = [
+m.styles = [
   Pt,
   ft`
       .table-scroll umbraco-community-cleanup-table {
@@ -486,9 +479,8 @@ c.styles = [
         --date-width: 160px;
       }
 
-      /* Without the two columns of the values the table has enough room */
       @container ${Dt} {
-        :host([data-value-columns]) .table-scroll umbraco-community-cleanup-table {
+        .table-scroll umbraco-community-cleanup-table {
           --name-min-width: 180px;
           --type-width: 155px;
           --kind-width: 80px;
@@ -500,30 +492,30 @@ c.styles = [
       }
     `
 ];
-y([
-  C()
-], c.prototype, "_options", 2);
-y([
-  C()
-], c.prototype, "_kind", 2);
-y([
-  C()
-], c.prototype, "_typeId", 2);
-y([
-  C()
-], c.prototype, "_editorAlias", 2);
-y([
-  C()
-], c.prototype, "_hasValues", 2);
-y([
-  C()
-], c.prototype, "_hideCustomEditor", 2);
-c = y([
+_([
+  y()
+], m.prototype, "_options", 2);
+_([
+  y()
+], m.prototype, "_kind", 2);
+_([
+  y()
+], m.prototype, "_typeId", 2);
+_([
+  y()
+], m.prototype, "_editorAlias", 2);
+_([
+  y()
+], m.prototype, "_hasValues", 2);
+_([
+  y()
+], m.prototype, "_hideCustomEditor", 2);
+m = _([
   bt("umbraco-community-cleanup-unused-properties-workspace")
-], c);
-const Qt = c;
+], m);
+const Qt = m;
 export {
-  c as UnusedPropertiesWorkspaceElement,
+  m as UnusedPropertiesWorkspaceElement,
   Qt as default
 };
-//# sourceMappingURL=unused-properties-workspace.element-DoTsJX7n.js.map
+//# sourceMappingURL=unused-properties-workspace.element-sXCPyC_c.js.map

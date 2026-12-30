@@ -1,14 +1,7 @@
 using System.Text.Json;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
-using Umbraco.Cms.Core.Configuration.Models;
 using Umbraco.Cms.Core.Models;
-using Umbraco.Cms.Core.Models.PublishedContent;
-using Umbraco.Cms.Core.Security;
 using Umbraco.Cms.Core.Services;
 using Umbraco.Cms.Core.Strings;
-using Umbraco.Community.Cleanup.Analysis;
-using Umbraco.Community.Cleanup.Controllers;
 using Umbraco.Community.Cleanup.Tests.Site;
 using Umbraco.Community.Cleanup.UnusedProperties;
 using Umbraco.Community.Cleanup.UnusedProperties.Models;
@@ -135,30 +128,6 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
             Assert.False((await FindListed(emptyTitle))!.HasValues);
         }
 
-        [Fact]
-        public async Task Nothing_is_removed_while_the_models_are_built_in_memory()
-        {
-            IPropertyType property = await site.NewProperty(UmbracoSite.NewName());
-            await site.AddDocumentType(property);
-            Assert.NotNull(await FindListed(property));
-
-            var siteCheck = new UnusedPropertiesSiteCheck(
-                new InMemoryModelFactory(),
-                site.Get<IOptions<ModelsBuilderSettings>>(),
-                site.Get<IOptions<DeliveryApiSettings>>());
-            var controller = new UnusedPropertiesController(
-                site.Get<IUnusedPropertiesService>(),
-                site.Get<IUnusedPropertiesAnalysisService>(),
-                siteCheck,
-                site.Get<IAnalysisHistoryService>(),
-                site.Get<IBackOfficeSecurityAccessor>());
-
-            IActionResult result = await controller.DeleteUnusedProperties(new DeleteUnusedPropertiesRequestModel { Ids = { property.Key } });
-
-            Assert.IsType<BadRequestResult>(result);
-            Assert.NotNull(await FindListed(property));
-        }
-
         private async Task<ContentType> AddElementType(params IPropertyType[] properties)
         {
             ContentType type = site.NewDocumentType(properties);
@@ -196,30 +165,6 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
             List<DeleteUnusedPropertyResultModel> results = await site.Get<IUnusedPropertiesService>().Delete(new[] { property.Key }, UmbracoSite.UserKey);
 
             return results.Single().Status;
-        }
-
-        // The plugin knows the factory of Umbraco by its name, because that class is internal
-        private class InMemoryModelFactory : IPublishedModelFactory
-        {
-            public IPublishedElement CreateModel(IPublishedElement element)
-            {
-                return element;
-            }
-
-            public System.Collections.IList? CreateModelList(string? alias)
-            {
-                return null;
-            }
-
-            public Type GetModelType(string? alias)
-            {
-                return typeof(IPublishedElement);
-            }
-
-            public Type MapModelType(Type type)
-            {
-                return type;
-            }
         }
     }
 }

@@ -6,6 +6,7 @@ namespace Umbraco.Community.Cleanup.CodeScan
     {
         private const string _stringType = nameof(PrimitiveTypeCode.String);
         private const string _systemType = "System.Type";
+        private const string _modelAttribute = "PublishedModelAttribute";
 
         private static readonly AttributeTypeProvider _typeProvider = new();
 
@@ -17,12 +18,20 @@ namespace Umbraco.Community.Cleanup.CodeScan
             "System.Diagnostics"
         };
 
-        public static void AddFromAssembly(MetadataReader reader, HashSet<string> texts)
+        public static void AddFromAssembly(MetadataReader reader, GeneratedModels? models, HashSet<string> texts)
         {
             foreach (CustomAttributeHandle handle in reader.CustomAttributes)
             {
                 CustomAttribute attribute = reader.GetCustomAttribute(handle);
-                if (IsSkipped(GetNamespace(attribute, reader)))
+                (string attributeNamespace, string attributeName) = AttributeReader.GetAttributeType(reader, attribute);
+                if (IsSkipped(attributeNamespace))
+                {
+                    continue;
+                }
+
+                // On a model the attributes name the alias of the type and those of its properties
+                bool isOfModel = models != null && (attributeName == _modelAttribute || models.Members.Contains(attribute.Parent));
+                if (isOfModel)
                 {
                     continue;
                 }
@@ -72,27 +81,6 @@ namespace Umbraco.Community.Cleanup.CodeScan
             bool isSkipped = _skippedNamespaces.Any(x => attributeNamespace == x || attributeNamespace.StartsWith(x + ".", StringComparison.Ordinal));
 
             return isSkipped;
-        }
-
-        private static string GetNamespace(CustomAttribute attribute, MetadataReader reader)
-        {
-            if (attribute.Constructor.Kind == HandleKind.MethodDefinition)
-            {
-                MethodDefinition method = reader.GetMethodDefinition((MethodDefinitionHandle)attribute.Constructor);
-                TypeDefinition definition = reader.GetTypeDefinition(method.GetDeclaringType());
-
-                return reader.GetString(definition.Namespace);
-            }
-
-            MemberReference constructor = reader.GetMemberReference((MemberReferenceHandle)attribute.Constructor);
-            if (constructor.Parent.Kind != HandleKind.TypeReference)
-            {
-                return string.Empty;
-            }
-
-            TypeReference reference = reader.GetTypeReference((TypeReferenceHandle)constructor.Parent);
-
-            return reader.GetString(reference.Namespace);
         }
 
         private class AttributeTypeProvider : ICustomAttributeTypeProvider<string>

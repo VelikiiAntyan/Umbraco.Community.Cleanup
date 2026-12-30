@@ -20,9 +20,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties.Models
 
         public AnalysisHistoryStateResponseModel? History { get; set; }
 
-        public bool HasInMemoryModels { get; set; }
-
-        public bool HasSourceCodeModels { get; set; }
+        public bool HasModels { get; set; }
 
         public bool IsDeliveryApiEnabled { get; set; }
 

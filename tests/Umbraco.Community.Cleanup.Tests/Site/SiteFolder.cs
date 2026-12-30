@@ -37,11 +37,20 @@ namespace Umbraco.Community.Cleanup.Tests.Site
 
         public void AddAssembly(string name, string code, OptimizationLevel optimization = OptimizationLevel.Release)
         {
-            string[] referencePaths = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(System.IO.Path.PathSeparator);
+            AddAssembly(name, new[] { code }, optimization);
+        }
+
+        // It can use the DLLs that are in the folder already
+        public void AddAssembly(string name, IEnumerable<string> files, OptimizationLevel optimization = OptimizationLevel.Release)
+        {
+            IEnumerable<string> referencePaths = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
+                .Split(System.IO.Path.PathSeparator)
+                .Concat(Directory.GetFiles(Path, "*.dll"))
+                .DistinctBy(System.IO.Path.GetFileName);
 
             CSharpCompilation compilation = CSharpCompilation.Create(
                 name,
-                new[] { CSharpSyntaxTree.ParseText(code) },
+                files.Select(x => CSharpSyntaxTree.ParseText(x)),
                 referencePaths.Select(x => MetadataReference.CreateFromFile(x)),
                 new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, optimizationLevel: optimization));
 

@@ -4,7 +4,7 @@ import { umbInfoModal as $t, umbConfirmModal as Ct } from "@umbraco-cms/backoffi
 import { UMB_NOTIFICATION_CONTEXT as zt } from "@umbraco-cms/backoffice/notification";
 import { tryExecute as St, UmbCancelError as Ce, UmbApiError as kt } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles as Et } from "@umbraco-cms/backoffice/style";
-import { D as j, P as Te, a as Ot } from "./bundle.manifests-BbwW9Njy.js";
+import { D as j, P as Te, a as Ot } from "./bundle.manifests-DnypKzn1.js";
 import { O as Pt, P as Z, Q as oe } from "./tab-icon.element-BpcrKapV.js";
 import { UmbChangeEvent as fe } from "@umbraco-cms/backoffice/event";
 import { formatBytes as Dt } from "@umbraco-cms/backoffice/utils";
@@ -713,7 +713,7 @@ O.styles = [
         box-sizing: border-box;
         min-width: 180px;
         max-width: 420px;
-        max-height: 320px;
+        max-height: min(320px, 40vh);
         padding: 5px;
         overflow: auto;
       }
@@ -1935,8 +1935,20 @@ class f extends T {
       return !1;
     const i = se[e.verb], a = e.willProcess.length, s = e.willNotProcess.length, n = this.localize.term(i.will, this.localize.number(a)), o = this.localize.term(i.willNot, this.localize.number(s)), g = a > 0 && s > 0, p = r`
       <style>
+        /* With many warnings only the list gets smaller, so the headline and the buttons stay in a low window */
         .cleanup-dialog {
+          display: flex;
+          flex-direction: column;
           max-width: 640px;
+          max-height: max(440px, calc(100vh - 200px));
+        }
+
+        .cleanup-dialog .texts {
+          flex: none;
+        }
+
+        .cleanup-dialog .texts > p:first-child {
+          margin-top: 0;
         }
 
         .cleanup-dialog .summary {
@@ -1946,6 +1958,7 @@ class f extends T {
         .cleanup-dialog .list {
           max-height: 40vh;
           overflow: auto;
+          overflow-wrap: anywhere;
           border: 1px solid var(--uui-color-border);
           border-radius: var(--uui-border-radius);
           padding: var(--uui-size-space-4);
@@ -1982,11 +1995,13 @@ class f extends T {
         }
       </style>
       <div class="cleanup-dialog">
-        <p>${e.text}</p>
-        ${(e.warnings ?? []).map((u) => this.renderNotice(u))}
-        <p class="summary">
-          ${n}${s > 0 ? r` · ${o}` : l}
-        </p>
+        <div class="texts">
+          <p>${e.text}</p>
+          ${(e.warnings ?? []).map((u) => this.renderNotice(u))}
+          <p class="summary">
+            ${n}${s > 0 ? r` · ${o}` : l}
+          </p>
+        </div>
         <div class="list">
           ${a > 0 ? r`
                 ${g ? r`<h5>${n}</h5>` : l}
@@ -2520,4 +2535,4 @@ export {
   Mi as p,
   Ti as s
 };
-//# sourceMappingURL=list-workspace-base-Bj24wwQI.js.map
+//# sourceMappingURL=list-workspace-base-euLUZbu5.js.map

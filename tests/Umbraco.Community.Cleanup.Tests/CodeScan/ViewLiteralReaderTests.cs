@@ -40,6 +40,23 @@ namespace Umbraco.Community.Cleanup.Tests.CodeScan
             Assert.DoesNotContain("heroTitle", _reader.GetLiterals());
         }
 
+        [Theory]
+        [InlineData("App_Plugins/Shop/Views/Hero.cshtml", true)]
+        [InlineData("Areas/Shop/Views/Hero.cshtml", true)]
+        [InlineData("Views/bin/Umbraco/Hero.cshtml", true)]
+        [InlineData("Hero.cshtml", true)]
+        [InlineData("bin/Views/Hero.cshtml", false)]
+        [InlineData("obj/Views/Hero.cshtml", false)]
+        [InlineData("umbraco/Data/Hero.cshtml", false)]
+        [InlineData("wwwroot/Hero.cshtml", false)]
+        [InlineData("Client/node_modules/library/Hero.cshtml", false)]
+        public void Views_are_found_in_every_folder_of_the_site(string path, bool isFound)
+        {
+            _site.AddFile(path, "@Model.Value(\"heroTitle\")");
+
+            Assert.Equal(isFound, _reader.GetLiterals().Contains("heroTitle"));
+        }
+
         [Fact]
         public void A_changed_view_is_read_again()
         {

@@ -42,8 +42,8 @@
   ── GOOD TO KNOW ─────────────────────────────────────────────────────────
 
      •   The plugin can miss a use. Look through a list before you delete.
-     •   Unused properties needs the ModelsBuilder mode "Nothing" for the
-         full list. With "InMemoryAuto" nothing can be removed there.
+     •   Unused properties does not see code that reads a whole page at
+         once, for example to send it as JSON.
      •   Since 17.9 Umbraco lets a site forbid schema changes
          (Environment Permissions). The plugin follows that setting:
          the lists still open, but what the site forbids can't be deleted.

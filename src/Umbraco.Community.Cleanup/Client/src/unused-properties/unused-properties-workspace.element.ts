@@ -330,11 +330,21 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
     return first.name.localeCompare(second.name);
   }
 
-  #dialogWarnings(removable: Array<UnusedPropertyUsesItemResponseModel>) {
-    const warnings: Array<CleanupNotice> = [];
-    if (this.#analysis?.isDeliveryApiEnabled) {
-      warnings.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesDeliveryApiNotice") });
+  get #unseenUsesNotices() {
+    const notices: Array<CleanupNotice> = [];
+    if (this.#analysis?.hasModels) {
+      notices.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesModelsNotice") });
     }
+
+    if (this.#analysis?.isDeliveryApiEnabled) {
+      notices.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesDeliveryApiNotice") });
+    }
+
+    return notices;
+  }
+
+  #dialogWarnings(removable: Array<UnusedPropertyUsesItemResponseModel>) {
+    const warnings = this.#unseenUsesNotices;
 
     const withValuesCount = removable.filter((item) => item.hasValues).length;
     if (withValuesCount > 0) {
@@ -509,17 +519,8 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
     }
   }
 
-  get #showsValueColumns() {
-    return this._hasValues !== FILTER_NO;
-  }
-
-  override willUpdate(changedProperties: Map<PropertyKey, unknown>) {
-    super.willUpdate(changedProperties);
-    this.toggleAttribute("data-value-columns", this.#showsValueColumns);
-  }
-
   get #valueColumns(): Array<UmbTableColumn> {
-    if (!this.#showsValueColumns) {
+    if (this._hasValues === FILTER_NO) {
       return [];
     }
 
@@ -732,32 +733,18 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
 
   #renderNotices() {
     const notices: Array<CleanupNotice> = [];
-    if (this.#analysis?.hasInMemoryModels) {
-      notices.push({ level: "danger", text: this.localize.term("umbracoCommunityCleanup_propertiesInMemoryModelsNotice") });
-    }
-
     const forbiddenKinds = this.#analysis?.forbiddenKinds ?? [];
     if (forbiddenKinds.length > 0) {
       const kinds = forbiddenKinds.map((kind) => this.#kindText(kind)).join(", ");
       notices.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesForbiddenNotice", kinds) });
     }
 
-    if (this.#analysis?.hasSourceCodeModels) {
-      notices.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesSourceCodeModelsNotice") });
-    }
-
-    if (this.#analysis?.isDeliveryApiEnabled) {
-      notices.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesDeliveryApiNotice") });
-    }
+    notices.push(...this.#unseenUsesNotices);
 
     return html`${notices.map((notice) => this.renderNotice(notice))}`;
   }
 
   override render() {
-    const isRemoveOff = this.#analysis?.hasInMemoryModels === true;
-    const hasSourceCodeModels = this.#analysis?.hasSourceCodeModels === true;
-    const sourceCodeEmptyText = this.localize.term("umbracoCommunityCleanup_propertiesEmptySourceCodeModels");
-
     return this.renderLayout({
       icon: propertiesIcon,
       headline: this.localize.term("umbracoCommunityCleanup_unusedProperties"),
@@ -776,15 +763,13 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
           look="primary"
           color="danger"
           label=${this.localize.term("umbracoCommunityCleanup_propertiesRemoveConfirm")}
-          ?disabled=${this._selection.length === 0 || this._busy || isRemoveOff}
+          ?disabled=${this._selection.length === 0 || this._busy}
           .state=${this._busy ? "waiting" : undefined}
           @click=${this.#removeSelected}></uui-button>
       `,
       columns: this.#columns,
-      emptyText: hasSourceCodeModels ? sourceCodeEmptyText : this.localize.term("umbracoCommunityCleanup_propertiesEmpty"),
-      emptyFilteredText: hasSourceCodeModels
-        ? sourceCodeEmptyText
-        : this.localize.term("umbracoCommunityCleanup_propertiesEmptyFiltered"),
+      emptyText: this.localize.term("umbracoCommunityCleanup_propertiesEmpty"),
+      emptyFilteredText: this.localize.term("umbracoCommunityCleanup_propertiesEmptyFiltered"),
       hiddenItems: this.#hiddenItems,
     });
   }
@@ -802,9 +787,8 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
         --date-width: 160px;
       }
 
-      /* Without the two columns of the values the table has enough room */
       @container ${narrowTable} {
-        :host([data-value-columns]) .table-scroll umbraco-community-cleanup-table {
+        .table-scroll umbraco-community-cleanup-table {
           --name-min-width: 180px;
           --type-width: 155px;
           --kind-width: 80px;

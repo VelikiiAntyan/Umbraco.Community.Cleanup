@@ -1,15 +1,13 @@
 using Microsoft.Extensions.Options;
 using Umbraco.Cms.Core.Configuration.Models;
 using Umbraco.Cms.Core.Models.PublishedContent;
-using ModelsModes = Umbraco.Cms.Core.Constants.ModelsBuilder.ModelsModes;
+using Umbraco.Community.Cleanup.CodeScan;
 
 namespace Umbraco.Community.Cleanup.UnusedProperties
 {
     public interface IUnusedPropertiesSiteCheck
     {
-        bool HasInMemoryModels();
-
-        bool HasSourceCodeModels();
+        bool HasModels();
 
         bool IsDeliveryApiEnabled();
     }
@@ -19,34 +17,26 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         private const string _inMemoryModelFactoryName = "InMemoryModelFactory";
 
         private readonly IPublishedModelFactory _publishedModelFactory;
-        private readonly ModelsBuilderSettings _modelsBuilderSettings;
+        private readonly ICodeLiteralReader _codeLiteralReader;
         private readonly DeliveryApiSettings _deliveryApiSettings;
 
         public UnusedPropertiesSiteCheck(
             IPublishedModelFactory publishedModelFactory,
-            IOptions<ModelsBuilderSettings> modelsBuilderSettings,
+            ICodeLiteralReader codeLiteralReader,
             IOptions<DeliveryApiSettings> deliveryApiSettings)
         {
             _publishedModelFactory = publishedModelFactory;
-            _modelsBuilderSettings = modelsBuilderSettings.Value;
+            _codeLiteralReader = codeLiteralReader;
             _deliveryApiSettings = deliveryApiSettings.Value;
         }
 
-        public bool HasInMemoryModels()
+        // The setting ModelsMode does not tell it: in production Umbraco requires "Nothing", also when the models are compiled into the site
+        public bool HasModels()
         {
             string factoryName = _publishedModelFactory.GetType().Name;
             bool hasInMemoryModels = string.Equals(factoryName, _inMemoryModelFactoryName, StringComparison.Ordinal);
 
-            return hasInMemoryModels;
-        }
-
-        public bool HasSourceCodeModels()
-        {
-            string modelsMode = _modelsBuilderSettings.ModelsMode;
-            bool hasSourceCodeModels = string.Equals(modelsMode, ModelsModes.SourceCodeAuto, StringComparison.OrdinalIgnoreCase)
-                || string.Equals(modelsMode, ModelsModes.SourceCodeManual, StringComparison.OrdinalIgnoreCase);
-
-            return hasSourceCodeModels;
+            return hasInMemoryModels || _codeLiteralReader.GetModelNames().Count > 0;
         }
 
         public bool IsDeliveryApiEnabled()

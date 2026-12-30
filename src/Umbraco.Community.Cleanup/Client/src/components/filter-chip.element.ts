@@ -481,7 +481,7 @@ export class UmbracoCommunityCleanupFilterChipElement extends UmbLitElement {
         box-sizing: border-box;
         min-width: 180px;
         max-width: 420px;
-        max-height: 320px;
+        max-height: min(320px, 40vh);
         padding: 5px;
         overflow: auto;
       }

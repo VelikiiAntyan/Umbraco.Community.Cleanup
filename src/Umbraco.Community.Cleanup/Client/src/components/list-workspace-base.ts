@@ -851,8 +851,20 @@ export abstract class CleanupListWorkspaceBase<TItem extends { id: string }> ext
     const hasBothGroups = willCount > 0 && willNotCount > 0;
     const content = html`
       <style>
+        /* With many warnings only the list gets smaller, so the headline and the buttons stay in a low window */
         .cleanup-dialog {
+          display: flex;
+          flex-direction: column;
           max-width: 640px;
+          max-height: max(440px, calc(100vh - 200px));
+        }
+
+        .cleanup-dialog .texts {
+          flex: none;
+        }
+
+        .cleanup-dialog .texts > p:first-child {
+          margin-top: 0;
         }
 
         .cleanup-dialog .summary {
@@ -862,6 +874,7 @@ export abstract class CleanupListWorkspaceBase<TItem extends { id: string }> ext
         .cleanup-dialog .list {
           max-height: 40vh;
           overflow: auto;
+          overflow-wrap: anywhere;
           border: 1px solid var(--uui-color-border);
           border-radius: var(--uui-border-radius);
           padding: var(--uui-size-space-4);
@@ -898,11 +911,13 @@ export abstract class CleanupListWorkspaceBase<TItem extends { id: string }> ext
         }
       </style>
       <div class="cleanup-dialog">
-        <p>${options.text}</p>
-        ${(options.warnings ?? []).map((warning) => this.renderNotice(warning))}
-        <p class="summary">
-          ${willLabel}${willNotCount > 0 ? html` · ${willNotLabel}` : nothing}
-        </p>
+        <div class="texts">
+          <p>${options.text}</p>
+          ${(options.warnings ?? []).map((warning) => this.renderNotice(warning))}
+          <p class="summary">
+            ${willLabel}${willNotCount > 0 ? html` · ${willNotLabel}` : nothing}
+          </p>
+        </div>
         <div class="list">
           ${willCount > 0
             ? html`

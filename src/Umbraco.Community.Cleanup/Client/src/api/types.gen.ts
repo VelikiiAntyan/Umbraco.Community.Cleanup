@@ -390,8 +390,7 @@ export type UnusedPropertiesAnalysisResponseModel = {
     lastAnalysisStarted?: string | null;
     lastAnalysisFinished?: string | null;
     history?: AnalysisHistoryStateResponseModel | null;
-    hasInMemoryModels: boolean;
-    hasSourceCodeModels: boolean;
+    hasModels: boolean;
     isDeliveryApiEnabled: boolean;
     forbiddenKinds: Array<UnusedPropertyKind>;
 };

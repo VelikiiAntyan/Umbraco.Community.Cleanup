@@ -21,6 +21,7 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
         private readonly Dictionary<string, string?> _settings = new();
         private readonly Guid _cardKey = Guid.NewGuid();
         private readonly Guid _cardSettingsKey = Guid.NewGuid();
+        private bool _hasInMemoryModels;
 
         public void Dispose()
         {
@@ -170,6 +171,130 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
             Assert.True(IsUsed("heroTitle", memberCanEdit: true));
         }
 
+        [Theory]
+        [InlineData("heroTitle", "<h1>@Model.HeroTitle</h1>", true)]
+        [InlineData("hero_text", "@foreach (var page in Model.Children<Home>()) { @(page?.Hero_text) }", true)]
+        [InlineData("heroTitle", "<input asp-for=\"Hero.HeroTitle\" />", true)]
+        [InlineData("heroTitle", "@if (Model is { HeroTitle: not null }) { }", true)]
+        [InlineData("heroTitle", "@Hero.GetHeroTitle(Model, fallback)", true)]
+        [InlineData("heroTitle", "@* @Model.HeroTitle *@", false)]
+        [InlineData("heroTitle", "<p class=\"box herotitle\">@Model.HeroTitleOld</p>", false)]
+        public void A_property_that_a_view_reads_from_a_model_is_used(string alias, string view, bool isUsed)
+        {
+            _site.AddFile("Views/Home.cshtml", view);
+            Assert.False(IsUsed(alias));
+
+            _hasInMemoryModels = true;
+            Assert.Equal(isUsed, IsUsed(alias));
+
+            _hasInMemoryModels = false;
+            _site.AddAssembly("Shop", SiteModels.Generate());
+            Assert.Equal(isUsed, IsUsed(alias));
+        }
+
+        [Theory]
+        [InlineData("heroTitle")]
+        [InlineData("hero_text")]
+        [InlineData("intro")]
+        [InlineData("home")]
+        public void Generated_models_are_not_a_use(string alias)
+        {
+            _site.AddAssembly("Shop", SiteModels.Generate());
+
+            Assert.False(IsUsed(alias));
+        }
+
+        [Theory]
+        [InlineData("public string Read(Home home) => home.HeroTitle;")]
+        [InlineData("public string Read(IHero hero) => hero.HeroTitle;")]
+        [InlineData("public string Read(Home home) => Hero.GetHeroTitle(home, null);")]
+        [InlineData("public bool Read(object page) => page is Home { HeroTitle: \"Lake\" };")]
+        [InlineData("public object Read() => (System.Linq.Expressions.Expression<System.Func<Home, string>>)(x => x.HeroTitle);")]
+        [InlineData("public System.Func<string> Read(Home home) => () => home.HeroTitle;")]
+        [InlineData("public async System.Threading.Tasks.Task<string> Read(Home home) { await System.Threading.Tasks.Task.Yield(); return home.HeroTitle; }")]
+        [InlineData("public string HeroTitle { get; set; }")]
+        [InlineData("[System.CodeDom.Compiler.GeneratedCode(\"protoc\", null)] public string HeroTitle { get; set; }")]
+        public void A_property_that_code_reads_from_a_model_is_used(string code)
+        {
+            _site.AddAssembly("Shop", SiteModels.Generate().Append("using Shop.Models; public class Code { " + code + " }"));
+
+            Assert.True(IsUsed("heroTitle"));
+            Assert.False(IsUsed("intro"));
+        }
+
+        [Theory]
+        [InlineData("public string Text => HeroTitle;")]
+        [InlineData("[Umbraco.Cms.Infrastructure.ModelsBuilder.ImplementPropertyType(\"heroTitle\")] public string Text => null;")]
+        [InlineData("public string Text => Umbraco.Extensions.FriendlyPublishedElementExtensions.Value<string>(this, \"heroTitle\");")]
+        public void The_part_of_a_model_that_a_developer_wrote_is_read(string code)
+        {
+            _site.AddAssembly("Shop", SiteModels.Generate().Append("namespace Shop.Models { public partial class Home { " + code + " } }"));
+
+            Assert.True(IsUsed("heroTitle"));
+            Assert.False(IsUsed("intro"));
+        }
+
+        [Theory]
+        [InlineData("public string Read() => nameof(Home.HomeText);")]
+        [InlineData("public string Read(dynamic home) => home.HomeText;")]
+        public void A_text_with_the_name_in_the_model_is_a_use(string code)
+        {
+            _site.AddAssembly("Shop", SiteModels.Generate().Append("using Shop.Models; public class Code { " + code + " }"));
+
+            Assert.True(IsUsed("home"));
+            Assert.False(IsUsed("intro"));
+        }
+
+        [Fact]
+        public void A_DLL_that_reads_a_model_is_scanned_without_the_setting_and_without_Umbraco()
+        {
+            _site.AddAssembly("Shop", SiteModels.Generate().Append("public class FirstHome { public Shop.Models.Home Home { get; set; } }"));
+            _site.AddAssembly("Shop.Pages", "public class Pages : FirstHome { }");
+            _site.AddAssembly("Shop.Texts", "public class Texts { public string Read(Shop.Models.Home home) => home.HeroTitle; }");
+            Assert.True(IsUsed("heroTitle"));
+            Assert.False(IsUsed("intro"));
+
+            _site.AddAssembly("Shop.Last", "public class Last { public string Read(Pages pages) => pages.Home.Intro; }");
+            Assert.True(IsUsed("intro"));
+        }
+
+        [Fact]
+        public void A_DLL_with_an_interface_of_a_model_is_scanned()
+        {
+            _site.AddAssembly("Shop.Core", "public interface ITitle<T> { T HeroTitle { get; } } public class Texts { public string Read(ITitle<string> item) => item.HeroTitle; }");
+            _site.AddAssembly("Shop", SiteModels.Generate().Append("namespace Shop.Models { public partial class Home : ITitle<string> { } }"));
+
+            Assert.True(IsUsed("heroTitle"));
+            Assert.False(IsUsed("intro"));
+        }
+
+        [Fact]
+        public void When_the_code_can_not_be_read_every_property_of_the_models_is_used()
+        {
+            _site.AddAssembly("Shop", SiteModels.Generate());
+            _site.AddAssembly("Shop.Texts", "public class Texts { public int Number() => 0x5A5A5A5A; public string Read(Shop.Models.Home home) => home.HeroTitle; }");
+            Assert.False(IsUsed("intro"));
+
+            string path = Path.Combine(_site.Path, "Shop.Texts.dll");
+            byte[] bytes = File.ReadAllBytes(path);
+            int number = bytes.AsSpan().IndexOf(new byte[] { 0x20, 0x5A, 0x5A, 0x5A, 0x5A });
+            bytes[number] = 0x24;
+            File.WriteAllBytes(path, bytes);
+
+            Assert.True(IsUsed("heroTitle"));
+            Assert.True(IsUsed("intro"));
+            Assert.False(IsUsed("other"));
+        }
+
+        [Fact]
+        public void Names_of_models_do_not_count_on_a_site_without_models()
+        {
+            _site.AddAssembly("Shop", "public class Card { public string HeroTitle { get; set; } public string Read() => HeroTitle; }");
+            _site.AddFile("Views/Home.cshtml", "@Model.HeroTitle");
+
+            Assert.False(IsUsed("heroTitle"));
+        }
+
         private string GetBlockConfig(string label)
         {
             string config = JsonSerializer.Serialize(new
@@ -199,9 +324,12 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
 
             IWebHostEnvironment environment = _site.CreateEnvironment();
             var scan = new CodeScanConfiguration { Assemblies = new List<string> { "Shop" } };
+            var codeLiteralReader = new CodeLiteralReader(Options.Create(scan), NullLogger<CodeLiteralReader>.Instance);
             var finder = new UnusedPropertyUseFinder(
-                new CodeLiteralReader(Options.Create(scan), NullLogger<CodeLiteralReader>.Instance),
+                codeLiteralReader,
                 new ViewLiteralReader(environment, NullLogger<ViewLiteralReader>.Instance),
+                SiteModels.CreateSiteCheck(codeLiteralReader, _hasInMemoryModels),
+                SiteModels.ShortStringHelper,
                 new ConfigurationBuilder().AddInMemoryCollection(_settings).Build(),
                 environment,
                 NullLogger<UnusedPropertyUseFinder>.Instance);
