@@ -4,6 +4,8 @@ namespace Umbraco.Community.Cleanup.UnusedDictionaryItems.Models
     {
         public int Total { get; set; }
 
+        public bool IsDeleteForbidden { get; set; }
+
         public List<UnusedDictionaryItemLanguageResponseModel> Languages { get; set; } = new();
 
         public List<UnusedDictionaryItemResponseModel> Items { get; set; } = new();

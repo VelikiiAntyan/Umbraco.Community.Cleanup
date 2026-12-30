@@ -30,6 +30,8 @@ namespace Umbraco.Community.Cleanup.UnusedProperties.Models
 
         public bool IsSkipped { get; set; }
 
+        public bool IsForbidden { get; set; }
+
         public bool HasCustomEditor { get; set; }
 
         public int DirectItems { get; set; }
@@ -81,6 +83,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties.Models
         NotFound,
         InUse,
         Skipped,
+        Forbidden,
         Failed
     }
 }

@@ -33,6 +33,7 @@ namespace Umbraco.Community.Cleanup.Composers
                 });
             });
 
+            builder.Services.AddSingleton<IEnvironmentPermissionCheck, EnvironmentPermissionCheck>();
             builder.Services.AddScoped<IActionLogger, ActionLogger>();
             builder.Services.AddSingleton<IAnalysisRunner, AnalysisRunner>();
             builder.Services.AddSingleton<IAnalysisHistoryService, AnalysisHistoryService>();

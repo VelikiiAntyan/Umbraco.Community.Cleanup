@@ -43,6 +43,5 @@
 
      •   The plugin can miss a use. Look through a list before you delete.
      •   Since 17.9 Umbraco lets a site forbid schema changes
-         (Environment Permissions). The plugin does not check that setting:
-         dictionary items, properties and data types can still be deleted.
-         On such a site give nobody the section "Cleanup".
+         (Environment Permissions). The plugin follows that setting:
+         the lists still open, but what the site forbids can't be deleted.

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Umbraco.Cms.Core.Security;
 using Umbraco.Cms.Web.Common.Authorization;
+using Umbraco.Community.Cleanup.Authorization;
 using Umbraco.Community.Cleanup.UnusedDictionaryItems;
 using Umbraco.Community.Cleanup.UnusedDictionaryItems.Models;
 
@@ -20,11 +21,16 @@ namespace Umbraco.Community.Cleanup.Controllers
 
         private readonly IUnusedDictionaryItemsService _unusedDictionaryItemsService;
         private readonly IBackOfficeSecurityAccessor _backOfficeSecurityAccessor;
+        private readonly IEnvironmentPermissionCheck _environmentPermissionCheck;
 
-        public UnusedDictionaryItemsController(IUnusedDictionaryItemsService unusedDictionaryItemsService, IBackOfficeSecurityAccessor backOfficeSecurityAccessor)
+        public UnusedDictionaryItemsController(
+            IUnusedDictionaryItemsService unusedDictionaryItemsService,
+            IBackOfficeSecurityAccessor backOfficeSecurityAccessor,
+            IEnvironmentPermissionCheck environmentPermissionCheck)
         {
             _unusedDictionaryItemsService = unusedDictionaryItemsService;
             _backOfficeSecurityAccessor = backOfficeSecurityAccessor;
+            _environmentPermissionCheck = environmentPermissionCheck;
         }
 
         [HttpGet("unused-dictionary-items")]
@@ -59,6 +65,8 @@ namespace Umbraco.Community.Cleanup.Controllers
                 return BadRequest();
             }
 
+            page.IsDeleteForbidden = IsDeleteForbidden();
+
             return Ok(page);
         }
 
@@ -87,8 +95,14 @@ namespace Umbraco.Community.Cleanup.Controllers
         [HttpPost("unused-dictionary-items/delete")]
         [ProducesResponseType<DeleteUnusedDictionaryItemsResponseModel>(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> DeleteUnusedDictionaryItems(DeleteUnusedDictionaryItemsRequestModel request)
         {
+            if (IsDeleteForbidden())
+            {
+                return StatusCode(StatusCodes.Status403Forbidden);
+            }
+
             if (request.Ids.Count > _maxIds)
             {
                 return BadRequest();
@@ -108,6 +122,11 @@ namespace Umbraco.Community.Cleanup.Controllers
             };
 
             return Ok(response);
+        }
+
+        private bool IsDeleteForbidden()
+        {
+            return _environmentPermissionCheck.IsDenied(EnvironmentPermissionCheck.DeleteDictionaryItem);
         }
     }
 }

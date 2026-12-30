@@ -10,6 +10,7 @@ import type {
   DeleteUnusedDataTypeResultModel,
   UnusedDataTypeResponseModel,
   UnusedDataTypesFilterOptionsResponseModel,
+  UnusedDataTypesPageResponseModel,
   UnusedDataTypesOrderBy,
 } from "../api/index.js";
 import { CleanupListWorkspaceBase, cleanupListStyles, narrowTable, splitIds } from "../components/list-workspace-base.js";
@@ -113,6 +114,10 @@ export class UnusedDataTypesWorkspaceElement extends CleanupListWorkspaceBase<Un
     };
 
     return this.request(getUnusedDataTypes({ query }));
+  }
+
+  protected override itemsLoaded(page: UnusedDataTypesPageResponseModel) {
+    this._isDeleteForbidden = page.isDeleteForbidden;
   }
 
   protected itemName(item: UnusedDataTypeResponseModel) {
@@ -343,12 +348,13 @@ export class UnusedDataTypesWorkspaceElement extends CleanupListWorkspaceBase<Un
       headline: this.localize.term("umbracoCommunityCleanup_unusedDataTypes"),
       description: this.localize.term("umbracoCommunityCleanup_unusedDataTypesDescription"),
       unitText: (count) => this.localize.term("umbracoCommunityCleanup_dataTypesUnit", count),
+      notices: this.renderDeleteForbidden(),
       actions: html`
         <uui-button
           look="primary"
           color="danger"
           label=${this.localize.term("umbracoCommunityCleanup_deleteConfirm")}
-          ?disabled=${this._selection.length === 0 || this._busy}
+          ?disabled=${this._selection.length === 0 || this._busy || this._isDeleteForbidden}
           .state=${this._busy ? "waiting" : undefined}
           @click=${this.#deleteSelected}></uui-button>
       `,

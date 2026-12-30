@@ -156,11 +156,13 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             InsertUsageRows(context, rows, cancellationToken);
             int candidateCount = InsertCandidates(context, newRunId, maxMediaId, cancellationToken);
 
+            // Before the transaction: on SQLite a transaction that reads first can't write after a write from elsewhere
+            AnalysisTotalsModel totals = GetDefaultTotals(context, newRunId);
+
             using (IScope scope = _scopeProvider.CreateScope())
             {
                 scope.Database.CommandTimeout = _commandTimeoutSeconds;
 
-                AnalysisTotalsModel totals = GetDefaultTotals(context, newRunId);
                 _analysisHistoryService.AddRecord(AnalysisName, totals);
 
                 _keyValueService.SetValue(_runIdKey, newRunId.ToString(CultureInfo.InvariantCulture));

@@ -36,6 +36,8 @@ export default {
     "This site has ModelsBuilder models in its code. The models name every property alias, so the properties of types that have models are not listed.",
   propertiesDeliveryApiNotice:
     "The Delivery API is on. A headless front end can read any property without its alias appearing in the site's code. Check each property before you remove it.",
+  propertiesForbiddenNotice:
+    "This site forbids changes to some types (Environment Permissions). Properties of these kinds can't be removed: %0%.",
   propertiesRemoveHeadline: "Remove properties",
   propertiesRemoveText: (count: number, shown: string) =>
     count === 1

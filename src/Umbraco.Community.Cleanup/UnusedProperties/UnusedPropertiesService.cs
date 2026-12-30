@@ -12,6 +12,7 @@ using Umbraco.Cms.Infrastructure.Scoping;
 using Umbraco.Community.Cleanup.Actions;
 using Umbraco.Community.Cleanup.Analysis;
 using Umbraco.Community.Cleanup.Analysis.Models;
+using Umbraco.Community.Cleanup.Authorization;
 using Umbraco.Community.Cleanup.UnusedProperties.Models;
 
 namespace Umbraco.Community.Cleanup.UnusedProperties
@@ -25,6 +26,8 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         AnalysisTotalsModel GetTotals(UnusedPropertiesFilterModel filter);
 
         UnusedPropertyUsesResponseModel GetUses(IEnumerable<Guid> ids, CancellationToken cancellationToken);
+
+        List<UnusedPropertyKind> GetForbiddenKinds();
 
         Task<List<DeleteUnusedPropertyResultModel>> Delete(IEnumerable<Guid> ids, Guid userKey);
     }
@@ -49,6 +52,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         private readonly IOptionsMonitor<UnusedPropertiesConfiguration> _configuration;
         private readonly IActionLogger _actionLogger;
         private readonly IAnalysisHistoryService _analysisHistoryService;
+        private readonly IEnvironmentPermissionCheck _environmentPermissionCheck;
         private readonly ILogger<UnusedPropertiesService> _logger;
 
         public UnusedPropertiesService(
@@ -64,6 +68,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             IOptionsMonitor<UnusedPropertiesConfiguration> configuration,
             IActionLogger actionLogger,
             IAnalysisHistoryService analysisHistoryService,
+            IEnvironmentPermissionCheck environmentPermissionCheck,
             ILogger<UnusedPropertiesService> logger)
         {
             _scopeProvider = scopeProvider;
@@ -78,6 +83,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             _configuration = configuration;
             _actionLogger = actionLogger;
             _analysisHistoryService = analysisHistoryService;
+            _environmentPermissionCheck = environmentPermissionCheck;
             _logger = logger;
         }
 
@@ -302,6 +308,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                     TypeName = typeName,
                     IsInUse = uses.IsUsed(propertyType),
                     IsSkipped = skipRules.IsSkipped(propertyType, contentType, schema),
+                    IsForbidden = IsForbidden(kind.Value),
                     HasCustomEditor = HasCustomEditor(schema.DataTypes.GetValueOrDefault(propertyType.DataTypeId)),
                     DirectItems = directCount?.Items ?? 0,
                     AnalysisBlockItems = count?.BlockItems ?? 0,
@@ -335,6 +342,15 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             response.Types = types.Values.ToList();
 
             return response;
+        }
+
+        public List<UnusedPropertyKind> GetForbiddenKinds()
+        {
+            List<UnusedPropertyKind> forbiddenKinds = Enum.GetValues<UnusedPropertyKind>()
+                .Where(IsForbidden)
+                .ToList();
+
+            return forbiddenKinds;
         }
 
         public async Task<List<DeleteUnusedPropertyResultModel>> Delete(IEnumerable<Guid> ids, Guid userKey)
@@ -384,6 +400,12 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                 if (skipRules.IsSkipped(propertyType, contentType, schema))
                 {
                     result.Status = DeleteUnusedPropertyStatus.Skipped;
+                    continue;
+                }
+
+                if (IsForbidden(kind.Value))
+                {
+                    result.Status = DeleteUnusedPropertyStatus.Forbidden;
                     continue;
                 }
 
@@ -488,6 +510,19 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                 result.Status = status;
                 result.Message = message;
             }
+        }
+
+        // Without a property a type is saved again, so for Umbraco it is an update of the type
+        private bool IsForbidden(UnusedPropertyKind kind)
+        {
+            string permission = kind switch
+            {
+                UnusedPropertyKind.Media => EnvironmentPermissionCheck.UpdateMediaType,
+                UnusedPropertyKind.Member => EnvironmentPermissionCheck.UpdateMemberType,
+                _ => EnvironmentPermissionCheck.UpdateDocumentType
+            };
+
+            return _environmentPermissionCheck.IsDenied(permission);
         }
 
         private IContentTypeComposition? GetType(Guid key, UnusedPropertyKind kind)

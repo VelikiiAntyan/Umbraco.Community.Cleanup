@@ -98,8 +98,14 @@ export class UmbracoCommunityCleanupTableElement extends UmbTableElement {
       /* As text the header and its sort arrow stay together on the side that the column is aligned to */
       uui-table-head-cell button {
         display: block;
+        text-align: inherit;
         white-space: var(--cleanup-header-wrap, nowrap);
         word-spacing: -0.3em;
+      }
+
+      /* Umbraco before 17.6 sets the side of the column only on the text */
+      uui-table-head-cell button:has(> span[style*="text-align:right"]) {
+        text-align: right;
       }
 
       /*

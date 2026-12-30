@@ -30,7 +30,7 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 
 - Razor class library, `net10.0`, with `Nullable` and `ImplicitUsings` on. The client is built into `P/wwwroot/App_Plugins/UmbracoCommunityCleanup/`. The built files and `package-lock.json` are committed, so a build in Visual Studio needs no npm.
 - The solution is `Umbraco.Community.Cleanup.sln` in the root of the repository. It needs Visual Studio 2026 (.NET 10).
-- Package versions are in `P/Umbraco.Community.Cleanup.csproj`. The Umbraco packages have the range `[17.8.2, 18)`.
+- Package versions are in `P/Umbraco.Community.Cleanup.csproj`. The Umbraco packages have the range `[17.4.0, 18)`, see "NuGet package".
 - Version: one `<Version>` in the csproj. The target `WriteUmbracoPackageVersion` writes it into both `umbraco-package.json` files before each build. The backoffice uses it as the cache buster of the bundle URL, so raise it with every release.
 - Client (`P/Client`): Vite, TypeScript, Lit, `@umbraco-cms/backoffice`, Node 24.13 or newer. `npm run build` builds it, `npm run watch` rebuilds on change.
 - `npm run generate-client` rebuilds `P/Client/src/api` from the Swagger document `/umbraco/swagger/umbracocommunitycleanup/swagger.json`. Put the URL of the running site into the script in `P/Client/package.json` first, and do not commit it.
@@ -43,12 +43,16 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 
 - Manifests: `P/Client/src/section/manifest.ts` and one `manifest.ts` per tab. A tab is a `menuItem` and a `workspace` with its own entity type (`P/Client/src/constants.ts`), at `/umbraco/section/cleanup/workspace/<entityType>`. An entity type is unique in the whole backoffice, therefore the prefix `cleanup-`.
 - The sidebar is the plugin's own element (`P/Client/src/section/sidebar-menu.element.ts`): Umbraco's `menu` kind always shows a header, which would repeat the name of the section.
-- The menu items are the plugin's own element (`P/Client/src/section/menu-item.element.ts`): Umbraco's element does not highlight the open item after a page refresh. Umbraco fixed it in 17.11.0. On that version remove the `element` line in the five tab manifests. "Overview" still needs the element, because it is not a workspace.
+- The menu items are the plugin's own element (`P/Client/src/section/menu-item.element.ts`): Umbraco's element does not highlight the open item after a page refresh. Umbraco fixed it in 17.11.0. When that is the lowest version of the plugin, remove the `element` line in the five tab manifests. "Overview" still needs the element, because it is not a workspace.
 - Tab order: the `weight` in the manifests, for the menu and the Overview cards. The "Tabs" box has its own list, `TAB_BLOCKS` in `P/Client/src/section/cleanup-overview.element.ts`: change both.
 - Section access: the user's allowed sections must contain `Umbraco.Community.Cleanup.Section` (`P/Authorization/CleanupSectionHandler.cs`, policy on the base controller). Umbraco's own section check is internal.
 - User group: the package creates the group "Cleanup" (alias `cleanup`) with this section only. An admin adds it to a user (Users > user > Groups). A group that already exists is left as it is, a group deleted later is not made again.
 - Each tab also needs the Umbraco section whose data it changes: a condition on the menu item and Umbraco's policy on the controller. A tab opened by its URL without the section shows "To see this tab, you need access to the … section.". Workspace conditions are not used: with one, such a page shows a loader forever.
 - Umbraco's editing services do not check node permissions, only its controllers do. So the media and pages tabs check them for each item before a move, and their lists keep to the user's start nodes.
+- Environment Permissions: from 17.9.0 a site can forbid schema changes. Only Umbraco's controllers check that too, so the plugin asks the same service (`P/Authorization/EnvironmentPermissionCheck.cs`), found by its name because 17.4.0 does not have it:
+  - dictionary items and data types: their `Delete` permission. The tab shows a notice, "Delete" is off, the server answers 403;
+  - properties: the `Update` permission of the owning type (document types with element types, media types, member types). A forbidden property stays, with the reason in the confirm dialog;
+  - the lists, the analyses and "Download" work as before. Media and pages are content, Umbraco has no such permission for them.
 
 ## Database
 
@@ -110,11 +114,12 @@ Every tab extends `CleanupListWorkspaceBase` (`P/Client/src/components/list-work
 Media, pages and properties read all saved values, which is too slow for a request. An analysis does it in the background.
 
 - `P/Analysis/AnalysisRunner.cs` runs the three `ICleanupAnalysis`: `MediaUsage`, `PageLinks`, `UnusedProperties`. A server runs one at a time, the others wait in a queue. The start of one that is queued or running, on any server, is ignored.
-- First run: `P/Analysis/FirstAnalysisHandler.cs`, at the start of a `Single` or `SchedulingPublisher` server, for each analysis that has never finished.
+- First run: `P/Analysis/FirstAnalysisHandler.cs`, at the start of a server that is not a `Subscriber`, for each analysis that has never finished. Umbraco before 17.8 does not know the role yet at the start (`Unknown`), so there any server can do the first run.
 - `….AnalysisRun` holds the state of the run with its id, server and heartbeat. The server writes the heartbeat every 30 s. A run without one for 2 minutes counts as interrupted, and another server can start a new one.
 - Two servers can't run the same analysis: the start, the heartbeat and every write of a result check the run id under the lock `Constants.Locks.KeyValues`. A server that lost its run stops and can't write anything more.
 - `….AnalysisStarted` and `….AnalysisFinished` are written in the transaction that writes the result. A run that fails or stops keeps the previous result.
 - The actions also read the values saved since the start of the analysis minus 1 hour, so a use that is newer than the analysis is found.
+- A transaction that writes must write or take the lock before it reads. On SQLite one that reads first can't write any more when something else, for example a sign-in, wrote in between: it waits until the timeout of 1 hour, and the other analyses wait with it.
 - State line (`P/Client/src/components/analysis-status.element.ts`): green, orange from 3 days, red from 30 days. The server does not know how far a run is: the bar compares the time with the last run.
 
 History (`P/Analysis/AnalysisHistoryService.cs`):
@@ -240,10 +245,11 @@ Section `UmbracoCommunityCleanup` in `appsettings.json`. Each server reads its o
 
 ## After an Umbraco update
 
-Relies on in the server code: core tables read with SQL (`umbracoPropertyData`, `umbracoContentVersion`, `umbracoDocumentVersion`, `umbracoRelation`, `cmsPropertyType` and others), the file size in `umbracoBytes`, the file type in `umbracoExtension`, the lock `Constants.Locks.KeyValues`, the format of links in saved texts (`umb://document/` UDIs, `{localLink:<guid>}`). Check:
+Relies on in the server code: core tables read with SQL (`umbracoPropertyData`, `umbracoContentVersion`, `umbracoDocumentVersion`, `umbracoRelation`, `cmsPropertyType` and others), the file size in `umbracoBytes`, the file type in `umbracoExtension`, the lock `Constants.Locks.KeyValues`, the format of links in saved texts (`umb://document/` UDIs, `{localLink:<guid>}`), the name of the service `IEnvironmentPermissions` and of its permissions. Check:
 - every tab opens, "Run again" ends without an error;
 - "Unused media" shows file types, file sizes and a total size, its "Folder" filter shows folders with numbers;
-- a page linked only from a rich text is not in "Unpublished pages".
+- a page linked only from a rich text is not in "Unpublished pages";
+- on a site that denies `Umb.DataType.Delete` (`builder.EnvironmentPermissionsConfigurators()`) "Unused data types" shows the notice.
 
 Relies on in the client: the markup inside `umb-table` (`P/Client/src/components/table.element.ts` names it), the `header` and `footer` slots of `umb-body-layout` and the padding of its scroll area (`--uui-size-layout-1`), `uui-popover-container`, the `menu` slot with `umb-menu` in the sidebar, `UmbExtensionsManifestInitializer` with the `menuItem` manifests. Check:
 - the header of a table has the font of the rows, the sort arrow stands right after the header text, also in "File size" and in a header of two lines ("Items below" of the dictionary items on a laptop);
@@ -253,7 +259,7 @@ Relies on in the client: the markup inside `umb-table` (`P/Client/src/components
 - a filter chip opens its list below it;
 - the Overview has a card for each tab of the menu, the title of a tab has its icon, the menu starts with "Overview" without a header above it.
 
-On 17.11.0 remove the `element` line in the tab manifests, see "Section, menu and access".
+When 17.11.0 is the lowest version, remove the `element` line in the tab manifests, see "Section, menu and access".
 
 ## Test sites
 
@@ -286,12 +292,10 @@ Result, for each list: how many items were checked, which are used and where, an
 - Before a package is published: unzip it and look at the nuspec and the list of files, install it on a new empty site and open every tab.
 - Nothing of a private site goes into the repository or the package: names, addresses, emails, data, local paths.
 - `PathMap` in the csproj: without it the DLL holds the full path of the folder it was built in.
-- Lowest version 17.8.2 (decided for the beta): the plugin is built against it. A site on an older 17 gets its Umbraco packages raised by the install. `Swashbuckle.AspNetCore` has the version of Umbraco 17.8.2, so it raises nothing on a supported site.
+- Lowest version 17.4.0 (decided). On 17.3 nobody can sign in to the backoffice while the plugin is installed: there `configureClient` ends the session at once ("Your session has timed out"), fixed in 17.4.0. 17.0 to 17.2 also miss `configureClient` and `umbInfoModal` in the client, 17.0 and 17.1 `FilterAuthorizedAccessAsync` on the server.
+- The plugin is built against the lowest version, so a newer API does not compile: the range in the csproj and `@umbraco-cms/backoffice` in `P/Client/package.json`, without `^`. Change both together. A build does not show everything, the bug of 17.3 for one: sign in and open every tab on a running site with that version.
+- On an older 17 NuGet gives no error: it raises the packages that the plugin names and leaves the others (`Umbraco.Cms`, the database packages) as they are. `Umbraco.Cms.StaticAssets` is named for that reason, without it the old client meets the new server and the lists stay empty. `Umbraco.Cms` is not named, it would bring every database package and ImageSharp to each site.
 - No tag `umbraco-marketplace` (decided for the beta): with it the Umbraco Marketplace lists the package.
-- Umbraco 17.9.0 and newer let a site forbid schema changes (Environment Permissions). Only Umbraco's controllers check it, so the deletes of the plugin work anyway. This is a decision, named in both readme files.
-
-After the first beta:
-- A lower lowest version: `IContentPermissionService.FilterAuthorizedAccessAsync` exists from 17.2.0. `configureClient` in `P/Client/src/entrypoints/entrypoint.ts` does not exist in 17.0. Lower the version of `Swashbuckle.AspNetCore` together with the Umbraco packages, and open every tab on that version.
 - Umbraco 18 has no `OperationIdHandler` (`P/Composers/UmbracoCommunityCleanupApiComposer.cs`), so it needs a build of its own.
 
 ## Known gaps

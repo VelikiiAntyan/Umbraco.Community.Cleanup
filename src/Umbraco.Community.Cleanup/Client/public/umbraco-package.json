@@ -1,7 +1,7 @@
 {
   "id": "Umbraco.Community.Cleanup",
   "name": "Umbraco.Community.Cleanup",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0",
   "allowTelemetry": true,
   "extensions": [
     {

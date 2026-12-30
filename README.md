@@ -10,7 +10,7 @@
 ```
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-f5c1bc?labelColor=1b264f)](https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup/blob/main/LICENSE)
-![Umbraco 17.8.2 or newer](https://img.shields.io/badge/Umbraco-17.8.2%2B-f5c1bc?labelColor=1b264f)
+![Umbraco 17.4 or newer](https://img.shields.io/badge/Umbraco-17.4%2B-f5c1bc?labelColor=1b264f)
 ![.NET 10](https://img.shields.io/badge/.NET-10-f5c1bc?labelColor=1b264f)
 
 **Finds what your Umbraco 17 site no longer uses. You look through the lists and decide what goes.**
@@ -30,7 +30,7 @@ Every item is checked again right before it is removed. If a use is found, the i
 ## Start
 
 ```shell
-dotnet add package Umbraco.Community.Cleanup --prerelease
+dotnet add package Umbraco.Community.Cleanup
 ```
 
 1. Start the site. The first check of the content runs by itself.
@@ -44,7 +44,8 @@ It works without any settings. The Overview page shows the optional ones, with t
 - The plugin can miss a use, for example in another app or in a key that the code builds from parts. Look through a list before you delete.
 - With ModelsBuilder in the mode `InMemoryAuto` unused properties are listed, but can't be removed.
 - A backoffice label such as `#my_key` also counts as a use of the dictionary item `my.key`.
-- Since 17.9 Umbraco lets a site forbid schema changes (Environment Permissions). The plugin does not check that setting. On such a site give nobody the section Cleanup.
+- Since 17.9 Umbraco lets a site forbid schema changes (Environment Permissions). The plugin follows that setting: the lists still open, but what the site forbids can't be deleted.
+- On an Umbraco older than 17.4 update Umbraco first. The install would raise only a part of its packages.
 - Works on SQL Server and SQLite.
 
 ## Uninstall

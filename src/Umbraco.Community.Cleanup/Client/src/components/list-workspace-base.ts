@@ -227,6 +227,9 @@ export abstract class CleanupListWorkspaceBase<TItem extends { id: string }> ext
   protected _progress?: CleanupProgress;
 
   @state()
+  protected _isDeleteForbidden = false;
+
+  @state()
   protected _analysisStatus?: CleanupAnalysisStatus;
 
   @state()
@@ -824,6 +827,14 @@ export abstract class CleanupListWorkspaceBase<TItem extends { id: string }> ext
 
   protected renderNotice(notice: CleanupNotice) {
     return html`<div class="notice ${notice.level}">${notice.text}</div>`;
+  }
+
+  protected renderDeleteForbidden() {
+    if (!this._isDeleteForbidden) {
+      return nothing;
+    }
+
+    return this.renderNotice({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_deleteForbiddenNotice") });
   }
 
   protected async confirmItems(options: CleanupDialogOptions) {

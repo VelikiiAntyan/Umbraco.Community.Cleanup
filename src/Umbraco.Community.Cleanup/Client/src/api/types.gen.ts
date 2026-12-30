@@ -141,7 +141,7 @@ export type DeleteUnusedPropertyResultModel = {
     message?: string | null;
 };
 
-export type DeleteUnusedPropertyStatus = 'Removed' | 'NotFound' | 'InUse' | 'Skipped' | 'Failed';
+export type DeleteUnusedPropertyStatus = 'Removed' | 'NotFound' | 'InUse' | 'Skipped' | 'Forbidden' | 'Failed';
 
 export type DocumentTypeOptionResponseModel = {
     id: number;
@@ -321,6 +321,7 @@ export type UnusedDataTypesOrderBy = 'Name' | 'Editor' | 'EditorUi' | 'Folder' |
 
 export type UnusedDataTypesPageResponseModel = {
     total: number;
+    isDeleteForbidden: boolean;
     items: Array<UnusedDataTypeResponseModel>;
 };
 
@@ -346,6 +347,7 @@ export type UnusedDictionaryItemsOrderBy = 'Key' | 'Value' | 'Parent' | 'ItemsBe
 
 export type UnusedDictionaryItemsPageResponseModel = {
     total: number;
+    isDeleteForbidden: boolean;
     languages: Array<UnusedDictionaryItemLanguageResponseModel>;
     items: Array<UnusedDictionaryItemResponseModel>;
 };
@@ -391,6 +393,7 @@ export type UnusedPropertiesAnalysisResponseModel = {
     hasInMemoryModels: boolean;
     hasSourceCodeModels: boolean;
     isDeliveryApiEnabled: boolean;
+    forbiddenKinds: Array<UnusedPropertyKind>;
 };
 
 export type UnusedPropertiesFilterOptionsResponseModel = {
@@ -460,6 +463,7 @@ export type UnusedPropertyUsesItemResponseModel = {
     typeName: string;
     isInUse: boolean;
     isSkipped: boolean;
+    isForbidden: boolean;
     hasCustomEditor: boolean;
     directItems: number;
     analysisBlockItems: number;
@@ -766,6 +770,10 @@ export type PostUnusedDataTypesDeleteErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * Forbidden
+     */
+    403: unknown;
 };
 
 export type PostUnusedDataTypesDeleteResponses = {
@@ -858,6 +866,10 @@ export type PostUnusedDictionaryItemsDeleteErrors = {
      * The resource is protected and requires an authentication token
      */
     401: unknown;
+    /**
+     * Forbidden
+     */
+    403: unknown;
 };
 
 export type PostUnusedDictionaryItemsDeleteResponses = {

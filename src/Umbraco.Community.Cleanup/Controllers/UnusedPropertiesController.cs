@@ -167,6 +167,7 @@ namespace Umbraco.Community.Cleanup.Controllers
             status.HasInMemoryModels = _unusedPropertiesSiteCheck.HasInMemoryModels();
             status.HasSourceCodeModels = _unusedPropertiesSiteCheck.HasSourceCodeModels();
             status.IsDeliveryApiEnabled = _unusedPropertiesSiteCheck.IsDeliveryApiEnabled();
+            status.ForbiddenKinds = _unusedPropertiesService.GetForbiddenKinds();
             status.History = _analysisHistoryService.GetState(UnusedPropertiesAnalysisService.AnalysisName);
 
             return status;

@@ -180,6 +180,7 @@ const s = {
   propertiesInMemoryModelsNotice: "This site builds its ModelsBuilder models at runtime (InMemoryAuto). A property that a view reads as Model.PropertyName is not found, so a property in use can be listed. Remove is turned off.",
   propertiesSourceCodeModelsNotice: "This site has ModelsBuilder models in its code. The models name every property alias, so the properties of types that have models are not listed.",
   propertiesDeliveryApiNotice: "The Delivery API is on. A headless front end can read any property without its alias appearing in the site's code. Check each property before you remove it.",
+  propertiesForbiddenNotice: "This site forbids changes to some types (Environment Permissions). Properties of these kinds can't be removed: %0%.",
   propertiesRemoveHeadline: "Remove properties",
   propertiesRemoveText: (e, t) => e === 1 ? "Remove this property from its type? Its values are deleted in every version of every item, for good." : `Remove these ${t} properties from their types? Their values are deleted in every version of every item, for good.`,
   propertiesNoneRemovable: "None of the selected properties can be removed.",
@@ -244,6 +245,7 @@ const s = {
   clearSelection: "Clear selection",
   keepPageOpen: "Keep this page open",
   deleteConfirm: "Delete",
+  deleteForbiddenNotice: "This site forbids deleting these items (Environment Permissions). Delete is turned off.",
   moveToRecycleBin: "Move to recycle bin",
   progressChecking: "Checking %0% of %1%",
   progressDeleting: "Deleting %0% of %1%",
@@ -273,6 +275,7 @@ const s = {
   checkFailed: "The selected items could not be checked. Try again.",
   statusNotFound: "it was not found",
   statusNotAllowed: "you have no permission",
+  statusForbidden: "this site forbids it (Environment Permissions)",
   statusFailed: "it failed",
   statusFailedSeeLog: "it failed, the details are in the Umbraco log",
   moveBlocked: "another item refers to it, so Umbraco blocks the move",
@@ -376,4 +379,4 @@ const s = {
 export {
   h as default
 };
-//# sourceMappingURL=en-D7jZMhRG.js.map
+//# sourceMappingURL=en-hif5eXWt.js.map

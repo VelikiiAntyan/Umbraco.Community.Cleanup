@@ -282,7 +282,7 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
       }
 
       const removable = data.items
-        .filter((item) => !item.isInUse && !item.isSkipped)
+        .filter((item) => !item.isInUse && !item.isSkipped && !item.isForbidden)
         .sort((first, second) => this.#compareByTypeAndName(first, second));
 
       const skipped = this.#dialogSkippedItems(ids, data);
@@ -458,6 +458,12 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
           name: this.itemName(item),
           reason: this.localize.term("umbracoCommunityCleanup_propertiesStatusSkipped"),
         });
+      } else if (item.isForbidden) {
+        skippedItems.push({
+          id,
+          name: this.itemName(item),
+          reason: this.localize.term("umbracoCommunityCleanup_statusForbidden"),
+        });
       }
     }
 
@@ -496,6 +502,8 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
         return this.localize.term("umbracoCommunityCleanup_propertiesStatusInUse");
       case "Skipped":
         return this.localize.term("umbracoCommunityCleanup_propertiesStatusSkipped");
+      case "Forbidden":
+        return this.localize.term("umbracoCommunityCleanup_statusForbidden");
       default:
         return this.failedText(result.message);
     }
@@ -726,6 +734,12 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
     const notices: Array<CleanupNotice> = [];
     if (this.#analysis?.hasInMemoryModels) {
       notices.push({ level: "danger", text: this.localize.term("umbracoCommunityCleanup_propertiesInMemoryModelsNotice") });
+    }
+
+    const forbiddenKinds = this.#analysis?.forbiddenKinds ?? [];
+    if (forbiddenKinds.length > 0) {
+      const kinds = forbiddenKinds.map((kind) => this.#kindText(kind)).join(", ");
+      notices.push({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_propertiesForbiddenNotice", kinds) });
     }
 
     if (this.#analysis?.hasSourceCodeModels) {

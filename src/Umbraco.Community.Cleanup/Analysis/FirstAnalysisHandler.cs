@@ -50,9 +50,8 @@ namespace Umbraco.Community.Cleanup.Analysis
                 _logger.LogError(ex, "Could not reset the state of analyses stopped by the last shutdown");
             }
 
-            ServerRole serverRole = _serverRoleAccessor.CurrentServerRole;
-            bool isMainServer = serverRole == ServerRole.Single || serverRole == ServerRole.SchedulingPublisher;
-            if (isMainServer == false)
+            // Umbraco before 17.8 does not know the role yet when the site starts: it is Unknown then
+            if (_serverRoleAccessor.CurrentServerRole == ServerRole.Subscriber)
             {
                 return;
             }

@@ -25,5 +25,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties.Models
         public bool HasSourceCodeModels { get; set; }
 
         public bool IsDeliveryApiEnabled { get; set; }
+
+        public List<UnusedPropertyKind> ForbiddenKinds { get; set; } = new();
     }
 }

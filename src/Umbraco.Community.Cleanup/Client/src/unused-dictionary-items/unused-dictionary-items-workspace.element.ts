@@ -126,6 +126,7 @@ export class UnusedDictionaryItemsWorkspaceElement extends CleanupListWorkspaceB
 
   protected override itemsLoaded(page: UnusedDictionaryItemsPageResponseModel) {
     this._languages = page.languages;
+    this._isDeleteForbidden = page.isDeleteForbidden;
   }
 
   protected resetFilters() {
@@ -362,7 +363,7 @@ export class UnusedDictionaryItemsWorkspaceElement extends CleanupListWorkspaceB
         look="primary"
         color="danger"
         label=${this.localize.term("umbracoCommunityCleanup_deleteConfirm")}
-        ?disabled=${count === 0 || this._busy}
+        ?disabled=${count === 0 || this._busy || this._isDeleteForbidden}
         .state=${isDeleting ? "waiting" : undefined}
         @click=${() => this.#deleteSelected()}></uui-button>
     `;
@@ -374,6 +375,7 @@ export class UnusedDictionaryItemsWorkspaceElement extends CleanupListWorkspaceB
       headline: this.localize.term("umbracoCommunityCleanup_unusedDictionaryItems"),
       description: this.localize.term("umbracoCommunityCleanup_dictionaryDescription"),
       unitText: (count) => this.localize.term("umbracoCommunityCleanup_dictionaryUnit", count),
+      notices: this.renderDeleteForbidden(),
       actions: this.#renderActions(),
       columns: this.#columns,
       emptyText: this.localize.term("umbracoCommunityCleanup_dictionaryEmpty"),
