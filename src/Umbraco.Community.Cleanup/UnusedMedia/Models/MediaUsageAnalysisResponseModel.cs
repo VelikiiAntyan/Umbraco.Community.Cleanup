@@ -2,22 +2,8 @@ using Umbraco.Community.Cleanup.Analysis.Models;
 
 namespace Umbraco.Community.Cleanup.UnusedMedia.Models
 {
-    public class MediaUsageAnalysisResponseModel
+    public class MediaUsageAnalysisResponseModel : AnalysisStatusModel
     {
-        public bool IsRunning { get; set; }
-
-        public bool IsQueued { get; set; }
-
-        public DateTimeOffset? RunningSince { get; set; }
-
-        public bool LastRunFailed { get; set; }
-
-        public bool LastRunInterrupted { get; set; }
-
-        public DateTimeOffset? LastAnalysisStarted { get; set; }
-
-        public DateTimeOffset? LastAnalysisFinished { get; set; }
-
         public AnalysisHistoryStateResponseModel? History { get; set; }
     }
 

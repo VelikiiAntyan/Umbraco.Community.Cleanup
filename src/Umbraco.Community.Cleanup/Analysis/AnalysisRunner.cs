@@ -127,7 +127,7 @@ namespace Umbraco.Community.Cleanup.Analysis
                 {
                     status.IsRunning = run.State == AnalysisRunState.Running;
                     status.IsQueued = run.State == AnalysisRunState.Queued;
-                    status.RunningSince = AsUtcOffset(run.SinceUtc);
+                    status.RunningSince = run.SinceUtc.AsUtc();
                 }
 
                 status.LastRunFailed = run.State == AnalysisRunState.Failed;
@@ -137,8 +137,8 @@ namespace Umbraco.Community.Cleanup.Analysis
 
             if (lastAnalysis != null)
             {
-                status.LastAnalysisStarted = AsUtcOffset(lastAnalysis.StartedUtc);
-                status.LastAnalysisFinished = AsUtcOffset(lastAnalysis.FinishedUtc);
+                status.LastAnalysisStarted = lastAnalysis.StartedUtc.AsUtc();
+                status.LastAnalysisFinished = lastAnalysis.FinishedUtc.AsUtc();
             }
 
             return status;
@@ -521,14 +521,6 @@ namespace Umbraco.Community.Cleanup.Analysis
             bool isStale = DateTime.UtcNow - run.HeartbeatUtc > _staleAfter;
 
             return isStale;
-        }
-
-        private static DateTimeOffset AsUtcOffset(DateTime value)
-        {
-            DateTime utcValue = DateTime.SpecifyKind(value, DateTimeKind.Utc);
-            var offset = new DateTimeOffset(utcValue);
-
-            return offset;
         }
 
         private class ActiveAnalysis

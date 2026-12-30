@@ -121,7 +121,7 @@ namespace Umbraco.Community.Cleanup.UnusedDataTypes
                 DataTypeAuditRowModel? lastSave = audit.LastSaves.GetValueOrDefault(dataType.Id);
                 if (lastSave != null)
                 {
-                    item.LastSaveDate = AsUtc(lastSave.Datestamp);
+                    item.LastSaveDate = lastSave.Datestamp.AsUtc();
                     item.LastSaveUserName = GetUserName(users, lastSave.UserId);
                 }
 
@@ -466,10 +466,10 @@ namespace Umbraco.Community.Cleanup.UnusedDataTypes
         {
             if (auditCreateDates.TryGetValue(dataType.Id, out DateTime auditCreateDate))
             {
-                return AsUtc(auditCreateDate);
+                return auditCreateDate.AsUtc();
             }
 
-            return AsUtc(dataType.CreateDate);
+            return dataType.CreateDate.AsUtc();
         }
 
         private async Task<Dictionary<int, string>> GetFolderPaths()
@@ -529,18 +529,6 @@ namespace Umbraco.Community.Cleanup.UnusedDataTypes
             string name = user.Name ?? user.Username;
 
             return name;
-        }
-
-        private static DateTimeOffset AsUtc(DateTime value)
-        {
-            DateTime utcValue = value.Kind switch
-            {
-                DateTimeKind.Utc => value,
-                DateTimeKind.Local => value.ToUniversalTime(),
-                _ => DateTime.SpecifyKind(value, DateTimeKind.Utc)
-            };
-
-            return new DateTimeOffset(utcValue);
         }
     }
 }

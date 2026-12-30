@@ -92,7 +92,6 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         private const string _collectionColumns = "includeProperties";
         private const string _collectionColumnAlias = "alias";
         private const string _collectionColumnIsSystem = "isSystem";
-        private const string _staticGetterPrefix = "Get";
 
         private static readonly List<string> _skippedJsonFileSuffixes = new List<string>
         {
@@ -384,7 +383,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                 string modelName = UmbracoServices.GetClrName(_shortStringHelper, null, alias);
                 IEnumerable<string> otherNames = compiledNames.TryGetValue(alias, out HashSet<string>? names)
                     ? names
-                    : new[] { _staticGetterPrefix + modelName };
+                    : new[] { GeneratedModelReader.StaticGetterPrefix + modelName };
 
                 bool isRead = otherNames.Prepend(modelName).Any(x => viewWords.Contains(x) || codePropertyNames.Contains(x) || codeLiterals.Contains(x));
                 if (isRead)

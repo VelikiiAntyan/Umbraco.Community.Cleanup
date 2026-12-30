@@ -2,22 +2,8 @@
 
 namespace Umbraco.Community.Cleanup.UnpublishedPages.Models
 {
-    public class PageLinkAnalysisResponseModel
+    public class PageLinkAnalysisResponseModel : AnalysisStatusModel
     {
-        public bool IsRunning { get; set; }
-
-        public bool IsQueued { get; set; }
-
-        public DateTimeOffset? RunningSince { get; set; }
-
-        public bool LastRunFailed { get; set; }
-
-        public bool LastRunInterrupted { get; set; }
-
-        public DateTimeOffset? LastAnalysisStarted { get; set; }
-
-        public DateTimeOffset? LastAnalysisFinished { get; set; }
-
         public AnalysisHistoryStateResponseModel? History { get; set; }
     }
 

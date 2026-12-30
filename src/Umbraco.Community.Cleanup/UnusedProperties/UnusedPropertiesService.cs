@@ -239,7 +239,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             if (lastAnalysis != null)
             {
                 changedSinceUtc = lastAnalysis.StartedUtc - _changedSinceMargin;
-                response.ChangedSince = new DateTimeOffset(DateTime.SpecifyKind(changedSinceUtc.Value, DateTimeKind.Utc));
+                response.ChangedSince = changedSinceUtc.Value.AsUtc();
             }
 
             PropertySchema schema;
@@ -823,31 +823,12 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                 EditorAlias = candidate.DataType?.EditorAlias ?? string.Empty,
                 DirectItems = candidate.Count.DirectItems,
                 BlockItems = candidate.Count.BlockItems,
-                LastValueDate = AsUtc(candidate.Count.LastValueDate),
+                LastValueDate = candidate.Count.LastValueDate?.AsUtc(),
                 HasValues = candidate.HasValues,
                 HasCustomEditor = candidate.HasCustomEditor
             };
 
             return item;
-        }
-
-        private static DateTimeOffset? AsUtc(DateTime? value)
-        {
-            if (value == null)
-            {
-                return null;
-            }
-
-            DateTime utcValue = value.Value.Kind switch
-            {
-                DateTimeKind.Utc => value.Value,
-                DateTimeKind.Local => value.Value.ToUniversalTime(),
-                _ => DateTime.SpecifyKind(value.Value, DateTimeKind.Utc)
-            };
-
-            var offset = new DateTimeOffset(utcValue);
-
-            return offset;
         }
     }
 }

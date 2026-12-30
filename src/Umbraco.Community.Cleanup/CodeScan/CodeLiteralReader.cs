@@ -33,7 +33,6 @@ namespace Umbraco.Community.Cleanup.CodeScan
         private const string _assembliesSetting = CodeScanConfiguration.ConfigurationName + ":" + nameof(CodeScanConfiguration.Assemblies);
         private const string _assemblyCompanyAttribute = "AssemblyCompanyAttribute";
         private const string _getterPrefix = "get_";
-        private const string _staticGetterPrefix = "Get";
 
         private readonly CodeScanConfiguration _configuration;
         private readonly ILogger<CodeLiteralReader> _logger;
@@ -386,7 +385,7 @@ namespace Umbraco.Community.Cleanup.CodeScan
                     {
                         texts.PropertyNames.Add(methodName[_getterPrefix.Length..]);
                     }
-                    else if (methodName.StartsWith(_staticGetterPrefix, StringComparison.Ordinal))
+                    else if (methodName.StartsWith(GeneratedModelReader.StaticGetterPrefix, StringComparison.Ordinal))
                     {
                         texts.PropertyNames.Add(methodName);
                     }

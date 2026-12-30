@@ -94,7 +94,7 @@ namespace Umbraco.Community.Cleanup.Analysis
 
                 state.Previous = new AnalysisPreviousResponseModel
                 {
-                    Finished = AsUtc(previousRecord.Finished),
+                    Finished = previousRecord.Finished.AsUtc(),
                     ItemCount = previousRecord.ItemCount,
                     RemovedCount = previousRecord.RemovedCount + lastRecord.RemovedCount
                 };
@@ -118,7 +118,7 @@ namespace Umbraco.Community.Cleanup.Analysis
                 AnalysisHistoryTableModel record = records[i];
                 var item = new AnalysisHistoryItemResponseModel
                 {
-                    Finished = AsUtc(record.Finished),
+                    Finished = record.Finished.AsUtc(),
                     ItemCount = record.ItemCount,
                     TotalFileSize = record.TotalFileSize
                 };
@@ -148,14 +148,6 @@ namespace Umbraco.Community.Cleanup.Analysis
                 .OrderBy("h.id DESC");
 
             return sql;
-        }
-
-        private static DateTimeOffset AsUtc(DateTime value)
-        {
-            DateTime utcValue = DateTime.SpecifyKind(value, DateTimeKind.Utc);
-            var offset = new DateTimeOffset(utcValue);
-
-            return offset;
         }
     }
 }

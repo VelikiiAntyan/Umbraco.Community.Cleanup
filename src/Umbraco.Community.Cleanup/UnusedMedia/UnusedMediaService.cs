@@ -151,7 +151,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                     FileUrl = path,
                     ThumbnailUrl = GetImageUrl(path, _thumbnailSize),
                     PreviewUrl = GetImageUrl(path, _previewSize),
-                    CreateDate = AsUtc(row.CreateDate),
+                    CreateDate = row.CreateDate.AsUtc(),
                     FileType = row.FileType ?? string.Empty,
                     FileSize = row.FileSize,
                     UsedOnlyByTrashedItems = row.UsedOnlyByTrashedItems
@@ -1193,20 +1193,6 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             }
 
             return users;
-        }
-
-        private static DateTimeOffset AsUtc(DateTime value)
-        {
-            DateTime utcValue = value.Kind switch
-            {
-                DateTimeKind.Utc => value,
-                DateTimeKind.Local => value.ToUniversalTime(),
-                _ => DateTime.SpecifyKind(value, DateTimeKind.Utc)
-            };
-
-            var offset = new DateTimeOffset(utcValue);
-
-            return offset;
         }
     }
 }

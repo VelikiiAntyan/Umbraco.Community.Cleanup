@@ -14,15 +14,16 @@ namespace Umbraco.Community.Cleanup.CodeScan
     // Finds the models that ModelsBuilder generated into an assembly. They name every alias, so a name there is not a use, only other code that reads a model is
     public static class GeneratedModelReader
     {
-        private const string _modelAttribute = "PublishedModelAttribute";
+        public const string ModelAttribute = "PublishedModelAttribute";
+        public const string StaticGetterPrefix = "Get";
+
         private const string _propertyAttribute = "ImplementPropertyTypeAttribute";
         private const string _generatedAttribute = "GeneratedCodeAttribute";
         private const string _generatorName = "Umbraco.ModelsBuilder";
-        private const string _staticGetterPrefix = "Get";
 
         public static GeneratedModels? Read(MetadataReader reader)
         {
-            bool canHaveModels = reader.TypeReferences.Any(x => reader.StringComparer.Equals(reader.GetTypeReference(x).Name, _modelAttribute));
+            bool canHaveModels = reader.TypeReferences.Any(x => reader.StringComparer.Equals(reader.GetTypeReference(x).Name, ModelAttribute));
             if (canHaveModels == false)
             {
                 return null;
@@ -32,7 +33,7 @@ namespace Umbraco.Community.Cleanup.CodeScan
             foreach (TypeDefinitionHandle handle in reader.TypeDefinitions)
             {
                 TypeDefinition type = reader.GetTypeDefinition(handle);
-                if (AttributeReader.HasAttribute(reader, type.GetCustomAttributes(), _modelAttribute))
+                if (AttributeReader.HasAttribute(reader, type.GetCustomAttributes(), ModelAttribute))
                 {
                     AddModel(reader, type, models);
                 }
@@ -85,7 +86,7 @@ namespace Umbraco.Community.Cleanup.CodeScan
                 names.Add(name);
 
                 // The model of a composition also has a static method for each property
-                string staticGetter = _staticGetterPrefix + name;
+                string staticGetter = StaticGetterPrefix + name;
                 if (staticGetters.Contains(staticGetter))
                 {
                     names.Add(staticGetter);

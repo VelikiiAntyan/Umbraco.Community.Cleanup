@@ -6,7 +6,6 @@ namespace Umbraco.Community.Cleanup.CodeScan
     {
         private const string _stringType = nameof(PrimitiveTypeCode.String);
         private const string _systemType = "System.Type";
-        private const string _modelAttribute = "PublishedModelAttribute";
 
         private static readonly AttributeTypeProvider _typeProvider = new();
 
@@ -30,7 +29,7 @@ namespace Umbraco.Community.Cleanup.CodeScan
                 }
 
                 // On a model the attributes name the alias of the type and those of its properties
-                bool isOfModel = models != null && (attributeName == _modelAttribute || models.Members.Contains(attribute.Parent));
+                bool isOfModel = models != null && (attributeName == GeneratedModelReader.ModelAttribute || models.Members.Contains(attribute.Parent));
                 if (isOfModel)
                 {
                     continue;

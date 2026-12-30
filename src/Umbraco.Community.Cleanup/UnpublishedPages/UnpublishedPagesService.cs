@@ -269,7 +269,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
                     RootPageName = rootPageNames.GetValueOrDefault(rootPageId),
                     TypeName = row.TypeName,
                     State = state,
-                    CreateDate = AsUtc(row.CreateDate),
+                    CreateDate = row.CreateDate.AsUtc(),
                     PagesBelow = GetPagesBelowTotal(pagesBelow, row.Id),
                     HasPublishedPagesBelow = HasPublishedPagesBelow(pagesBelow, row.Id)
                 };
@@ -281,7 +281,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
 
                 if (row.LastEditDate != null)
                 {
-                    item.LastEditDate = AsUtc(row.LastEditDate.Value);
+                    item.LastEditDate = row.LastEditDate.Value.AsUtc();
                 }
 
                 if (row.LastEditUserId != null)
@@ -291,7 +291,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
 
                 if (lastPublish != null)
                 {
-                    item.LastPublishDate = AsUtc(lastPublish.VersionDate);
+                    item.LastPublishDate = lastPublish.VersionDate.AsUtc();
                     if (lastPublish.UserId != null)
                     {
                         item.LastPublishUserName = userNames.GetValueOrDefault(lastPublish.UserId.Value);
@@ -301,7 +301,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
                 UnpublishedPageAuditRowModel? lastUnpublish = lastUnpublishes.GetValueOrDefault(row.Id);
                 if (lastUnpublish != null)
                 {
-                    item.UnpublishDate = AsUtc(lastUnpublish.Datestamp);
+                    item.UnpublishDate = lastUnpublish.Datestamp.AsUtc();
                     if (lastUnpublish.UserId != null)
                     {
                         item.UnpublishUserName = userNames.GetValueOrDefault(lastUnpublish.UserId.Value);
@@ -1491,19 +1491,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
 
         private static HashSet<int> ParsePathIds(string? path)
         {
-            var ids = new HashSet<int>();
-            if (string.IsNullOrEmpty(path))
-            {
-                return ids;
-            }
-
-            foreach (string part in path.Split(','))
-            {
-                if (int.TryParse(part, out int id))
-                {
-                    ids.Add(id);
-                }
-            }
+            HashSet<int> ids = ParsePathIdsDeepestFirst(path).ToHashSet();
 
             return ids;
         }
@@ -1824,20 +1812,6 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
             }
 
             return userNames;
-        }
-
-        private static DateTimeOffset AsUtc(DateTime value)
-        {
-            DateTime utcValue = value.Kind switch
-            {
-                DateTimeKind.Utc => value,
-                DateTimeKind.Local => value.ToUniversalTime(),
-                _ => DateTime.SpecifyKind(value, DateTimeKind.Utc)
-            };
-
-            var offset = new DateTimeOffset(utcValue);
-
-            return offset;
         }
     }
 }
