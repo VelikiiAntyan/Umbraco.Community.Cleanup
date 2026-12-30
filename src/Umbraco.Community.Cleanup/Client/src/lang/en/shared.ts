@@ -96,6 +96,8 @@ export default {
   useKindMedia: "Media",
   useKindMember: "Member",
   useKindTable: "Table",
+  useKindFile: "File",
+  useKindSetting: "Setting",
   useKindOther: "Item",
   analysisLast: "Checked %0%",
   analysisJustNow: "just now",

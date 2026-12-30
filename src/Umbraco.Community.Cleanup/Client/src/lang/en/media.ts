@@ -28,7 +28,7 @@ export default {
   mediaHiddenNew: (days: number) => `files added in the last ${days} days`,
   mediaHiddenUsedOnlyInRecycleBin: "files used only in the recycle bin",
   mediaShowHidden: "Show these files",
-  mediaFirstRun: "The check reads all content to find files that nothing uses. It takes a few minutes.",
+  mediaFirstRun: "The check reads all content and the code of the site to find files that nothing uses. It takes a few minutes.",
   mediaMoveHeadline: "Move media to the recycle bin",
   mediaMoveText: (count: number, shown: string) =>
     count === 1 ? "Move this media item to the recycle bin?" : `Move these ${shown} media items to the recycle bin?`,

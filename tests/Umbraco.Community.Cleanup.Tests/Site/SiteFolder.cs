@@ -1,3 +1,4 @@
+using System.Text;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -41,7 +42,7 @@ namespace Umbraco.Community.Cleanup.Tests.Site
         }
 
         // It can use the DLLs that are in the folder already
-        public void AddAssembly(string name, IEnumerable<string> files, OptimizationLevel optimization = OptimizationLevel.Release)
+        public void AddAssembly(string name, IEnumerable<string> files, OptimizationLevel optimization = OptimizationLevel.Release, string? embeddedFile = null)
         {
             IEnumerable<string> referencePaths = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
                 .Split(System.IO.Path.PathSeparator)
@@ -54,7 +55,13 @@ namespace Umbraco.Community.Cleanup.Tests.Site
                 referencePaths.Select(x => MetadataReference.CreateFromFile(x)),
                 new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, optimizationLevel: optimization));
 
-            EmitResult result = compilation.Emit(System.IO.Path.Combine(Path, name + ".dll"));
+            var resources = new List<ResourceDescription>();
+            if (embeddedFile != null)
+            {
+                resources.Add(new ResourceDescription("file.html", () => new MemoryStream(Encoding.UTF8.GetBytes(embeddedFile)), true));
+            }
+
+            EmitResult result = compilation.Emit(System.IO.Path.Combine(Path, name + ".dll"), manifestResources: resources);
             if (result.Success == false)
             {
                 throw new InvalidOperationException(string.Join(Environment.NewLine, result.Diagnostics));

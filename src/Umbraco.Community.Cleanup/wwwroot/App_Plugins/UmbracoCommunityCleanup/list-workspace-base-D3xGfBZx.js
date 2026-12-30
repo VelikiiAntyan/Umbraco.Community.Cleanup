@@ -4,7 +4,7 @@ import { umbInfoModal as $t, umbConfirmModal as Ct } from "@umbraco-cms/backoffi
 import { UMB_NOTIFICATION_CONTEXT as zt } from "@umbraco-cms/backoffice/notification";
 import { tryExecute as St, UmbCancelError as Ce, UmbApiError as kt } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles as Et } from "@umbraco-cms/backoffice/style";
-import { D as j, P as Te, a as Ot } from "./bundle.manifests-DnypKzn1.js";
+import { D as j, P as Te, a as Ot } from "./bundle.manifests-C700_jr1.js";
 import { O as Pt, P as Z, Q as oe } from "./tab-icon.element-BpcrKapV.js";
 import { UmbChangeEvent as fe } from "@umbraco-cms/backoffice/event";
 import { formatBytes as Dt } from "@umbraco-cms/backoffice/utils";
@@ -2535,4 +2535,4 @@ export {
   Mi as p,
   Ti as s
 };
-//# sourceMappingURL=list-workspace-base-euLUZbu5.js.map
+//# sourceMappingURL=list-workspace-base-D3xGfBZx.js.map

@@ -1,7 +1,7 @@
 import { html as f, property as C, state as w, customElement as E } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement as b } from "@umbraco-cms/backoffice/lit-element";
 import { ensureSlash as $ } from "@umbraco-cms/backoffice/router";
-import { a as y } from "./bundle.manifests-DnypKzn1.js";
+import { a as y } from "./bundle.manifests-C700_jr1.js";
 var g = Object.defineProperty, O = Object.getOwnPropertyDescriptor, d = (t) => {
   throw TypeError(t);
 }, u = (t, e, n, i) => {
@@ -51,4 +51,4 @@ export {
   s as UmbracoCommunityCleanupMenuItemElement,
   N as default
 };
-//# sourceMappingURL=menu-item.element-B-snuJk3.js.map
+//# sourceMappingURL=menu-item.element-Y8Z3pCM-.js.map

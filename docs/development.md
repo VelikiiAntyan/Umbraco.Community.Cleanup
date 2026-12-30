@@ -10,7 +10,7 @@ A backoffice section "Cleanup" with an Overview and five tabs. Each tab lists it
 
 | Tab | Lists | Removes | Needs the section |
 |---|---|---|---|
-| Unused media | files that no reference, saved value or extra table uses | to the media recycle bin | Media |
+| Unused media | files that no reference, saved value, extra table, code, file or setting of the site uses | to the media recycle bin | Media |
 | Unpublished pages | pages that are not published and that nothing outside the recycle bin uses | to the content recycle bin, with all pages below | Content |
 | Unused dictionary items | items whose key is not in the site's code, views or backoffice labels | for good | Translation |
 | Unused properties | property types whose alias or model name is not in code, views, settings, labels or `App_Plugins` | for good, with all values | Settings |
@@ -143,11 +143,18 @@ Code: `P/UnusedMedia/`, shared readers in `P/References/`, client `P/Client/src/
 What counts as a use:
 - a relation whose type is a dependency (`isDependency`), from an item outside the recycle bin;
 - the key, the UDI or the file path in a saved value: the current version of every document, media item, member and blueprint, and the published version of a published document;
-- a column of an extra table from the settings.
+- a column of an extra table from the settings;
+- the key, the UDI or the file path in the DLLs, the files and the settings of the site (`MediaCodeReader`), also in a comment.
 
-Relations and values are both needed: links in rich texts converted from 13 have no relation. A media item that holds its own key or path does not use itself. Old versions, logs and files on disk are not a use.
+Relations and values are both needed: links in rich texts converted from 13 have no relation. A media item that holds its own key or path does not use itself. Old versions and logs are not a use.
 
 - Path matching (`MediaReferenceFinder`): the folder decides, not the file name. A path with another or a cut file name counts for every file of the folder, a doubtful match counts as a use. `\/` and `%2F` are read as `/`.
+- `MediaCodeReader` reads:
+  - every DLL of the site with its attributes and the files inside it, once per app run. `CodeScan:Assemblies` does not limit it: a key or a path is not there by chance, as an alias can be;
+  - the files of the content root and the web root with an extension from `_fileExtensions`, through the file providers of the site, so in development also the static files of referenced projects;
+  - the settings as the site sees them, so environment variables too.
+- It skips what names media without using them: `uSync` folders, the media folder, the logs, `*.staticwebassets.*`. Also `bin`, `obj`, `umbraco` and `node_modules`.
+- It keeps what it found in a file until the size or the date of the file changes, so a check before a move mostly lists the files. With 200 DLLs and 3,000 files the first check takes 2 s, a later one 0.1 s.
 - Never listed: folders, items with children, items in the recycle bin.
 - Media used only by items in the recycle bin are hidden by a filter that is on by default. The tag shows the state at the last analysis.
 - Default filter "Added to": 30 days ago, so a new upload that is not placed yet is not listed.
@@ -155,7 +162,7 @@ Relations and values are both needed: links in rich texts converted from 13 have
 - The file size and the file type are saved by the analysis, because reading them for the list is slow. The size is that of the original files, without the resized copies of the image cache.
 - Folder filter: a folder includes everything below it. The list holds the folders with the most files (`_maxFolderOptions`) and always the chosen one.
 - The list joins the candidates to `umbracoNode` instead of checking `umbracoRelation` per row: that table has no index on `childId` alone.
-- `delete` and `uses` check an item again: the relations, the values saved since the last analysis and the extra tables.
+- `delete` and `uses` check an item again: the relations, the values saved since the last analysis, the extra tables, the code, the files and the settings.
 - `DisableDeleteWhenReferenced`: when on, Umbraco refuses the move while any relation except "relate parent on delete" points to the item, also from the recycle bin. The dialog shows such items under "Will not be moved".
 
 ## Unpublished pages
@@ -249,7 +256,7 @@ Section `UmbracoCommunityCleanup` in `appsettings.json`. Each server reads its o
 | `UnpublishedPages:ExtraSources` | the same for pages |
 | `UnpublishedPages:SkipDocumentTypes` | types whose pages are never listed |
 | `UnpublishedPages:KeepPagesWithValueIn` | a page with a value in one of these properties stays |
-| `CodeScan:Assemblies` | the only DLLs to scan; empty: every DLL that references Umbraco, without Umbraco's own. DLLs that can read ModelsBuilder models are always scanned |
+| `CodeScan:Assemblies` | the only DLLs to scan for dictionary keys and properties; empty: every DLL that references Umbraco, without Umbraco's own. DLLs that can read ModelsBuilder models are always scanned |
 | `UnusedProperties:SkipTabs` | tabs and groups whose properties are never listed |
 | `UnusedProperties:SkipTypes` | the same for the properties that a type owns |
 | `UnusedProperties:SkipProperties` | `alias` or `typeAlias.alias` |
@@ -266,7 +273,7 @@ They cover the rules that decide if an item is in use, for all five lists, so th
 - A change of a rule changes its test in the same commit. A new rule gets a test for a use and a test for something that only looks like one. Then break the rule in the code once: the test has to fail.
 - `Site/SiteFolder.cs`: the folder of a made-up site. A test puts views, JSON files and DLLs into it, compiled from the text in the test. While it exists it is the base directory of the app.
 - `Site/SiteModels.cs`: ModelsBuilder models of made-up types, written by the generator of Umbraco, so a change of its output shows up in the tests.
-- `Site/UmbracoSite.cs`: a real Umbraco with the plugin on a new SQLite database, started once for all tests that need a database. A test makes its own items and looks only at them. The settings and the site's DLL are given at the start, views can be added later.
+- `Site/UmbracoSite.cs`: a real Umbraco with the plugin on a new SQLite database, started once for all tests that need a database. A test makes its own items and looks only at them. The settings and the site's DLL are given at the start, views and files of the web root can be added later.
 - The tests run one after another, because the base directory is one for the whole process.
 - They run on SQLite only. After a change of a SQL query check it on SQL Server too.
 - Only made-up names and data, the repository is public.
@@ -349,7 +356,8 @@ A version on nuget.org can't be replaced, only hidden, so the checks of "NuGet p
 ## Known gaps
 
 - Media: a move takes seconds per item and runs only while the browser tab is open. A list with hundreds of thousands of files needs a job on the server.
-- Media and pages: code, views and settings are not read. A path, key or id that is only there is not seen as a use.
+- Media: not seen is a use by the integer id in the code (`Umbraco.Media(1234)`), a path that the code builds without the folder of the file, and a file type that is not in `_fileExtensions`.
+- Pages: code, views and settings are not read. A path, key or id that is only there is not seen as a use.
 - The filter options send the users' emails to the browser. This is a decision: the plugin is made for admins.
 - Pages: `SkipDocumentTypes` is checked only for the page itself. A page of a skipped type below another page moves with it. The Overview says so.
 - Dictionary: a key that starts like the keys that the code builds counts as used, for example `SearchTitle` when the code reads `"Search" + name`.

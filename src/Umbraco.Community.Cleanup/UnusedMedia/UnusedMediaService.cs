@@ -540,6 +540,15 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 }
             }
 
+            HashSet<(int MediaId, string Source, MediaUseKind Kind)> codeUses = _mediaUsageReader.FindCodeUses(finder, cancellationToken);
+            foreach ((int mediaId, string source, MediaUseKind kind) in codeUses)
+            {
+                if (listedIds.Contains(mediaId))
+                {
+                    useRows.Add(new MediaUseRowModel { MediaId = mediaId, Source = source, SourceKind = kind });
+                }
+            }
+
             ILookup<int, MediaUseRowModel> useRowsByMediaId = useRows.ToLookup(x => x.MediaId);
             Dictionary<Guid, MediaUsesItemResponseModel> itemsById = items.ToDictionary(x => x.Id);
 
@@ -1054,7 +1063,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
 
                     var use = new MediaUseResponseModel
                     {
-                        Kind = MediaUseKind.Table,
+                        Kind = useRow.SourceKind,
                         Name = useRow.Source
                     };
 

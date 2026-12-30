@@ -51,6 +51,8 @@ namespace Umbraco.Community.Cleanup.UnusedMedia.Models
         Media,
         Member,
         Table,
+        File,
+        Setting,
         Other
     }
 
@@ -67,6 +69,8 @@ namespace Umbraco.Community.Cleanup.UnusedMedia.Models
         public bool? OwnerTrashed { get; set; }
 
         public string? Source { get; set; }
+
+        public MediaUseKind SourceKind { get; set; } = MediaUseKind.Table;
     }
 
     public class MediaRelationUseRowModel : MediaUseRowModel

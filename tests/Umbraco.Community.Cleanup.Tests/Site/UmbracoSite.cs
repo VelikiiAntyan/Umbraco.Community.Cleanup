@@ -32,6 +32,8 @@ namespace Umbraco.Community.Cleanup.Tests.Site
         public const string LinksTable = "madeUpLinks";
         public const string SkippedType = "skippedPage";
         public const string KeepProperty = "keepPage";
+        public const string MediaInCode = "/media/incode/logo.png";
+        public const string MediaInSetting = "/media/insetting/logo.png";
 
         public static readonly Guid UserKey = UmbracoConstants.Security.SuperUserKey;
 
@@ -42,6 +44,7 @@ namespace Umbraco.Community.Cleanup.Tests.Site
                 public const string Prefix = "Errors.";
                 public const string ShortPrefix = "Ab.";
                 public const string Property = "propertyInCode";
+                public const string Logo = "/media/incode/logo.png";
 
                 public string Read(Umbraco.Cms.Core.Dictionary.ICultureDictionary dictionary, string name) => dictionary["Search" + name];
             }
@@ -60,9 +63,18 @@ namespace Umbraco.Community.Cleanup.Tests.Site
             return _app!.Services.GetRequiredService<T>();
         }
 
-        public void AddView(string view)
+        // Returns the path of the view
+        public string AddView(string view)
         {
-            _folder.AddFile($"Views/{NewName()}.cshtml", view);
+            string path = $"Views/{NewName()}.cshtml";
+            _folder.AddFile(path, view);
+
+            return path;
+        }
+
+        public void AddWebFile(string relativePath, string text)
+        {
+            _folder.AddFile("wwwroot/" + relativePath, text);
         }
 
         public void AddLink(string column, object value)
@@ -152,6 +164,7 @@ namespace Umbraco.Community.Cleanup.Tests.Site
         {
             AssemblyLoadContext.Default.Resolving += LoadFromTestFolder;
             _folder.AddAssembly("Site", _code);
+            _folder.CreateEnvironment();
 
             WebApplicationBuilder builder = WebApplication.CreateBuilder(new WebApplicationOptions { ContentRootPath = _folder.Path });
             builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
@@ -163,6 +176,7 @@ namespace Umbraco.Community.Cleanup.Tests.Site
                 ["Umbraco:CMS:Unattended:UnattendedUserEmail"] = "admin@example.com",
                 ["Umbraco:CMS:Unattended:UnattendedUserPassword"] = "Made-Up-1234",
                 ["Umbraco:CMS:ModelsBuilder:ModelsMode"] = "Nothing",
+                ["Site:Logo"] = MediaInSetting,
                 ["UmbracoCommunityCleanup:CodeScan:Assemblies:0"] = "Site",
                 ["UmbracoCommunityCleanup:UnusedMedia:ExtraSources:0:Table"] = LinksTable,
                 ["UmbracoCommunityCleanup:UnusedMedia:ExtraSources:0:Column"] = "linkText",

@@ -18,6 +18,8 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
         HashSet<(int MediaId, int OwnerId)> FindRelationUses(IScope scope, MediaReferenceFinder finder, CancellationToken cancellationToken);
 
         HashSet<(int MediaId, string Source)> FindExtraSourceUses(IScope scope, MediaReferenceFinder finder, CancellationToken cancellationToken);
+
+        HashSet<(int MediaId, string Source, MediaUseKind Kind)> FindCodeUses(MediaReferenceFinder finder, CancellationToken cancellationToken);
     }
 
     public class MediaUsageReader : IMediaUsageReader
@@ -30,12 +32,18 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
         private readonly UnusedMediaConfiguration _configuration;
         private readonly MediaFileManager _mediaFileManager;
         private readonly IExtraSourceReader _extraSourceReader;
+        private readonly IMediaCodeReader _mediaCodeReader;
 
-        public MediaUsageReader(IOptions<UnusedMediaConfiguration> configuration, MediaFileManager mediaFileManager, IExtraSourceReader extraSourceReader)
+        public MediaUsageReader(
+            IOptions<UnusedMediaConfiguration> configuration,
+            MediaFileManager mediaFileManager,
+            IExtraSourceReader extraSourceReader,
+            IMediaCodeReader mediaCodeReader)
         {
             _configuration = configuration.Value;
             _mediaFileManager = mediaFileManager;
             _extraSourceReader = extraSourceReader;
+            _mediaCodeReader = mediaCodeReader;
         }
 
         public MediaReferenceFinder CreateFinder(IScope scope, IEnumerable<int>? mediaIds)
@@ -247,6 +255,29 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
         public HashSet<(int MediaId, string Source)> FindExtraSourceUses(IScope scope, MediaReferenceFinder finder, CancellationToken cancellationToken)
         {
             HashSet<(int MediaId, string Source)> uses = _extraSourceReader.FindUses(scope, _configuration.ExtraSources, finder, cancellationToken);
+
+            return uses;
+        }
+
+        public HashSet<(int MediaId, string Source, MediaUseKind Kind)> FindCodeUses(MediaReferenceFinder finder, CancellationToken cancellationToken)
+        {
+            string mediaFolder = _mediaFileManager.FileSystem.GetFullPath(string.Empty);
+
+            var uses = new HashSet<(int MediaId, string Source, MediaUseKind Kind)>();
+            var ids = new HashSet<int>();
+            foreach (MediaCodeTextsModel place in _mediaCodeReader.ReadTexts(GetMediaRootPath(), mediaFolder, cancellationToken))
+            {
+                ids.Clear();
+                foreach (string text in place.Texts)
+                {
+                    finder.FindIds(text, ids);
+                }
+
+                foreach (int id in ids)
+                {
+                    uses.Add((id, place.Source, place.Kind));
+                }
+            }
 
             return uses;
         }

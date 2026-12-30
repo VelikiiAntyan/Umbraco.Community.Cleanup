@@ -182,7 +182,7 @@ export type MediaUsageAnalysisResponseModel = {
     history?: AnalysisHistoryStateResponseModel | null;
 };
 
-export type MediaUseKind = 'Document' | 'DocumentBlueprint' | 'Media' | 'Member' | 'Table' | 'Other';
+export type MediaUseKind = 'Document' | 'DocumentBlueprint' | 'Media' | 'Member' | 'Table' | 'File' | 'Setting' | 'Other';
 
 export type MediaUseResponseModel = {
     kind: MediaUseKind;

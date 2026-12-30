@@ -9,6 +9,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia.Models
     public class MediaUsageTableModel
     {
         public const string TableName = "cleanupMediaUsage";
+        public const int MaxSourceLength = 255;
 
         [Column("id")]
         [PrimaryKeyColumn(AutoIncrement = true)]
@@ -26,7 +27,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia.Models
         public int? OwnerId { get; set; }
 
         [Column("source")]
-        [Length(255)]
+        [Length(MaxSourceLength)]
         [NullSetting(NullSetting = NullSettings.Null)]
         public string? Source { get; set; }
     }

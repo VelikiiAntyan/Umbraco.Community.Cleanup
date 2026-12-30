@@ -5,7 +5,7 @@ import { UmbLitElement as k } from "@umbraco-cms/backoffice/lit-element";
 import { tryExecute as F } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles as B } from "@umbraco-cms/backoffice/style";
 import { d as he, p as ve, a as be, b as ye, m as _e, g as Ce, c as fe, e as ge, f as we, h as Te, i as xe, s as D, y as $e, j as ze, k as Se, l as Pe, n as Ee } from "./tab-icon.element-BpcrKapV.js";
-import { U as Ue, b as ke, c as Ae, d as Ie, e as Ne, D as De, f as Oe, g as Fe, C as Be, a as Me } from "./bundle.manifests-DnypKzn1.js";
+import { U as Ue, b as ke, c as Ae, d as Ie, e as Ne, D as De, f as Oe, g as Fe, C as Be, a as Me } from "./bundle.manifests-C700_jr1.js";
 import { formatBytes as Le } from "@umbraco-cms/backoffice/utils";
 const f = { skip: 0, take: De }, M = {
   [Ne]: {
@@ -971,4 +971,4 @@ export {
   v as UmbracoCommunityCleanupOverviewElement,
   pt as default
 };
-//# sourceMappingURL=cleanup-overview.element-DnMwIBhH.js.map
+//# sourceMappingURL=cleanup-overview.element-FvP7ga3n.js.map

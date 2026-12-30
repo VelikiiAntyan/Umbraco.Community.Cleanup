@@ -63,7 +63,7 @@ const s = {
   mediaHiddenNew: (e) => `files added in the last ${e} days`,
   mediaHiddenUsedOnlyInRecycleBin: "files used only in the recycle bin",
   mediaShowHidden: "Show these files",
-  mediaFirstRun: "The check reads all content to find files that nothing uses. It takes a few minutes.",
+  mediaFirstRun: "The check reads all content and the code of the site to find files that nothing uses. It takes a few minutes.",
   mediaMoveHeadline: "Move media to the recycle bin",
   mediaMoveText: (e, t) => e === 1 ? "Move this media item to the recycle bin?" : `Move these ${t} media items to the recycle bin?`,
   mediaNothingToMove: "None of the selected media items can be moved to the recycle bin.",
@@ -91,10 +91,10 @@ const s = {
   overviewLists: "What it lists",
   overviewButton: 'What "%0%" does',
   overviewCareful: "Be careful",
-  overviewMediaLists1: "Files that no content, media or member used at the last check.",
+  overviewMediaLists1: "Files that no content, media or member used at the last check, and that the code, views, CSS and settings of the site did not name.",
   overviewMediaLists2: "Hidden by the filters: files added in the last 30 days, files used only in the recycle bin.",
   overviewMediaButton: "The files go to the media recycle bin. You can restore them from there.",
-  overviewMediaCareful1: "The plugin does not see files that only code or another app uses.",
+  overviewMediaCareful1: "The plugin does not see files that only another app uses, or that the code finds by a number or by a path it builds from parts.",
   overviewMediaCareful2: 'The same goes for your own database tables, unless you add them to ExtraSources (see the "Settings" box).',
   overviewPagesLists1: "Pages that are not published and that nothing uses. Pages with a scheduled publish are not listed.",
   overviewPagesLists2: "Hidden by the filters: pages edited in the last year, pages with published pages below.",
@@ -143,7 +143,7 @@ const s = {
   overviewExtraSources3: 'An entry with a mistake, or a table outside the default schema (dbo), is skipped. The warning is on this page and in the log. For media, click "Run again" after the restart.',
   overviewSkipDocumentTypes: "Aliases of document types whose pages are never listed. Such a page still moves together with a page above it.",
   overviewKeepPages: "Aliases of properties. A page with a value in one of them is never listed, and neither are the unpublished pages above it. Use it when another system refers to the page, for example a property with the id from that system.",
-  overviewAssemblies: "The only DLLs to search for uses, by name without .dll. DLLs that use ModelsBuilder models are always searched. When empty, or when none is found: every DLL that references Umbraco, except Umbraco's own.",
+  overviewAssemblies: "The only DLLs to search for dictionary keys and properties, by name without .dll. DLLs that use ModelsBuilder models are always searched. When empty, or when none is found: every DLL that references Umbraco, except Umbraco's own. For media every DLL is searched.",
   overviewSkipRules1: "These properties are never listed or removed. No restart needed.",
   overviewSkipRules2: "SkipTabs: names or aliases of tabs and groups.",
   overviewSkipRules3: "SkipTypes: aliases of types, for the properties that the type itself defines.",
@@ -287,6 +287,8 @@ const s = {
   useKindMedia: "Media",
   useKindMember: "Member",
   useKindTable: "Table",
+  useKindFile: "File",
+  useKindSetting: "Setting",
   useKindOther: "Item",
   analysisLast: "Checked %0%",
   analysisJustNow: "just now",
@@ -378,4 +380,4 @@ const s = {
 export {
   h as default
 };
-//# sourceMappingURL=en-AvtxS0et.js.map
+//# sourceMappingURL=en-L8O6fkrK.js.map

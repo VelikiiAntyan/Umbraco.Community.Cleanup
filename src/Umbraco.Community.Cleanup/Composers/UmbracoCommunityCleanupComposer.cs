@@ -43,6 +43,7 @@ namespace Umbraco.Community.Cleanup.Composers
 
             builder.Services.AddOptions<UnusedMediaConfiguration>()
                 .Bind(builder.Config.GetSection(UnusedMediaConfiguration.ConfigurationName));
+            builder.Services.AddSingleton<IMediaCodeReader, MediaCodeReader>();
             builder.Services.AddSingleton<IMediaUsageReader, MediaUsageReader>();
             builder.Services.AddSingleton<IMediaUsageAnalysisService, MediaUsageAnalysisService>();
             builder.Services.AddSingleton<ICleanupAnalysis>(x => (MediaUsageAnalysisService)x.GetRequiredService<IMediaUsageAnalysisService>());

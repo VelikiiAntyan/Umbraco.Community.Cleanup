@@ -1,7 +1,9 @@
+using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
+using System.Text;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -20,6 +22,9 @@ namespace Umbraco.Community.Cleanup.CodeScan
         IReadOnlySet<string> GetPropertyNames();
 
         IReadOnlyList<string> GetAssemblyNames();
+
+        // Every text of every DLL by the name of its file, also of the DLLs that the scan leaves out and with the files inside a DLL
+        IEnumerable<KeyValuePair<string, HashSet<string>>> ReadAllTexts();
     }
 
     public class CodeLiteralReader : ICodeLiteralReader
@@ -72,6 +77,31 @@ namespace Umbraco.Community.Cleanup.CodeScan
                 .ToList();
 
             return names;
+        }
+
+        public IEnumerable<KeyValuePair<string, HashSet<string>>> ReadAllTexts()
+        {
+            foreach (AssemblyFileModel assembly in _assemblyFiles.Value)
+            {
+                var texts = new HashSet<string>();
+                try
+                {
+                    using FileStream stream = File.OpenRead(assembly.Path);
+                    using var peReader = new PEReader(stream);
+                    MetadataReader reader = peReader.GetMetadataReader();
+
+                    AddUserStrings(reader, texts);
+                    AddResources(peReader, texts);
+                    AddConstants(reader, null, texts);
+                    AttributeTextFinder.AddFromAssembly(reader, null, texts);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "Could not read all texts of {assembly}", assembly.Name);
+                }
+
+                yield return KeyValuePair.Create(Path.GetFileName(assembly.Path), texts);
+            }
         }
 
         private CodeTextsModel ReadTexts()
@@ -291,20 +321,7 @@ namespace Umbraco.Community.Cleanup.CodeScan
                 AddUserStrings(reader, texts.Literals);
             }
 
-            int constantCount = reader.GetTableRowCount(TableIndex.Constant);
-            for (int row = 1; row <= constantCount; row++)
-            {
-                Constant constant = reader.GetConstant(MetadataTokens.ConstantHandle(row));
-                bool isOfModel = assembly.Models?.Members.Contains(constant.Parent) == true;
-                if (constant.TypeCode != ConstantTypeCode.String || isOfModel)
-                {
-                    continue;
-                }
-
-                BlobReader value = reader.GetBlobReader(constant.Value);
-                texts.Literals.Add(value.ReadUTF16(value.Length));
-            }
-
+            AddConstants(reader, assembly.Models, texts.Literals);
             AttributeTextFinder.AddFromAssembly(reader, assembly.Models, texts.Literals);
             DictionaryKeyStartFinder.AddFromAssembly(peReader, reader, texts.DictionaryKeyStarts);
         }
@@ -316,6 +333,34 @@ namespace Umbraco.Community.Cleanup.CodeScan
             {
                 literals.Add(reader.GetUserString(userString));
                 userString = reader.GetNextHandle(userString);
+            }
+        }
+
+        private static void AddConstants(MetadataReader reader, GeneratedModels? models, HashSet<string> literals)
+        {
+            int constantCount = reader.GetTableRowCount(TableIndex.Constant);
+            for (int row = 1; row <= constantCount; row++)
+            {
+                Constant constant = reader.GetConstant(MetadataTokens.ConstantHandle(row));
+                bool isOfModel = models?.Members.Contains(constant.Parent) == true;
+                if (constant.TypeCode != ConstantTypeCode.String || isOfModel)
+                {
+                    continue;
+                }
+
+                BlobReader value = reader.GetBlobReader(constant.Value);
+                literals.Add(value.ReadUTF16(value.Length));
+            }
+        }
+
+        // The files inside the DLL as one text, for example templates of emails
+        private static void AddResources(PEReader peReader, HashSet<string> texts)
+        {
+            DirectoryEntry resources = peReader.PEHeaders.CorHeader!.ResourcesDirectory;
+            if (resources.Size > 0)
+            {
+                ImmutableArray<byte> content = peReader.GetSectionData(resources.RelativeVirtualAddress).GetContent(0, resources.Size);
+                texts.Add(Encoding.UTF8.GetString(content.AsSpan()));
             }
         }
 

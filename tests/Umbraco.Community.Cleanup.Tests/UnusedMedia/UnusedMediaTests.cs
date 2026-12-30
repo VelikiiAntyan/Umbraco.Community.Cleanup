@@ -136,6 +136,52 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
             Assert.Null(await FindListed(mediaById));
         }
 
+        [Theory]
+        [InlineData(UmbracoSite.MediaInCode)]
+        [InlineData(UmbracoSite.MediaInSetting)]
+        public async Task A_file_that_only_the_code_or_a_setting_names_is_used(string path)
+        {
+            Assert.Null(await FindListed(AddMedia(path: path)));
+        }
+
+        // The file of the site is newer than the analysis at first, so the removal has to find it itself. Then an analysis finds it
+        [Theory]
+        [InlineData("view")]
+        [InlineData("CSS")]
+        public async Task A_file_that_only_a_file_of_the_site_names_is_used(string place)
+        {
+            IMedia media = AddMedia();
+            Assert.NotNull(await FindListed(media));
+
+            string source;
+            if (place == "view")
+            {
+                source = site.AddView($"<a href=\"{GetReference(media, "path")}\">Prices</a>");
+            }
+            else
+            {
+                source = $"wwwroot/css/{UmbracoSite.NewName()}.css";
+                site.AddWebFile(source.Substring("wwwroot/".Length), $".hero {{ background: url({GetReference(media, "path")}) }}");
+            }
+
+            MediaUsesItemResponseModel check = site.Get<IUnusedMediaService>()
+                .GetUses(new List<Guid> { media.Key }, new HashSet<Guid> { media.Key }, CancellationToken.None).Items.Single();
+            Assert.Equal(MediaUsesStatus.InUse, check.Status);
+            Assert.Equal((MediaUseKind.File, source), check.Uses.Select(x => (x.Kind, x.Name)).Single());
+            Assert.Equal(DeleteUnusedMediaStatus.InUse, await Delete(media));
+            Assert.False(_mediaService.GetById(media.Key)!.Trashed);
+            Assert.Null(await FindListed(media));
+        }
+
+        [Fact]
+        public async Task A_file_that_only_a_file_in_the_media_folder_names_is_listed()
+        {
+            IMedia media = AddMedia();
+            site.AddWebFile($"media/{UmbracoSite.NewName()}/page.html", $"<img src=\"{GetReference(media, "path")}\">");
+
+            Assert.NotNull(await FindListed(media));
+        }
+
         [Fact]
         public async Task A_file_used_only_by_an_item_in_the_recycle_bin_is_listed_with_a_mark()
         {
@@ -213,11 +259,11 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
             return reference;
         }
 
-        private IMedia AddMedia(int parentId = UmbracoConstants.System.Root)
+        private IMedia AddMedia(int parentId = UmbracoConstants.System.Root, string? path = null)
         {
             string name = UmbracoSite.NewName("file");
             IMedia media = _mediaService.CreateMedia(name, parentId, MediaTypes.File);
-            media.SetValue(UmbracoConstants.Conventions.Media.File, $"/media/{name.Substring(4, 8)}/{name}.pdf");
+            media.SetValue(UmbracoConstants.Conventions.Media.File, path ?? $"/media/{name.Substring(4, 8)}/{name}.pdf");
             Assert.True(_mediaService.Save(media).Success);
 
             return media;

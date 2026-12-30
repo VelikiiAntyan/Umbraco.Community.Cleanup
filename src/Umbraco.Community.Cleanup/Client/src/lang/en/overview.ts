@@ -14,10 +14,10 @@ export default {
   overviewLists: "What it lists",
   overviewButton: 'What "%0%" does',
   overviewCareful: "Be careful",
-  overviewMediaLists1: "Files that no content, media or member used at the last check.",
+  overviewMediaLists1: "Files that no content, media or member used at the last check, and that the code, views, CSS and settings of the site did not name.",
   overviewMediaLists2: "Hidden by the filters: files added in the last 30 days, files used only in the recycle bin.",
   overviewMediaButton: "The files go to the media recycle bin. You can restore them from there.",
-  overviewMediaCareful1: "The plugin does not see files that only code or another app uses.",
+  overviewMediaCareful1: "The plugin does not see files that only another app uses, or that the code finds by a number or by a path it builds from parts.",
   overviewMediaCareful2:
     'The same goes for your own database tables, unless you add them to ExtraSources (see the "Settings" box).',
   overviewPagesLists1: "Pages that are not published and that nothing uses. Pages with a scheduled publish are not listed.",
@@ -78,7 +78,7 @@ export default {
   overviewKeepPages:
     "Aliases of properties. A page with a value in one of them is never listed, and neither are the unpublished pages above it. Use it when another system refers to the page, for example a property with the id from that system.",
   overviewAssemblies:
-    "The only DLLs to search for uses, by name without .dll. DLLs that use ModelsBuilder models are always searched. When empty, or when none is found: every DLL that references Umbraco, except Umbraco's own.",
+    "The only DLLs to search for dictionary keys and properties, by name without .dll. DLLs that use ModelsBuilder models are always searched. When empty, or when none is found: every DLL that references Umbraco, except Umbraco's own. For media every DLL is searched.",
   overviewSkipRules1: "These properties are never listed or removed. No restart needed.",
   overviewSkipRules2: "SkipTabs: names or aliases of tabs and groups.",
   overviewSkipRules3: "SkipTypes: aliases of types, for the properties that the type itself defines.",
