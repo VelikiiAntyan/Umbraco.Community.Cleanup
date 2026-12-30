@@ -1,0 +1,48 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "Title": "Umbraco Community Cleanup",
+  "Category": "Developer Tools",
+  "AlternateCategory": "Editor Tools",
+  "Tags": [
+    "cleanup",
+    "housekeeping",
+    "maintenance",
+    "unused media",
+    "unpublished pages",
+    "dictionary",
+    "properties",
+    "data types"
+  ],
+  "LicenseTypes": [ "Free" ],
+  "IssueTrackerUrl": "https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup/issues",
+  "Screenshots": [
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/overview.png",
+      "Caption": "The Overview shows how many unused items each list has"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unused-media.png",
+      "Caption": "Unused media, with the space it takes and a large preview"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unpublished-pages.png",
+      "Caption": "Unpublished pages, with who edited, published and unpublished them"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unused-dictionary-items.png",
+      "Caption": "Unused dictionary items: the key is not in the code, the views or the backoffice labels"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unused-properties.png",
+      "Caption": "Unused properties: the alias is not in the code, views, settings or App_Plugins"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unused-data-types.png",
+      "Caption": "Unused data types: no property and no collection uses them"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/check.png",
+      "Caption": "Every selected item is checked again before it is removed, and an item in use stays"
+    }
+  ]
+}

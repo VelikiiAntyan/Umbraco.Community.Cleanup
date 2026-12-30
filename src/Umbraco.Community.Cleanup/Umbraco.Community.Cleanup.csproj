@@ -16,7 +16,8 @@
     <Authors>Anton Olefirenko</Authors>
     <Copyright>Copyright (c) 2026 Anton Olefirenko</Copyright>
     <Description>Find and remove what your Umbraco 17 site no longer uses: unused media, unpublished pages, unused dictionary items, properties and data types. Clean up in the backoffice: look through the lists and select what to delete. Every file, page, dictionary item, property and data type is checked again right before it is removed.</Description>
-    <PackageTags>umbraco;umbraco-cms;backoffice;cleanup;housekeeping;maintenance;unused;unused-media;media;unpublished-pages;content;dictionary;properties;data-types</PackageTags>
+    <PackageTags>umbraco;umbraco-cms;backoffice;cleanup;housekeeping;maintenance;unused;unused-media;media;unpublished-pages;content;dictionary;properties;data-types;umbraco-marketplace</PackageTags>
+    <PackageReleaseNotes>https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>

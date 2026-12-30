@@ -1,0 +1,50 @@
+name: Bug
+description: Something does not work, or a list shows an item that is in use
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public, so please leave out names, addresses and other data of a private site.
+  - type: dropdown
+    id: place
+    attributes:
+      label: Where
+      options:
+        - Unused media
+        - Unpublished pages
+        - Unused dictionary items
+        - Unused properties
+        - Unused data types
+        - Overview
+        - Install or update
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What did you do, what did you see and what did you expect? If a list shows an item that is in use, where is it used (a property, a block, a view, the code)?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions of Umbraco and the plugin
+      placeholder: Umbraco 17.9.0, plugin 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: database
+    attributes:
+      label: Database
+      options:
+        - SQL Server
+        - SQLite
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Errors
+      description: From the Umbraco log (Settings > Log Viewer) or the browser console, if there are any.
+      render: text

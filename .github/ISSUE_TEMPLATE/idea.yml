@@ -1,0 +1,11 @@
+name: Idea
+description: Something that the plugin could do or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What do you want to clean up or see, and how do you do it now?
+    validations:
+      required: true

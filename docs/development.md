@@ -37,7 +37,10 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 - API: `/umbraco/umbracocommunitycleanup/api/v1/`. Umbraco's Swagger filter adds the 401 and 403 answers. A `ProducesResponseType(401)` on an action breaks the document (duplicate key).
 - Texts: area `umbracoCommunityCleanup` in `P/Client/src/lang/en/`: `shared.ts`, `overview.ts` and one file per tab. A text with a count is a function `(count, shown)`; `shown` is the count formatted for the backoffice language (`countTerm` in `P/Client/src/components/list-workspace-base.ts`).
 - `README.md` in the root of the repository is the page on GitHub and on nuget.org: the problem, the lists with screenshots, the advantages, the start, the limits, the uninstall, the build from source. nuget.org shows no HTML and no images with relative paths, so it is plain Markdown, with full `raw.githubusercontent.com` URLs for the images.
-- `docs/images/` holds the screenshots of the readme, see "Screenshots".
+- `docs/images/` holds the screenshots of the readme and of the Marketplace, see "Screenshots".
+- `CHANGELOG.md`: a change that a user notices gets a line in the section of the next version, in the same commit. That section is also the text of the release on GitHub, so its links are full URLs. `PackageReleaseNotes` in the csproj points to the file.
+- `umbraco-marketplace.json`: title, categories, tags and screenshots on the Umbraco Marketplace, see "Publish a version".
+- `.github/ISSUE_TEMPLATE/`: the forms "Bug" and "Idea". A new tab also needs a line in the list "Where" of `bug.yml`.
 - `P/README.txt` is the first page a new user sees: it goes into the root of the package as `readme.txt`, and Visual Studio opens it after an install. UTF-8 with BOM, at most 75 characters in a line. The banner is made of strokes: letters of solid blocks (`█`) fall apart where the lines stand apart, as on GitHub.
 
 ## Section, menu and access
@@ -270,7 +273,7 @@ When 17.11.0 is the lowest version, remove the `element` line in the tab manifes
 ## Screenshots
 
 - They are in `docs/images/`, taken on a demo site with made-up content. Nothing of a real site may be on them, the repository is public.
-- Do not rename, move or delete them: the readme of a published version on nuget.org can't be changed and loads them from the branch `main`. A new picture under the same name also changes the pages of the old versions.
+- Do not rename, move or delete them: the readme of a published version on nuget.org can't be changed and loads them from the branch `main`, and so does `umbraco-marketplace.json`. A new picture under the same name also changes the pages of the old versions.
 - Take new ones when the look of a tab changes: English backoffice, scale 2, a window of 1,280 to 1,536 px, the table cut after a whole row.
 
 ## Check that the listed items are really unused
@@ -295,15 +298,27 @@ Result, for each list: how many items were checked, which are used and where, an
 
 ## NuGet package
 
-- Pack: the `Release` configuration, then "Pack" on the project in Visual Studio. The file is in `P/bin/Release/`. The metadata is in the csproj.
-- Before a package is published: unzip it and look at the nuspec and the list of files, install it on a new empty site and open every tab.
+- Pack: `dotnet pack src/Umbraco.Community.Cleanup -c Release`. The file is in `P/bin/Release/`. The metadata is in the csproj. The nuspec names the last commit, so commit first.
+- Before a package is published:
+  - unzip it and look at the nuspec and the list of files;
+  - install it on a new empty site, open every tab and remove an item in each;
+  - install the last published version on another site, fill the lists, then update: the lists, the state and the history of the analyses must stay.
+- For these tests put the file into a folder that a `nuget.config` of the test site names as a package source. Afterwards delete `%USERPROFILE%\.nuget\packages\umbraco.community.cleanup\<version>`: NuGet takes that copy, also when nuget.org has another file with the same version.
 - Nothing of a private site goes into the repository or the package: names, addresses, emails, data, local paths.
 - `PathMap` in the csproj: without it the DLL holds the full path of the folder it was built in.
 - Lowest version 17.4.0 (decided). On 17.3 nobody can sign in to the backoffice while the plugin is installed: there `configureClient` ends the session at once ("Your session has timed out"), fixed in 17.4.0. 17.0 to 17.2 also miss `configureClient` and `umbInfoModal` in the client, 17.0 and 17.1 `FilterAuthorizedAccessAsync` on the server.
 - The plugin is built against the lowest version, so a newer API does not compile: the range in the csproj and `@umbraco-cms/backoffice` in `P/Client/package.json`, without `^`. Change both together. A build does not show everything, the bug of 17.3 for one: sign in and open every tab on a running site with that version.
 - On an older 17 NuGet gives no error: it raises the packages that the plugin names and leaves the others (`Umbraco.Cms`, the database packages) as they are. `Umbraco.Cms.StaticAssets` is named for that reason, without it the old client meets the new server and the lists stay empty. `Umbraco.Cms` is not named, it would bring every database package and ImageSharp to each site.
-- No tag `umbraco-marketplace` (decided for the beta): with it the Umbraco Marketplace lists the package.
 - Umbraco 18 has no `OperationIdHandler` (`P/Composers/UmbracoCommunityCleanupApiComposer.cs`), so it needs a build of its own.
+
+## Publish a version
+
+A version on nuget.org can't be replaced, only hidden, so the checks of "NuGet package" come first.
+
+1. `<Version>` in the csproj and the section in `CHANGELOG.md` are right, everything is pushed to `main`.
+2. Pack and upload the file on https://www.nuget.org/packages/manage/upload.
+3. GitHub: a release with a new tag `v<version>` on the commit that was packed. The text is the section of `CHANGELOG.md`.
+4. The Umbraco Marketplace needs no upload. It lists packages with the tag `umbraco-marketplace`: it looks for new ones once a day (04:00 UTC) and refreshes known ones every 2 hours. From NuGet it takes the description, the readme and the Umbraco versions (from the range of the dependencies), from the root of `main` the file `umbraco-marketplace.json`. So a push changes the page there without a new version. Check: https://marketplace.umbraco.com/validate.
 
 ## Known gaps
 
