@@ -227,7 +227,8 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                     string path = folder.Length == 0 ? item.Name : folder + "/" + item.Name;
                     if (item.IsDirectory == false)
                     {
-                        if (IsRead(item.Name))
+                        // In development also files that the site does not serve are listed, for example those whose names start with a dot
+                        if (item.Exists && IsRead(item.Name))
                         {
                             yield return (path, item);
                         }

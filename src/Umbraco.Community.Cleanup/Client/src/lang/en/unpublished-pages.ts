@@ -36,7 +36,7 @@ export default {
   pagesNotMovedHeadline: (count: number, shown: string) =>
     count === 1 ? "1 page was not moved" : `${shown} pages were not moved`,
   pagesNotFoundOrNotAllowed: "it was not found, or you have no permission",
-  pagesStatusNotAnalyzed: "no analysis has run yet",
+  pagesStatusNotAnalyzed: "no check has run yet",
   pagesStatusSkipped: "its document type is skipped in the settings",
   pagesStatusPublished: "it is published",
   pagesStatusHasPublishedPagesBelow: "published pages are below it",

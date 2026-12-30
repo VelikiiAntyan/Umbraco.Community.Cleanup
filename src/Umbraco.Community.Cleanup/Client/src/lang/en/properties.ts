@@ -56,8 +56,8 @@ export default {
     count === 1 ? "1 item has a value of its own." : `${shown} items have a value of their own.`,
   propertiesValuesInBlocks: (count: number, shown: string) =>
     count === 1
-      ? "1 item has a value inside blocks at the last analysis."
-      : `${shown} items have values inside blocks at the last analysis.`,
+      ? "1 item has a value inside blocks at the last check."
+      : `${shown} items have values inside blocks at the last check.`,
   propertiesValuesInBlocksSince: (count: number, shown: string, date: string) =>
     count === 1
       ? `1 item has a value inside blocks in versions saved since ${date}.`

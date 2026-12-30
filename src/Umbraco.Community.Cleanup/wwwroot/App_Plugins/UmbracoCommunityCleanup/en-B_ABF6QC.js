@@ -1,4 +1,4 @@
-const s = {
+const o = {
   unusedDataTypes: "Unused data types",
   unusedDataTypesDescription: "Data types that no property and no collection uses. They have no recycle bin, so Delete is final.",
   columnEditor: "Editor",
@@ -17,7 +17,7 @@ const s = {
   notDeletedDataTypesHeadline: (e, t) => e === 1 ? "1 data type was not deleted" : `${t} data types were not deleted`,
   statusInUse: "it is in use",
   statusProtected: "Umbraco needs it"
-}, o = {
+}, s = {
   unusedDictionaryItems: "Unused dictionary items",
   dictionaryDescription: "Items whose keys are not found in the site's code, views or labels. Delete is final, so check each one first.",
   dictionaryColumnKey: "Key",
@@ -73,7 +73,7 @@ const s = {
   mediaNotMovedHeadline: (e, t) => e === 1 ? "1 media item was not moved" : `${t} media items were not moved`,
   mediaStatusInUse: "it is in use",
   mediaStatusInUseBy: "it is in use by",
-  mediaStatusNotListed: "it is not in the list of the last analysis",
+  mediaStatusNotListed: "it is not in the list of the last check",
   mediaStatusHasItemsBelow: "it has items below it",
   mediaStatusMoveRefused: "another item refers to it, so Umbraco refused the move"
 }, r = {
@@ -188,7 +188,7 @@ const s = {
   propertiesCustomEditorWarning: (e, t) => e === 1 ? "1 of them has a data type with an editor that is not Umbraco's. Check that the editor does not need it." : `${t} of them have a data type with an editor that is not Umbraco's. Check that the editor does not need them.`,
   propertiesReindexNote: (e, t, i) => e === 1 ? `Umbraco re-indexes the 1 item of ${i}.` : `Umbraco re-indexes the ${t} items of ${i}.`,
   propertiesValuesDirect: (e, t) => e === 1 ? "1 item has a value of its own." : `${t} items have a value of their own.`,
-  propertiesValuesInBlocks: (e, t) => e === 1 ? "1 item has a value inside blocks at the last analysis." : `${t} items have values inside blocks at the last analysis.`,
+  propertiesValuesInBlocks: (e, t) => e === 1 ? "1 item has a value inside blocks at the last check." : `${t} items have values inside blocks at the last check.`,
   propertiesValuesInBlocksSince: (e, t, i) => e === 1 ? `1 item has a value inside blocks in versions saved since ${i}.` : `${t} items have values inside blocks in versions saved since ${i}.`,
   propertiesCustomEditorNote: "Its data type has an editor that is not Umbraco's.",
   propertiesComposingTypesNote: "Also removed from the types that compose its type:",
@@ -238,7 +238,7 @@ const s = {
   firstRunHeadline: "The first check is running",
   firstRunLeave: "You can leave this page, the check goes on.",
   firstRunQueuedHeadline: "The first check is waiting",
-  firstRunQueued: "It starts when another analysis ends. You can leave this page.",
+  firstRunQueued: "It starts when another check ends. You can leave this page.",
   forbidden: "To see this tab, you need access to the %0% section.",
   selected: (e, t) => `${t} selected`,
   selectedOnOtherPages: (e, t) => `${t} on other pages`,
@@ -294,7 +294,7 @@ const s = {
   analysisLast: "Checked %0%",
   analysisJustNow: "just now",
   analysisRunning: "Started %0%. The list updates when it ends.",
-  analysisQueued: "Waiting for another analysis to end",
+  analysisQueued: "Waiting for another check to end",
   analysisNever: "Not checked yet",
   analysisFirstRun: "First check, it takes a few minutes",
   analysisMinutesLeft: (e, t) => `Checking, about ${t} min left`,
@@ -303,13 +303,13 @@ const s = {
   analysisLonger: "Checking, longer than last time",
   checkedLive: "Always up to date",
   checkedLiveHint: "The list is checked again each time it loads.",
-  analysisFailed: "The last analysis failed. The details are in the Umbraco log.",
-  analysisInterrupted: "The last analysis stopped before it finished, for example because the site restarted.",
-  analysisLineFailed: "The last analysis failed",
-  analysisLineStopped: "The last analysis did not finish",
-  analysisStartFailed: "The analysis could not be started. Try again.",
-  analysisUnreachable: "The analysis state could not be read. Trying again.",
-  runAnalysis: "Run analysis",
+  analysisFailed: "The last check failed. The details are in the Umbraco log.",
+  analysisInterrupted: "The last check stopped before it finished, for example because the site restarted.",
+  analysisLineFailed: "The last check failed",
+  analysisLineStopped: "The last check did not finish",
+  analysisStartFailed: "The check could not be started. Try again.",
+  analysisUnreachable: "The state of the check could not be read. Trying again.",
+  runAnalysis: "Run check",
   runAgain: "Run again",
   noChange: "No change",
   changeSince: "since %0%",
@@ -355,7 +355,7 @@ const s = {
   pagesMovedMessage: (e, t) => e === 1 ? "1 page" : `${t} pages`,
   pagesNotMovedHeadline: (e, t) => e === 1 ? "1 page was not moved" : `${t} pages were not moved`,
   pagesNotFoundOrNotAllowed: "it was not found, or you have no permission",
-  pagesStatusNotAnalyzed: "no analysis has run yet",
+  pagesStatusNotAnalyzed: "no check has run yet",
   pagesStatusSkipped: "its document type is skipped in the settings",
   pagesStatusPublished: "it is published",
   pagesStatusHasPublishedPagesBelow: "published pages are below it",
@@ -371,14 +371,14 @@ const s = {
   umbracoCommunityCleanup: {
     ...d,
     ...r,
-    ...s,
+    ...o,
     ...a,
     ...l,
-    ...o,
+    ...s,
     ...n
   }
 };
 export {
   h as default
 };
-//# sourceMappingURL=en-BiV0r3rh.js.map
+//# sourceMappingURL=en-B_ABF6QC.js.map

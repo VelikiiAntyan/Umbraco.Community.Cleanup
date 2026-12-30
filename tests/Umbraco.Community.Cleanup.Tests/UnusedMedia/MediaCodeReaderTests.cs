@@ -1,6 +1,9 @@
+using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Hosting.StaticWebAssets;
 using Microsoft.CodeAnalysis;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Umbraco.Cms.Core.Configuration.Models;
@@ -9,6 +12,7 @@ using Umbraco.Community.Cleanup.CodeScan;
 using Umbraco.Community.Cleanup.Tests.Site;
 using Umbraco.Community.Cleanup.UnusedMedia;
 using Umbraco.Community.Cleanup.UnusedMedia.Models;
+using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
 {
@@ -175,6 +179,22 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
             Assert.Empty(FindUses());
         }
 
+        // In development the list of static files also names files that the site does not serve: a name with a dot at the start, a file deleted after the build
+        [Fact]
+        public void A_listed_file_that_does_not_exist_is_skipped_without_a_warning()
+        {
+            _site.AddFile("wwwroot/.eslintrc.json", $"\"{_path}\"");
+            _site.AddFile("wwwroot/site.css", $"body {{ background: url({_path}) }}");
+
+            IWebHostEnvironment environment = _site.CreateEnvironment();
+            UseStaticWebAssets(environment, ".eslintrc.json", "deleted.js", "site.css");
+            Assert.Equal(3, environment.WebRootFileProvider.GetDirectoryContents(string.Empty).Count());
+
+            var logger = new WarningLogger();
+            Assert.Equal(new[] { "File wwwroot/site.css" }, FindUses(CreateReader(environment, logger)));
+            Assert.Empty(logger.Warnings);
+        }
+
         [Theory]
         [InlineData("/", "url(/k3x9ab2c/lake.jpg)")]
         [InlineData("/shop/media/", "url(~/media/k3x9ab2c/lake.jpg)")]
@@ -187,16 +207,36 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
             Assert.Equal(new[] { "File wwwroot/css/site.css" }, FindUses(mediaRootPath: mediaRootPath));
         }
 
-        private MediaCodeReader CreateReader()
+        private void UseStaticWebAssets(IWebHostEnvironment environment, params string[] fileNames)
         {
-            IWebHostEnvironment environment = _site.CreateEnvironment();
+            var manifest = new
+            {
+                ContentRoots = new[] { environment.WebRootPath + Path.DirectorySeparatorChar },
+                Root = new
+                {
+                    Children = fileNames.ToDictionary(x => x, x => new { Asset = new { ContentRootIndex = 0, SubPath = x } })
+                }
+            };
+
+            string manifestPath = Path.Combine(_site.Path, "Site.staticwebassets.runtime.json");
+            File.WriteAllText(manifestPath, JsonSerializer.Serialize(manifest));
+
+            IConfiguration configuration = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string?> { [WebHostDefaults.StaticWebAssetsKey] = manifestPath })
+                .Build();
+
+            StaticWebAssetsLoader.UseStaticWebAssets(environment, configuration);
+        }
+
+        private MediaCodeReader CreateReader(IWebHostEnvironment? environment = null, ILogger<MediaCodeReader>? logger = null)
+        {
             var reader = new MediaCodeReader(
                 new CodeLiteralReader(Options.Create(new CodeScanConfiguration()), NullLogger<CodeLiteralReader>.Instance),
-                environment,
+                environment ?? _site.CreateEnvironment(),
                 new ConfigurationBuilder().AddInMemoryCollection(_settings).Build(),
                 new LoggingConfiguration(Path.Combine(_site.Path, "Logs")),
                 Options.Create(new GlobalSettings()),
-                NullLogger<MediaCodeReader>.Instance);
+                logger ?? NullLogger<MediaCodeReader>.Instance);
 
             return reader;
         }
@@ -223,6 +263,30 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
             }
 
             return uses;
+        }
+
+        private class WarningLogger : ILogger<MediaCodeReader>
+        {
+            public List<string> Warnings { get; } = new();
+
+            public IDisposable? BeginScope<TState>(TState state)
+                where TState : notnull
+            {
+                return null;
+            }
+
+            public bool IsEnabled(LogLevel logLevel)
+            {
+                return true;
+            }
+
+            public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+            {
+                if (logLevel >= LogLevel.Warning)
+                {
+                    Warnings.Add(formatter(state, exception));
+                }
+            }
         }
     }
 }
