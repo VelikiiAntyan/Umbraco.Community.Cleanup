@@ -10,7 +10,7 @@ A backoffice section "Cleanup" with an Overview and five tabs. Each tab lists it
 
 | Tab | Lists | Removes | Needs the section |
 |---|---|---|---|
-| Unused media | files that no reference, saved value, extra table, code, file or setting of the site uses | to the media recycle bin | Media |
+| Unused media | files that no reference, saved value, dictionary text, extra table, code, file or setting of the site uses | to the media recycle bin | Media |
 | Unpublished pages | pages that are not published and that nothing outside the recycle bin uses | to the content recycle bin, with all pages below | Content |
 | Unused dictionary items | items whose key is not in the site's code, views or backoffice labels | for good | Translation |
 | Unused properties | property types whose alias or model name is not in code, views, settings, labels or `App_Plugins` | for good, with all values | Settings |
@@ -144,10 +144,11 @@ Code: `P/UnusedMedia/`, shared readers in `P/References/`, client `P/Client/src/
 What counts as a use:
 - a relation whose type is a dependency (`isDependency`), from an item outside the recycle bin;
 - the key, the UDI or the file path in a saved value: the current version of every document, media item, member and blueprint, and the published version of a published document;
+- the key, the UDI or the file path in a text of a dictionary item (`DictionaryTextReader`), also when that item is unused itself;
 - a column of an extra table from the settings;
 - the key, the UDI or the file path in the DLLs, the files and the settings of the site (`MediaCodeReader`), also in a comment.
 
-Relations and values are both needed: links in rich texts converted from 13 have no relation. A media item that holds its own key or path does not use itself. Old versions and logs are not a use.
+Relations and values are both needed: links in rich texts converted from 13 have no relation. A media item that holds its own key or path, or has a relation to itself, does not use itself. Old versions and logs are not a use.
 
 - Path matching (`MediaReferenceFinder`): the folder decides, not the file name. A path with another or a cut file name counts for every file of the folder, a doubtful match counts as a use. `\/` and `%2F` are read as `/`.
 - `MediaCodeReader` reads:
@@ -163,7 +164,7 @@ Relations and values are both needed: links in rich texts converted from 13 have
 - The file size and the file type are saved by the analysis, because reading them for the list is slow. The size is that of the original files, without the resized copies of the image cache.
 - Folder filter: a folder includes everything below it. The list holds the folders with the most files (`_maxFolderOptions`) and always the chosen one.
 - The list joins the candidates to `umbracoNode` instead of checking `umbracoRelation` per row: that table has no index on `childId` alone.
-- `delete` and `uses` check an item again: the relations, the values saved since the last analysis, the extra tables, the code, the files and the settings.
+- `delete` and `uses` check an item again: the relations, the values saved since the last analysis, the dictionary texts, the extra tables, the code, the files and the settings.
 - `DisableDeleteWhenReferenced`: when on, Umbraco refuses the move while any relation except "relate parent on delete" points to the item, also from the recycle bin. The dialog shows such items under "Will not be moved".
 
 ## Unpublished pages
@@ -172,7 +173,7 @@ Code: `P/UnpublishedPages/`, client `P/Client/src/unpublished-pages/`.
 
 Not listed:
 - pages of a type in `SkipDocumentTypes`;
-- pages that an item outside the recycle bin uses: a dependency relation, a link in a saved value that has no relation (`cleanupPageLink`), or a row of an extra table. An owner that is the page itself or below it does not count, because it moves with the page;
+- pages that an item outside the recycle bin uses: a dependency relation, a link in a saved value that has no relation (`cleanupPageLink`), a link in a text of a dictionary item, or a row of an extra table. An owner that is the page itself or below it does not count, because it moves with the page;
 - pages with such an unpublished used page below them;
 - pages with a value in a property from `KeepPagesWithValueIn`, pages with a scheduled publish, and the unpublished pages above them;
 - pages that the user can't browse;
@@ -216,8 +217,8 @@ One row per property type, on the type that owns it. A property of a composition
 An alias counts as used when it is found in one of these places (`UnusedPropertyUseFinder`), case ignored:
 1. compiled code: an exact string literal of the scanned assemblies, also in an attribute;
 2. views: a text in double quotes in a `*.cshtml` file, as for the dictionary items;
-3. a string value in a `*.json` file of the app folder, without the web root, Umbraco's data folder and build files;
-4. a value in the settings, without the plugin's own section. An alias in `KeepPagesWithValueIn` is a use;
+3. the name of a key or a string value in a `*.json` file of the app folder, without the web root, Umbraco's data folder, build files and `umbraco-package-schema.json`. Umbraco copies that schema into every site, and its keys are common aliases such as `title`;
+4. the name of a key or a value in the settings, without the plugin's own section. An alias in `KeepPagesWithValueIn` is a use. The names in `Umbraco:CMS` do not count, Umbraco gives them, for example `Content`;
 5. a whole word in the `.js`, `.json` and `.html` files under `App_Plugins`, without the plugin's own folder;
 6. data type settings: block labels, for the element type of the block and for the type of its settings (`$settings.alias`), and collection columns;
 7. Umbraco's own property aliases (`Constants.Conventions`), and member properties with "Member can edit";
@@ -283,7 +284,7 @@ They cover the rules that decide if an item is in use, for all five lists, so th
 
 Run the tests with the new version first, see "Tests".
 
-Relies on in the server code: core tables read with SQL (`umbracoPropertyData`, `umbracoContentVersion`, `umbracoDocumentVersion`, `umbracoRelation`, `cmsPropertyType` and others), the file size in `umbracoBytes`, the file type in `umbracoExtension`, the lock `Constants.Locks.KeyValues`, the format of links in saved texts (`umb://document/` UDIs, `{localLink:<guid>}`), the name of the service `IEnvironmentPermissions` and of its permissions. Check:
+Relies on in the server code: core tables read with SQL (`umbracoPropertyData`, `umbracoContentVersion`, `umbracoDocumentVersion`, `umbracoRelation`, `cmsPropertyType`, `cmsLanguageText` and others), the file size in `umbracoBytes`, the file type in `umbracoExtension`, the lock `Constants.Locks.KeyValues`, the format of links in saved texts (`umb://document/` UDIs, `{localLink:<guid>}`), the name of the service `IEnvironmentPermissions` and of its permissions. Check:
 - every tab opens, "Run again" ends without an error;
 - "Unused media" shows file types, file sizes and a total size, its "Folder" filter shows folders with numbers;
 - a page linked only from a rich text is not in "Unpublished pages";

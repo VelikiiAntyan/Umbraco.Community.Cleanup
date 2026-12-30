@@ -33,7 +33,8 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
         {
             _site.AddAssembly("Shop", "public class Code { public string Text => \"heroTitleOld\"; }");
             _site.AddFile("Views/Home.cshtml", "@Model.Value(\"hero\") <p>heroTitle</p>");
-            _site.AddFile("config/map.json", "{ \"heroTitle\": \"hero title\" }");
+            _site.AddFile("config/map.json", "{ \"heroTitleOld\": \"hero title\" }");
+            _settings["Shop:heroTitleOld"] = "hero title";
 
             Assert.False(IsUsed("heroTitle"));
         }
@@ -65,7 +66,18 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
         }
 
         [Theory]
+        [InlineData("{ \"fieldMap\": { \"HeroTitle\": \"Title\" } }")]
+        [InlineData("[ { \"heroTitle\": { \"target\": null } } ]")]
+        public void An_alias_that_is_a_name_in_a_JSON_file_is_used(string json)
+        {
+            _site.AddFile("map.json", json);
+
+            Assert.True(IsUsed("heroTitle"));
+        }
+
+        [Theory]
         [InlineData("package.json")]
+        [InlineData("umbraco-package-schema.json")]
         [InlineData("appsettings-schema.json")]
         [InlineData("Shop.deps.json")]
         [InlineData("node_modules/library/map.json")]
@@ -73,9 +85,10 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
         [InlineData("wwwroot/map.json")]
         public void JSON_files_that_do_not_belong_to_the_code_are_not_read(string path)
         {
-            _site.AddFile(path, "{ \"from\": \"heroTitle\" }");
+            _site.AddFile(path, "{ \"from\": \"heroTitle\", \"heroText\": \"to\" }");
 
             Assert.False(IsUsed("heroTitle"));
+            Assert.False(IsUsed("heroText"));
         }
 
         [Theory]
@@ -85,6 +98,18 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
         public void An_alias_in_a_setting_is_used(string setting, bool isUsed)
         {
             _settings[setting] = " heroTitle ";
+
+            Assert.Equal(isUsed, IsUsed("heroTitle"));
+        }
+
+        [Theory]
+        [InlineData("Shop:FieldMap:HeroTitle", true)]
+        [InlineData("Shop:HeroTitle:Target", true)]
+        [InlineData("Umbraco:CMS:HeroTitle:Enabled", false)]
+        [InlineData("UmbracoCommunityCleanup:UnusedMedia:HeroTitle", false)]
+        public void An_alias_that_is_the_name_of_a_setting_is_used(string setting, bool isUsed)
+        {
+            _settings[setting] = string.Empty;
 
             Assert.Equal(isUsed, IsUsed("heroTitle"));
         }

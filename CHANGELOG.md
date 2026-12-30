@@ -21,8 +21,11 @@ New since 1.0.0-beta.1:
   - a dictionary item or a property that the code names only in an attribute, for example in a validation message;
   - a dictionary item in the mandatory or validation message of a property;
   - a property of the settings of a block that the label of the block shows;
-  - a dictionary item or a property that only a view outside the folder `Views` names, for example in `App_Plugins` or `Areas`.
+  - a dictionary item or a property that only a view outside the folder `Views` names, for example in `App_Plugins` or `Areas`;
+  - a file or an unpublished page that only a text of a dictionary item names;
+  - a property whose alias is only the name of a key in a JSON file or in the settings, for example in a map of fields.
 - Fixed: the last check before media goes to the recycle bin did not read the extra tables from the settings again.
+- Fixed: a file that only refers to itself was listed, but could not be moved to the recycle bin.
 
 An update from the beta needs no extra steps. The results and the history of the checks stay.
 

@@ -159,7 +159,7 @@ namespace Umbraco.Community.Cleanup.CodeScan
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogDebug(ex, "Skipped {path} in the code scan", path);
+                    _logger.LogWarning(ex, "Could not open {path} in the code scan", path);
                 }
             }
 

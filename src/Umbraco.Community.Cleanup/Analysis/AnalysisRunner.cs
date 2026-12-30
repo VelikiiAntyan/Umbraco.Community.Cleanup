@@ -199,13 +199,15 @@ namespace Umbraco.Community.Cleanup.Analysis
 
                 _activeAnalyses.Add(analysis.Name, activeAnalysis);
                 _queue.Enqueue(activeAnalysis);
-                _heartbeatTimer ??= new Timer(WriteHeartbeats, null, _heartbeatInterval, _heartbeatInterval);
 
                 if (_isWorking == false)
                 {
                     _isWorking = true;
+
+                    // Without the context of the request, which can have an open database scope
                     using (ExecutionContext.SuppressFlow())
                     {
+                        _heartbeatTimer ??= new Timer(WriteHeartbeats, null, _heartbeatInterval, _heartbeatInterval);
                         Task.Run(Work);
                     }
                 }

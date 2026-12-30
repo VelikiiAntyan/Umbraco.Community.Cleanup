@@ -25,7 +25,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         private readonly IReadOnlySet<string> _viewLiterals;
         private readonly HashSet<string> _modelReads;
         private readonly UnusedPropertyFileWords _fileWords;
-        private readonly HashSet<string> _settingValues;
+        private readonly HashSet<string> _settingTexts;
         private readonly HashSet<string> _collectionColumnAliases;
         private readonly HashSet<string> _labelUses;
         private readonly HashSet<int> _memberCanEditPropertyTypeIds;
@@ -35,7 +35,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             IReadOnlySet<string> viewLiterals,
             HashSet<string> modelReads,
             UnusedPropertyFileWords fileWords,
-            HashSet<string> settingValues,
+            HashSet<string> settingTexts,
             HashSet<string> collectionColumnAliases,
             HashSet<string> labelUses,
             HashSet<int> memberCanEditPropertyTypeIds)
@@ -44,7 +44,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             _viewLiterals = viewLiterals;
             _modelReads = modelReads;
             _fileWords = fileWords;
-            _settingValues = settingValues;
+            _settingTexts = settingTexts;
             _collectionColumnAliases = collectionColumnAliases;
             _labelUses = labelUses;
             _memberCanEditPropertyTypeIds = memberCanEditPropertyTypeIds;
@@ -59,7 +59,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                 || _modelReads.Contains(alias)
                 || _fileWords.JsonStrings.Contains(alias)
                 || _fileWords.AppPluginsWords.Contains(alias)
-                || _settingValues.Contains(alias)
+                || _settingTexts.Contains(alias)
                 || _collectionColumnAliases.Contains(alias)
                 || _labelUses.Contains(UnusedPropertyUseFinder.GetLabelUseKey(propertyType.ContentTypeId, alias))
                 || _memberCanEditPropertyTypeIds.Contains(propertyType.Id)
@@ -83,6 +83,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         private const string _appPluginsFolder = "App_Plugins";
         private const string _ownAppPluginsFolder = "UmbracoCommunityCleanup";
         private const string _ownSettingsPrefix = "UmbracoCommunityCleanup:";
+        private const string _umbracoSettingsPrefix = "Umbraco:CMS:";
         private const string _keepPagesSettingPrefix = UnpublishedPagesConfiguration.ConfigurationName + ":" + nameof(UnpublishedPagesConfiguration.KeepPagesWithValueIn) + ":";
         private const string _umbracoDataFolder = "umbraco";
         private const string _blockElementTypeKey = "contentElementTypeKey";
@@ -96,7 +97,8 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         private static readonly List<string> _skippedJsonFileSuffixes = new List<string>
         {
             ".deps.json",
-            ".runtimeconfig.json"
+            ".runtimeconfig.json",
+            "umbraco-package-schema.json"
         };
 
         private static readonly List<string> _skippedJsonFilePrefixes = new List<string>
@@ -189,7 +191,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             IReadOnlySet<string> viewLiterals = _viewLiteralReader.GetLiterals();
             HashSet<string> modelReads = GetModelReads(schema);
             UnusedPropertyFileWords fileWords = _fileWords.Value;
-            HashSet<string> settingValues = GetSettingValues();
+            HashSet<string> settingTexts = GetSettingTexts();
 
             var collectionColumnAliases = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var labelUses = new HashSet<string>();
@@ -216,7 +218,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                 viewLiterals,
                 modelReads,
                 fileWords,
-                settingValues,
+                settingTexts,
                 collectionColumnAliases,
                 labelUses,
                 schema.MemberCanEditPropertyTypeIds);
@@ -394,16 +396,12 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             return modelReads;
         }
 
-        private HashSet<string> GetSettingValues()
+        // The names and the values: a map of fields can have the alias on either side
+        private HashSet<string> GetSettingTexts()
         {
-            var values = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var texts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (KeyValuePair<string, string?> setting in _configuration.AsEnumerable())
             {
-                if (string.IsNullOrWhiteSpace(setting.Value))
-                {
-                    continue;
-                }
-
                 bool isOwnSetting = setting.Key.StartsWith(_ownSettingsPrefix, StringComparison.OrdinalIgnoreCase);
                 bool isKeepPagesSetting = setting.Key.StartsWith(_keepPagesSettingPrefix, StringComparison.OrdinalIgnoreCase);
                 if (isOwnSetting && isKeepPagesSetting == false)
@@ -411,10 +409,20 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                     continue;
                 }
 
-                values.Add(setting.Value.Trim());
+                // Umbraco gives its settings their names, for example "Content", so there a name is not an alias
+                bool isUmbracoSetting = setting.Key.StartsWith(_umbracoSettingsPrefix, StringComparison.OrdinalIgnoreCase);
+                if (isUmbracoSetting == false)
+                {
+                    texts.Add(ConfigurationPath.GetSectionKey(setting.Key));
+                }
+
+                if (string.IsNullOrWhiteSpace(setting.Value) == false)
+                {
+                    texts.Add(setting.Value.Trim());
+                }
             }
 
-            return values;
+            return texts;
         }
 
         private UnusedPropertyFileWords ReadFileWords()
@@ -491,7 +499,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                     {
                         string text = File.ReadAllText(path);
                         using JsonDocument document = JsonDocument.Parse(text, _jsonOptions);
-                        AddStringValues(document.RootElement, jsonStrings);
+                        AddJsonStrings(document.RootElement, jsonStrings);
                         count++;
                     }
                     catch (Exception ex)
@@ -556,7 +564,8 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             return isStaticWebAssetsFile;
         }
 
-        private static void AddStringValues(JsonElement element, HashSet<string> strings)
+        // The names and the text values, as for the settings
+        private static void AddJsonStrings(JsonElement element, HashSet<string> strings)
         {
             switch (element.ValueKind)
             {
@@ -566,14 +575,15 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                 case JsonValueKind.Array:
                     foreach (JsonElement item in element.EnumerateArray())
                     {
-                        AddStringValues(item, strings);
+                        AddJsonStrings(item, strings);
                     }
 
                     break;
                 case JsonValueKind.Object:
                     foreach (JsonProperty property in element.EnumerateObject())
                     {
-                        AddStringValues(property.Value, strings);
+                        strings.Add(property.Name);
+                        AddJsonStrings(property.Value, strings);
                     }
 
                     break;

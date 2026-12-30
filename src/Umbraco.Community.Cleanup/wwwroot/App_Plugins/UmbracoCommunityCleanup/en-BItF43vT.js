@@ -91,7 +91,7 @@ const o = {
   overviewLists: "What it lists",
   overviewButton: 'What "%0%" does',
   overviewCareful: "Be careful",
-  overviewMediaLists1: "Files that no content, media or member used at the last check, and that the code, views, CSS and settings of the site did not name.",
+  overviewMediaLists1: "Files that no content, media, member or dictionary item used at the last check, and that the code, views, CSS and settings of the site did not name.",
   overviewMediaLists2: "Hidden by the filters: files added in the last 30 days, files used only in the recycle bin.",
   overviewMediaButton: "The files go to the media recycle bin. You can restore them from there.",
   overviewMediaCareful1: "The plugin does not see files that only another app uses, or that the code finds by a number or by a path it builds from parts.",
@@ -287,6 +287,7 @@ const o = {
   useKindDocumentBlueprint: "Document blueprint",
   useKindMedia: "Media",
   useKindMember: "Member",
+  useKindDictionaryItem: "Dictionary item",
   useKindTable: "Table",
   useKindFile: "File",
   useKindSetting: "Setting",
@@ -381,4 +382,4 @@ const o = {
 export {
   h as default
 };
-//# sourceMappingURL=en-B_ABF6QC.js.map
+//# sourceMappingURL=en-BItF43vT.js.map

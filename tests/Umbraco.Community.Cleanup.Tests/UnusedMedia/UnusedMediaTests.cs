@@ -136,6 +136,48 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
             Assert.Null(await FindListed(mediaById));
         }
 
+        // The text is newer than the analysis at first, so the removal has to find it itself. Then an analysis finds it
+        [Theory]
+        [InlineData("key")]
+        [InlineData("UDI")]
+        [InlineData("path")]
+        public async Task A_file_in_a_text_of_a_dictionary_item_is_used(string form)
+        {
+            IMedia media = AddMedia();
+            Assert.NotNull(await FindListed(media));
+
+            IDictionaryItem item = await site.AddDictionaryItem($"<img src=\"{GetReference(media, form)}\">");
+
+            MediaUsesItemResponseModel check = Check(media);
+            Assert.Equal(MediaUsesStatus.InUse, check.Status);
+            Assert.Equal((MediaUseKind.DictionaryItem, item.ItemKey), check.Uses.Select(x => (x.Kind, x.Name)).Single());
+            Assert.Equal(DeleteUnusedMediaStatus.InUse, await Delete(media));
+            Assert.Null(await FindListed(media));
+
+            Assert.True((await site.Get<IDictionaryItemService>().DeleteAsync(item.Key, UmbracoSite.UserKey)).Success);
+            Assert.NotNull(await FindListed(media));
+        }
+
+        [Fact]
+        public async Task A_file_whose_name_alone_is_in_a_text_of_a_dictionary_item_is_listed()
+        {
+            IMedia media = AddMedia();
+            await site.AddDictionaryItem(Path.GetFileName(GetReference(media, "path")));
+
+            Assert.NotNull(await FindListed(media));
+        }
+
+        [Fact]
+        public async Task A_file_that_only_uses_itself_is_listed_and_moved()
+        {
+            IMedia media = AddMedia();
+            Relate(media, media, RelationTypes.RelatedMediaAlias);
+
+            Assert.False((await FindListed(media))!.UsedOnlyByTrashedItems);
+            Assert.Empty(Check(media).Uses);
+            Assert.Equal(DeleteUnusedMediaStatus.MovedToRecycleBin, await Delete(media));
+        }
+
         [Theory]
         [InlineData(UmbracoSite.MediaInCode)]
         [InlineData(UmbracoSite.MediaInSetting)]
@@ -164,8 +206,7 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
                 site.AddWebFile(source.Substring("wwwroot/".Length), $".hero {{ background: url({GetReference(media, "path")}) }}");
             }
 
-            MediaUsesItemResponseModel check = site.Get<IUnusedMediaService>()
-                .GetUses(new List<Guid> { media.Key }, new HashSet<Guid> { media.Key }, CancellationToken.None).Items.Single();
+            MediaUsesItemResponseModel check = Check(media);
             Assert.Equal(MediaUsesStatus.InUse, check.Status);
             Assert.Equal((MediaUseKind.File, source), check.Uses.Select(x => (x.Kind, x.Name)).Single());
             Assert.Equal(DeleteUnusedMediaStatus.InUse, await Delete(media));
@@ -298,6 +339,14 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
                 .GetPage(new UnusedMediaFilterModel(), UnusedMediaOrderBy.Name, false, 0, 10000);
 
             return page.Items.SingleOrDefault(x => x.Id == media.Key);
+        }
+
+        private MediaUsesItemResponseModel Check(IMedia media)
+        {
+            MediaUsesResponseModel uses = site.Get<IUnusedMediaService>()
+                .GetUses(new List<Guid> { media.Key }, new HashSet<Guid> { media.Key }, CancellationToken.None);
+
+            return uses.Items.Single();
         }
 
         private async Task<DeleteUnusedMediaStatus> Delete(IMedia media)

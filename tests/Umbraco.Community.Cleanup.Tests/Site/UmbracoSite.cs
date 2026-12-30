@@ -88,6 +88,16 @@ namespace Umbraco.Community.Cleanup.Tests.Site
             scope.Database.Execute(sql, parameters);
         }
 
+        public async Task<IDictionaryItem> AddDictionaryItem(string text)
+        {
+            ILanguage? language = await Get<ILanguageService>().GetAsync("en-US");
+            var item = new DictionaryItem(NewName("text")) { Translations = new[] { new DictionaryTranslation(language!, text) } };
+            Attempt<IDictionaryItem, DictionaryItemOperationStatus> attempt = await Get<IDictionaryItemService>().CreateAsync(item, UserKey);
+            Assert.True(attempt.Success, attempt.Status.ToString());
+
+            return attempt.Result;
+        }
+
         public async Task Analyze(string name)
         {
             var runner = Get<IAnalysisRunner>();

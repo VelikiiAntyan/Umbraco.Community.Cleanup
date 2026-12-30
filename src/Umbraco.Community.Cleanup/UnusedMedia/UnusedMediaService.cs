@@ -483,7 +483,8 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             List<MediaRelationUseRowModel> relationRows = ReadRelationRows(scope, mediaIds);
             foreach (MediaRelationUseRowModel relationRow in relationRows)
             {
-                if (relationRow.IsDependency)
+                bool isUse = relationRow.IsDependency && relationRow.OwnerId != relationRow.MediaId;
+                if (isUse)
                 {
                     useRows.Add(relationRow);
                 }
@@ -531,17 +532,9 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 useRows.Add(useRow);
             }
 
-            HashSet<(int MediaId, string Source)> sourceUses = _mediaUsageReader.FindExtraSourceUses(scope, finder, cancellationToken);
-            foreach ((int mediaId, string source) in sourceUses)
-            {
-                if (listedIds.Contains(mediaId))
-                {
-                    useRows.Add(new MediaUseRowModel { MediaId = mediaId, Source = source });
-                }
-            }
-
+            HashSet<(int MediaId, string Source, MediaUseKind Kind)> sourceUses = _mediaUsageReader.FindSourceUses(scope, finder, cancellationToken);
             HashSet<(int MediaId, string Source, MediaUseKind Kind)> codeUses = _mediaUsageReader.FindCodeUses(finder, cancellationToken);
-            foreach ((int mediaId, string source, MediaUseKind kind) in codeUses)
+            foreach ((int mediaId, string source, MediaUseKind kind) in sourceUses.Concat(codeUses))
             {
                 if (listedIds.Contains(mediaId))
                 {

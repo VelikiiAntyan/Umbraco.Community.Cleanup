@@ -17,7 +17,8 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
 
         HashSet<(int MediaId, int OwnerId)> FindRelationUses(IScope scope, MediaReferenceFinder finder, CancellationToken cancellationToken);
 
-        HashSet<(int MediaId, string Source)> FindExtraSourceUses(IScope scope, MediaReferenceFinder finder, CancellationToken cancellationToken);
+        // Uses in the texts of the dictionary items and in the extra tables from the settings
+        HashSet<(int MediaId, string Source, MediaUseKind Kind)> FindSourceUses(IScope scope, MediaReferenceFinder finder, CancellationToken cancellationToken);
 
         HashSet<(int MediaId, string Source, MediaUseKind Kind)> FindCodeUses(MediaReferenceFinder finder, CancellationToken cancellationToken);
     }
@@ -252,9 +253,18 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             return uses;
         }
 
-        public HashSet<(int MediaId, string Source)> FindExtraSourceUses(IScope scope, MediaReferenceFinder finder, CancellationToken cancellationToken)
+        public HashSet<(int MediaId, string Source, MediaUseKind Kind)> FindSourceUses(IScope scope, MediaReferenceFinder finder, CancellationToken cancellationToken)
         {
-            HashSet<(int MediaId, string Source)> uses = _extraSourceReader.FindUses(scope, _configuration.ExtraSources, finder, cancellationToken);
+            var uses = new HashSet<(int MediaId, string Source, MediaUseKind Kind)>();
+            foreach ((int mediaId, string dictionaryKey) in DictionaryTextReader.FindUses(scope, finder, cancellationToken))
+            {
+                uses.Add((mediaId, dictionaryKey, MediaUseKind.DictionaryItem));
+            }
+
+            foreach ((int mediaId, string source) in _extraSourceReader.FindUses(scope, _configuration.ExtraSources, finder, cancellationToken))
+            {
+                uses.Add((mediaId, source, MediaUseKind.Table));
+            }
 
             return uses;
         }

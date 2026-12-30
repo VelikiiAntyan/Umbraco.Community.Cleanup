@@ -567,7 +567,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
             }
 
             ILookup<int, UnpublishedPageUseRowModel> useRowsByPageId = blockedPages.UseRows.ToLookup(x => x.PageId);
-            ILookup<int, string> sourcesByPageId = blockedPages.SourceUses.ToLookup(x => x.PageId, x => x.Source);
+            ILookup<int, (string Source, UnpublishedPageUseKind Kind)> sourcesByPageId = blockedPages.SourceUses.ToLookup(x => x.PageId, x => (x.Source, x.Kind));
 
             foreach (UnpublishedPageItemRowModel page in pages)
             {
@@ -1220,7 +1220,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
             }
 
             blockedPages.UseRows = AddPathsAndOwners(scope, useRows, pagePaths);
-            blockedPages.SourceUses = _pageLinkReader.FindExtraSourceUses(scope, finder, cancellationToken);
+            blockedPages.SourceUses = _pageLinkReader.FindSourceUses(scope, finder, cancellationToken);
 
             var usedAncestors = new HashSet<int>();
             foreach (UnpublishedPageUseRowModel row in blockedPages.UseRows)
@@ -1249,7 +1249,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
                 }
             }
 
-            foreach ((int pageId, _) in blockedPages.SourceUses)
+            foreach ((int pageId, _, _) in blockedPages.SourceUses)
             {
                 blockedPages.UsedPages.Add(pageId);
 
@@ -1655,7 +1655,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
         private static UnpublishedPageUsesItemResponseModel BuildUsesItem(
             UnpublishedPageItemRowModel page,
             IEnumerable<UnpublishedPageUseRowModel> useRows,
-            IEnumerable<string> sources,
+            IEnumerable<(string Source, UnpublishedPageUseKind Kind)> sources,
             PagesBelowModel pagesBelow)
         {
             var uses = new List<UnpublishedPageUseResponseModel>();
@@ -1688,9 +1688,9 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
                 uses.Add(use);
             }
 
-            foreach (string source in sources)
+            foreach ((string source, UnpublishedPageUseKind kind) in sources)
             {
-                uses.Add(new UnpublishedPageUseResponseModel { Kind = UnpublishedPageUseKind.Table, Name = source });
+                uses.Add(new UnpublishedPageUseResponseModel { Kind = kind, Name = source });
             }
 
             List<UnpublishedPageUseResponseModel> sortedUses = uses

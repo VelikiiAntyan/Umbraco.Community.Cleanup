@@ -1,8 +1,8 @@
 import { css as J, property as B, customElement as ee, nothing as O, html as _, state as C, query as me } from "@umbraco-cms/backoffice/external/lit";
 import { formatBytes as he } from "@umbraco-cms/backoffice/utils";
 import { l as Re, o as Ne, k as Pe, w as le, r as de, m as Se, j as ke, q as Le, t as We, u as He, v as qe, x as Ye, s as Ge, z as Ke } from "./tab-icon.element-BpcrKapV.js";
-import { C as Xe, s as Ze, p as je, i as Qe, c as Ve, n as Je } from "./list-workspace-base-Dk4uePAe.js";
-import { g as pe } from "./bundle.manifests-CpN8ya2P.js";
+import { C as Xe, s as Ze, p as je, i as Qe, c as Ve, n as Je } from "./list-workspace-base-ecOb4T2l.js";
+import { g as pe } from "./bundle.manifests-DUHQHLe2.js";
 import { UmbLitElement as _e } from "@umbraco-cms/backoffice/lit-element";
 import { UMB_EDIT_MEDIA_WORKSPACE_PATH_PATTERN as et } from "@umbraco-cms/backoffice/media";
 var tt = Object.defineProperty, it = Object.getOwnPropertyDescriptor, E = (e, t, i, s) => {
@@ -696,4 +696,4 @@ export {
   f as UnusedMediaWorkspaceElement,
   bt as default
 };
-//# sourceMappingURL=unused-media-workspace.element-C2J5bZ9Q.js.map
+//# sourceMappingURL=unused-media-workspace.element-DfF7T-pQ.js.map

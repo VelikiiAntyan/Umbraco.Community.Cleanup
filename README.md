@@ -20,7 +20,7 @@ This plugin does that search for the whole site and gives you five lists.
 
 ### Unused media
 
-Files that no page, media item, member or document blueprint uses and that your code, views, CSS and settings do not name, and how much space they take. Point at a small picture to see a large one. Files added in the last 30 days are hidden at first.
+Files that no page, media item, member, document blueprint or dictionary item uses and that your code, views, CSS and settings do not name, and how much space they take. Point at a small picture to see a large one. Files added in the last 30 days are hidden at first.
 
 ![The list of unused media with file type, size, date and user, and a large preview of one photo](https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unused-media.png)
 
@@ -64,7 +64,7 @@ The plugin removes only what you select. Right before that it checks every item 
 
 ## Why this plugin
 
-- **It looks where Umbraco does not.** For media and pages it reads the saved values too, also inside blocks and rich texts. For media, dictionary items and properties it reads your DLLs and views.
+- **It looks where Umbraco does not.** For media and pages it reads the saved values too, also inside blocks and rich texts, and the texts of dictionary items. For media, dictionary items and properties it reads your DLLs and views.
 - **It works right after the install.** No settings, no code, nothing to import. The first check runs by itself.
 - **You can work through long lists.** Filter them, for example by folder, type, user or date, sort them by column and remove many items at once.
 - **You see the progress.** Media, pages and properties keep a history of their checks: how many items there were and how many you cleaned up.

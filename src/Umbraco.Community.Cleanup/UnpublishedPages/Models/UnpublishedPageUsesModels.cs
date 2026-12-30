@@ -42,6 +42,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages.Models
         DocumentBlueprint,
         Media,
         Member,
+        DictionaryItem,
         Table,
         Other
     }
@@ -84,7 +85,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages.Models
     {
         public List<UnpublishedPageUseRowModel> UseRows { get; set; } = new();
 
-        public HashSet<(int PageId, string Source)> SourceUses { get; set; } = new();
+        public HashSet<(int PageId, string Source, UnpublishedPageUseKind Kind)> SourceUses { get; set; } = new();
 
         public HashSet<int> UsedPages { get; set; } = new();
 

@@ -117,7 +117,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             int maxMediaId;
             HashSet<(int MediaId, int OwnerId)> valueUses;
             HashSet<(int MediaId, int OwnerId)> relationUses;
-            HashSet<(int MediaId, string Source)> extraSourceUses;
+            HashSet<(int MediaId, string Source, MediaUseKind Kind)> sourceUses;
             MediaReferenceFinder finder;
             using (IScope scope = _scopeProvider.CreateScope(autoComplete: true))
             {
@@ -128,7 +128,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
 
                 valueUses = _mediaUsageReader.FindValueUses(scope, finder, null, cancellationToken);
                 relationUses = _mediaUsageReader.FindRelationUses(scope, finder, cancellationToken);
-                extraSourceUses = _mediaUsageReader.FindExtraSourceUses(scope, finder, cancellationToken);
+                sourceUses = _mediaUsageReader.FindSourceUses(scope, finder, cancellationToken);
             }
 
             HashSet<(int MediaId, string Source, MediaUseKind Kind)> codeUses = _mediaUsageReader.FindCodeUses(finder, cancellationToken);
@@ -148,12 +148,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 rows.Add(new MediaUsageTableModel { RunId = newRunId, MediaId = mediaId, OwnerId = ownerId });
             }
 
-            foreach ((int mediaId, string source) in extraSourceUses)
-            {
-                rows.Add(new MediaUsageTableModel { RunId = newRunId, MediaId = mediaId, Source = source });
-            }
-
-            foreach ((int mediaId, string source, MediaUseKind _) in codeUses)
+            foreach ((int mediaId, string source, MediaUseKind _) in sourceUses.Concat(codeUses))
             {
                 string shortSource = source.Substring(Math.Max(0, source.Length - MediaUsageTableModel.MaxSourceLength));
                 rows.Add(new MediaUsageTableModel { RunId = newRunId, MediaId = mediaId, Source = shortSource });
@@ -190,11 +185,11 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             }
 
             _logger.LogInformation(
-                "Media usage analysis finished in {seconds} s: {valueUses} uses in values, {relationUses} uses in relations, {extraSourceUses} uses in extra sources, {codeUses} uses in code, files and settings, {candidates} media items with no references",
+                "Media usage analysis finished in {seconds} s: {valueUses} uses in values, {relationUses} uses in relations, {sourceUses} uses in dictionary items and extra sources, {codeUses} uses in code, files and settings, {candidates} media items with no references",
                 Math.Round(stopwatch.Elapsed.TotalSeconds, 1),
                 valueUses.Count,
                 relationUses.Count,
-                extraSourceUses.Count,
+                sourceUses.Count,
                 codeUses.Count,
                 candidateCount);
         }

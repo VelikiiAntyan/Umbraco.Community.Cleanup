@@ -50,6 +50,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia.Models
         DocumentBlueprint,
         Media,
         Member,
+        DictionaryItem,
         Table,
         File,
         Setting,

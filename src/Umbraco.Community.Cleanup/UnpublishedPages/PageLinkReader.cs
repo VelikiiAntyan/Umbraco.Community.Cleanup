@@ -16,7 +16,8 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
 
         HashSet<(int PageId, int OwnerId)> ReadRelations(IScope scope);
 
-        HashSet<(int PageId, string Source)> FindExtraSourceUses(IScope scope, PageReferenceFinder finder, CancellationToken cancellationToken);
+        // Uses in the texts of the dictionary items and in the extra tables from the settings
+        HashSet<(int PageId, string Source, UnpublishedPageUseKind Kind)> FindSourceUses(IScope scope, PageReferenceFinder finder, CancellationToken cancellationToken);
     }
 
     public class PageLinkReader : IPageLinkReader
@@ -77,9 +78,18 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
             return relations;
         }
 
-        public HashSet<(int PageId, string Source)> FindExtraSourceUses(IScope scope, PageReferenceFinder finder, CancellationToken cancellationToken)
+        public HashSet<(int PageId, string Source, UnpublishedPageUseKind Kind)> FindSourceUses(IScope scope, PageReferenceFinder finder, CancellationToken cancellationToken)
         {
-            HashSet<(int PageId, string Source)> uses = _extraSourceReader.FindUses(scope, _configuration.ExtraSources, finder, cancellationToken);
+            var uses = new HashSet<(int PageId, string Source, UnpublishedPageUseKind Kind)>();
+            foreach ((int pageId, string dictionaryKey) in DictionaryTextReader.FindUses(scope, finder, cancellationToken))
+            {
+                uses.Add((pageId, dictionaryKey, UnpublishedPageUseKind.DictionaryItem));
+            }
+
+            foreach ((int pageId, string source) in _extraSourceReader.FindUses(scope, _configuration.ExtraSources, finder, cancellationToken))
+            {
+                uses.Add((pageId, source, UnpublishedPageUseKind.Table));
+            }
 
             return uses;
         }

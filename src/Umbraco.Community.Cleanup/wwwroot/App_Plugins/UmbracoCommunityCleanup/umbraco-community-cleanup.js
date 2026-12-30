@@ -1,4 +1,4 @@
-import { m as a } from "./bundle.manifests-CpN8ya2P.js";
+import { m as a } from "./bundle.manifests-DUHQHLe2.js";
 export {
   a as manifests
 };

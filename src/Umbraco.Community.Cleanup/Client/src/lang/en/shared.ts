@@ -95,6 +95,7 @@ export default {
   useKindDocumentBlueprint: "Document blueprint",
   useKindMedia: "Media",
   useKindMember: "Member",
+  useKindDictionaryItem: "Dictionary item",
   useKindTable: "Table",
   useKindFile: "File",
   useKindSetting: "Setting",

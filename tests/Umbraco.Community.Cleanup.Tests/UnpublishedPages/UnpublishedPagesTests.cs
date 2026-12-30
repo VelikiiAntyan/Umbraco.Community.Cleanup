@@ -83,6 +83,36 @@ namespace Umbraco.Community.Cleanup.Tests.UnpublishedPages
             Assert.False(await IsListed(pageById));
         }
 
+        [Theory]
+        [InlineData("<a href=\"/{localLink:KEY}\">Prices</a>")]
+        [InlineData("umb://document/UDI")]
+        public async Task A_page_with_a_link_in_a_text_of_a_dictionary_item_is_used(string link)
+        {
+            IContent parent = await AddPage();
+            IContent page = await AddPage(parent);
+            IDictionaryItem item = await site.AddDictionaryItem(link.Replace("KEY", page.Key.ToString()).Replace("UDI", page.Key.ToString("N")));
+
+            Assert.False(await IsListed(page));
+            Assert.False(await IsListed(parent));
+            UnpublishedPageUsesItemResponseModel check = site.Get<IUnpublishedPagesService>()
+                .GetUses(new List<Guid> { page.Key }, new HashSet<Guid> { page.Key }, CancellationToken.None).Items.Single();
+            Assert.Equal((UnpublishedPageUseKind.DictionaryItem, item.ItemKey), check.Uses.Select(x => (x.Kind, x.Name)).Single());
+            Assert.Equal(DeleteUnpublishedPageStatus.InUse, await Delete(page));
+            Assert.Equal(DeleteUnpublishedPageStatus.HasUsedPagesBelow, await Delete(parent));
+
+            Assert.True((await site.Get<IDictionaryItemService>().DeleteAsync(item.Key, UmbracoSite.UserKey)).Success);
+            Assert.True(await IsListed(page));
+        }
+
+        [Fact]
+        public async Task A_page_whose_name_is_in_a_text_of_a_dictionary_item_is_listed()
+        {
+            IContent page = await AddPage();
+            await site.AddDictionaryItem($"See {page.Name}, number {page.Id}");
+
+            Assert.True(await IsListed(page));
+        }
+
         [Fact]
         public async Task Links_from_the_page_itself_and_from_pages_below_do_not_count()
         {
