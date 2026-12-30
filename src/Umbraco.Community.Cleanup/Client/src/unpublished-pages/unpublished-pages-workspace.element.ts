@@ -460,9 +460,9 @@ export class UnpublishedPagesWorkspaceElement extends CleanupListWorkspaceBase<U
 
   #renderUse(use: UnpublishedPageUseResponseModel) {
     const kind = this.localize.term(`umbracoCommunityCleanup_useKind${use.kind}`);
-    const trashed = use.isTrashed ? ` (${this.localize.term("umbracoCommunityCleanup_inRecycleBin")})` : "";
+    const details = use.isTrashed ? `${kind}, ${this.localize.term("umbracoCommunityCleanup_inRecycleBin")}` : kind;
 
-    return html`${kind}: <span dir="auto">${use.name}</span>${trashed}`;
+    return html`<span dir="auto">${use.name}</span> (${details})`;
   }
 
   #statusText(status: DeleteUnpublishedPageStatus, message?: string | null) {

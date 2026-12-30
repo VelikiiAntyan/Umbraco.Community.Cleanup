@@ -1,8 +1,8 @@
-import { css as J, property as x, customElement as ee, nothing as O, html as _, state as b, query as he } from "@umbraco-cms/backoffice/external/lit";
-import { formatBytes as me } from "@umbraco-cms/backoffice/utils";
-import { l as Re, o as Ne, k as ke, w as le, r as de, m as Pe, j as Le, q as Se, t as We, u as He, v as qe, x as Ye, s as Ge, z as Ke } from "./tab-icon.element-BpcrKapV.js";
-import { C as Xe, s as Ze, p as je, i as Qe, c as Ve, n as Je } from "./list-workspace-base-GSkvM3yb.js";
-import { g as pe } from "./bundle.manifests-KJ5jxW08.js";
+import { css as J, property as B, customElement as ee, nothing as O, html as _, state as C, query as me } from "@umbraco-cms/backoffice/external/lit";
+import { formatBytes as he } from "@umbraco-cms/backoffice/utils";
+import { l as Re, o as Ne, k as Pe, w as le, r as de, m as Se, j as ke, q as Le, t as We, u as He, v as qe, x as Ye, s as Ge, z as Ke } from "./tab-icon.element-BpcrKapV.js";
+import { C as Xe, s as Ze, p as je, i as Qe, c as Ve, n as Je } from "./list-workspace-base-Bj24wwQI.js";
+import { g as pe } from "./bundle.manifests-BbwW9Njy.js";
 import { UmbLitElement as _e } from "@umbraco-cms/backoffice/lit-element";
 import { UMB_EDIT_MEDIA_WORKSPACE_PATH_PATTERN as et } from "@umbraco-cms/backoffice/media";
 var tt = Object.defineProperty, it = Object.getOwnPropertyDescriptor, E = (e, t, i, s) => {
@@ -52,13 +52,13 @@ U.styles = [
     `
 ];
 E([
-  x({ attribute: !1 })
+  B({ attribute: !1 })
 ], U.prototype, "column", 2);
 E([
-  x({ attribute: !1 })
+  B({ attribute: !1 })
 ], U.prototype, "item", 2);
 E([
-  x({ attribute: !1 })
+  B({ attribute: !1 })
 ], U.prototype, "value", 2);
 U = E([
   ee("umbraco-community-cleanup-media-name-cell")
@@ -69,13 +69,13 @@ var at = Object.defineProperty, st = Object.getOwnPropertyDescriptor, ye = (e) =
   for (var a = s > 1 ? void 0 : s ? st(t, i) : t, r = e.length - 1, l; r >= 0; r--)
     (l = e[r]) && (a = (s ? l(t, i, a) : l(a)) || a);
   return s && a && at(t, i, a), a;
-}, te = (e, t, i) => t.has(e) || ye("Cannot " + i), d = (e, t, i) => (te(e, t, "read from private field"), i ? i.call(e) : t.get(e)), I = (e, t, i) => t.has(e) ? ye("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Y = (e, t, i, s) => (te(e, t, "write to private field"), t.set(e, i), i), v = (e, t, i) => (te(e, t, "access private method"), i), z, D, R, h, ie, fe, ve, be, Ce, p, A, we, ae, ge;
-const ot = "icon-picture", nt = 200, G = 360, ue = 300, k = 12, F = 8;
+}, te = (e, t, i) => t.has(e) || ye("Cannot " + i), d = (e, t, i) => (te(e, t, "read from private field"), i ? i.call(e) : t.get(e)), I = (e, t, i) => t.has(e) ? ye("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), Y = (e, t, i, s) => (te(e, t, "write to private field"), t.set(e, i), i), v = (e, t, i) => (te(e, t, "access private method"), i), x, D, R, m, ie, fe, ve, Ce, be, p, A, we, ae, ge;
+const ot = "icon-picture", nt = 200, G = 360, ue = 300, P = 12, F = 8;
 let ce = () => {
 }, y = class extends _e {
   constructor() {
-    super(...arguments), I(this, h), this._isOpen = !1, this._isLoaded = !1, I(this, z), I(this, D, 0), I(this, R, 0), I(this, p, () => {
-      window.clearTimeout(d(this, z)), window.removeEventListener("scroll", d(this, p), { capture: !0 }), window.removeEventListener("keydown", d(this, A), { capture: !0 }), this._isOpen = !1;
+    super(...arguments), I(this, m), this._isOpen = !1, this._isLoaded = !1, I(this, x), I(this, D, 0), I(this, R, 0), I(this, p, () => {
+      window.clearTimeout(d(this, x)), window.removeEventListener("scroll", d(this, p), { capture: !0 }), window.removeEventListener("keydown", d(this, A), { capture: !0 }), this._isOpen = !1;
     }), I(this, A, (e) => {
       e.key === "Escape" && d(this, p).call(this);
     });
@@ -92,25 +92,25 @@ let ce = () => {
     const e = this.value;
     if (!e)
       return O;
-    const t = v(this, h, we).call(this, e);
+    const t = v(this, m, we).call(this, e);
     if (!e.fileUrl)
       return _`<div class="preview">${t}</div>`;
     const i = this.localize.term("umbracoCommunityCleanup_mediaOpenFile", e.name);
-    return v(this, h, ae).call(this, e) && !!e.previewUrl ? _`
+    return v(this, m, ae).call(this, e) && !!e.previewUrl ? _`
       <a
         class="preview"
         href=${e.fileUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label=${i}
-        @pointerenter=${v(this, h, fe)}
+        @pointerenter=${v(this, m, fe)}
         @pointerleave=${d(this, p)}
-        @focus=${v(this, h, ve)}
+        @focus=${v(this, m, ve)}
         @blur=${d(this, p)}
         @click=${d(this, p)}>
         ${t}
       </a>
-      ${v(this, h, ge).call(this, e)}
+      ${v(this, m, ge).call(this, e)}
     ` : _`
         <a class="preview" href=${e.fileUrl} target="_blank" rel="noopener noreferrer" title=${i} aria-label=${i}>
           ${t}
@@ -118,35 +118,35 @@ let ce = () => {
       `;
   }
 };
-z = /* @__PURE__ */ new WeakMap();
+x = /* @__PURE__ */ new WeakMap();
 D = /* @__PURE__ */ new WeakMap();
 R = /* @__PURE__ */ new WeakMap();
-h = /* @__PURE__ */ new WeakSet();
+m = /* @__PURE__ */ new WeakSet();
 ie = function() {
-  window.clearTimeout(d(this, z)), Y(this, z, window.setTimeout(() => v(this, h, be).call(this), nt));
+  window.clearTimeout(d(this, x)), Y(this, x, window.setTimeout(() => v(this, m, Ce).call(this), nt));
 };
 fe = function(e) {
-  e.pointerType !== "touch" && v(this, h, ie).call(this);
+  e.pointerType !== "touch" && v(this, m, ie).call(this);
 };
 ve = function() {
-  this._preview?.matches(":focus-visible") && v(this, h, ie).call(this);
+  this._preview?.matches(":focus-visible") && v(this, m, ie).call(this);
 };
-be = async function() {
+Ce = async function() {
   const e = this.shadowRoot?.querySelector(".preview img");
   if (!e?.complete || !this._preview)
     return;
   ce(), ce = d(this, p);
   const t = e.naturalWidth || G, i = e.naturalHeight || ue, s = Math.min(G / t, ue / i);
-  Y(this, D, Math.round(t * s)), Y(this, R, Math.round(i * s)), this._isLoaded = !1, this._isOpen = !0, await this.updateComplete, !(!this._isOpen || !this._large) && (this._large.showPopover(), v(this, h, Ce).call(this, this._preview, this._large), window.addEventListener("scroll", d(this, p), { capture: !0, passive: !0 }), window.addEventListener("keydown", d(this, A), { capture: !0 }));
+  Y(this, D, Math.round(t * s)), Y(this, R, Math.round(i * s)), this._isLoaded = !1, this._isOpen = !0, await this.updateComplete, !(!this._isOpen || !this._large) && (this._large.showPopover(), v(this, m, be).call(this, this._preview, this._large), window.addEventListener("scroll", d(this, p), { capture: !0, passive: !0 }), window.addEventListener("keydown", d(this, A), { capture: !0 }));
 };
-Ce = function(e, t) {
-  const i = e.getBoundingClientRect(), { offsetWidth: s, offsetHeight: a } = t, l = i.right + k + s <= window.innerWidth - F ? i.right + k : i.left - k - s, m = i.top + i.height / 2 - a / 2, N = Math.min(m, window.innerHeight - a - F);
+be = function(e, t) {
+  const i = e.getBoundingClientRect(), { offsetWidth: s, offsetHeight: a } = t, l = i.right + P + s <= window.innerWidth - F ? i.right + P : i.left - P - s, h = i.top + i.height / 2 - a / 2, N = Math.min(h, window.innerHeight - a - F);
   t.style.left = `${Math.max(F, l)}px`, t.style.top = `${Math.max(F, N)}px`;
 };
 p = /* @__PURE__ */ new WeakMap();
 A = /* @__PURE__ */ new WeakMap();
 we = function(e) {
-  if (!v(this, h, ae).call(this, e))
+  if (!v(this, m, ae).call(this, e))
     return _`<umb-icon name=${e.icon || ot}></umb-icon>`;
   const t = e.thumbnailUrl ?? void 0;
   return _`<img src=${t} alt="" loading="lazy" @error=${() => this._failedThumbnailUrl = t} />`;
@@ -166,7 +166,7 @@ ge = function(e) {
         </div>
         <div class="caption">
           <strong dir="auto">${e.name}</strong>
-          ${e.fileSize ? _`<div>${me(e.fileSize, { culture: this.localize.lang() })}</div>` : O}
+          ${e.fileSize ? _`<div>${he(e.fileSize, { culture: this.localize.lang() })}</div>` : O}
           <div>${this.localize.term("umbracoCommunityCleanup_mediaPreviewHint")}</div>
         </div>
       </div>
@@ -279,28 +279,28 @@ y.styles = [
     `
 ];
 w([
-  x({ attribute: !1 })
+  B({ attribute: !1 })
 ], y.prototype, "column", 2);
 w([
-  x({ attribute: !1 })
+  B({ attribute: !1 })
 ], y.prototype, "item", 2);
 w([
-  x({ attribute: !1 })
+  B({ attribute: !1 })
 ], y.prototype, "value", 2);
 w([
-  b()
+  C()
 ], y.prototype, "_failedThumbnailUrl", 2);
 w([
-  b()
+  C()
 ], y.prototype, "_isOpen", 2);
 w([
-  b()
+  C()
 ], y.prototype, "_isLoaded", 2);
 w([
-  he(".preview")
+  me(".preview")
 ], y.prototype, "_preview", 2);
 w([
-  he(".large")
+  me(".large")
 ], y.prototype, "_large", 2);
 y = w([
   ee("umbraco-community-cleanup-media-preview-cell")
@@ -311,18 +311,18 @@ var rt = Object.defineProperty, lt = Object.getOwnPropertyDescriptor, Te = (e) =
   for (var a = s > 1 ? void 0 : s ? lt(t, i) : t, r = e.length - 1, l; r >= 0; r--)
     (l = e[r]) && (a = (s ? l(t, i, a) : l(a)) || a);
   return s && a && rt(t, i, a), a;
-}, Ie = (e, t, i) => t.has(e) || Te("Cannot " + i), c = (e, t, i) => (Ie(e, t, "read from private field"), i ? i.call(e) : t.get(e)), M = (e, t, i) => t.has(e) ? Te("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), u = (e, t, i) => (Ie(e, t, "access private method"), i), T, K, X, Z, n, j, Q, Oe, Ue, xe, Me, se, oe, Be, B, ze;
-const $e = "Preview", V = "Name", Fe = "FileType", Ae = "FileSize", Ee = "DateAdded", De = "AddedBy", dt = "icon-picture", ut = 5, ct = -1, P = "folder", L = "fileType", S = "addedFrom", W = "addedTo", H = "addedBy", q = "showUsedOnlyInRecycleBin";
+}, Ie = (e, t, i) => t.has(e) || Te("Cannot " + i), c = (e, t, i) => (Ie(e, t, "read from private field"), i ? i.call(e) : t.get(e)), M = (e, t, i) => t.has(e) ? Te("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), u = (e, t, i) => (Ie(e, t, "access private method"), i), T, K, X, Z, n, j, Q, Oe, Ue, Be, Me, se, oe, ze, z, xe;
+const $e = "Preview", V = "Name", Fe = "FileType", Ae = "FileSize", Ee = "DateAdded", De = "AddedBy", dt = "icon-picture", ut = 5, ct = -1, S = "folder", k = "fileType", L = "addedFrom", W = "addedTo", H = "addedBy", q = "showUsedOnlyInRecycleBin";
 let f = class extends Xe {
   constructor() {
-    super(), M(this, n), this.section = "media", this._folderId = "", this._fileType = "", this._addedById = "", this._addedFrom = "", this._addedTo = "", this._hideUsedOnlyByTrashedItems = !0, M(this, T, Re(pe)), M(this, K, () => Le()), M(this, X, () => Se({ query: { timeZoneId: We() } })), M(this, Z, () => He()), this._orderBy = V;
+    super(), M(this, n), this.section = "media", this._folderId = "", this._fileType = "", this._addedById = "", this._addedFrom = "", this._addedTo = "", this._hideUsedOnlyByTrashedItems = !0, M(this, T, Re(pe)), M(this, K, () => ke()), M(this, X, () => Le({ query: { timeZoneId: We() } })), M(this, Z, () => He()), this._orderBy = V;
   }
   async loadFilterOptions() {
     const e = await this.requestFilterOptions(Ne({ query: c(this, n, j) }));
     e && (this._options = e, this.onFilterOptionsLoaded());
   }
   reconcileFilters() {
-    const e = (this._options?.folders ?? []).map((m) => String(m.id)), t = (this._options?.fileTypes ?? []).map((m) => m.name), i = (this._options?.addedBy ?? []).map((m) => String(m.id)), s = this.keepOption(this._folderId, e), a = this.keepOption(this._fileType, t), r = this.keepOption(this._addedById, i), l = s !== this._folderId || a !== this._fileType || r !== this._addedById;
+    const e = (this._options?.folders ?? []).map((h) => String(h.id)), t = (this._options?.fileTypes ?? []).map((h) => h.name), i = (this._options?.addedBy ?? []).map((h) => String(h.id)), s = this.keepOption(this._folderId, e), a = this.keepOption(this._fileType, t), r = this.keepOption(this._addedById, i), l = s !== this._folderId || a !== this._fileType || r !== this._addedById;
     return this._folderId = s, this._fileType = a, this._addedById = r, l;
   }
   fetchPage(e, t) {
@@ -333,7 +333,7 @@ let f = class extends Xe {
       orderBy: this._orderBy,
       orderDescending: this._orderDescending
     };
-    return this.request(ke({ query: i }));
+    return this.request(Pe({ query: i }));
   }
   itemName(e) {
     return e.name;
@@ -366,10 +366,10 @@ let f = class extends Xe {
     return e || this._addedFrom !== "" || t;
   }
   writeFilterState(e) {
-    this._folderId && e.set(P, this._folderId), this._fileType && e.set(L, this._fileType), le(e, S, this._addedFrom), le(e, W, this._addedTo, c(this, T)), this._addedById && e.set(H, this._addedById), this._hideUsedOnlyByTrashedItems || e.set(q, "true");
+    this._folderId && e.set(S, this._folderId), this._fileType && e.set(k, this._fileType), le(e, L, this._addedFrom), le(e, W, this._addedTo, c(this, T)), this._addedById && e.set(H, this._addedById), this._hideUsedOnlyByTrashedItems || e.set(q, "true");
   }
   readFilterState(e) {
-    this._folderId = this.readNumberParam(e, P), this._fileType = e.get(L) ?? "", this._addedFrom = de(e, S), this._addedTo = de(e, W, c(this, T)), this._addedById = this.readNumberParam(e, H), this._hideUsedOnlyByTrashedItems = e.get(q) !== "true";
+    this._folderId = this.readNumberParam(e, S), this._fileType = e.get(k) ?? "", this._addedFrom = de(e, L), this._addedTo = de(e, W, c(this, T)), this._addedById = this.readNumberParam(e, H), this._hideUsedOnlyByTrashedItems = e.get(q) !== "true";
   }
   resetFilters() {
     this._folderId = "", this._fileType = "", this._addedById = "", this._addedFrom = "", this._addedTo = c(this, T), this._hideUsedOnlyByTrashedItems = !0;
@@ -379,7 +379,7 @@ let f = class extends Xe {
     return [
       {
         type: "select",
-        key: P,
+        key: S,
         label: this.localize.term("umbracoCommunityCleanup_filterFolder"),
         value: this._folderId,
         options: this.buildOptions(
@@ -394,7 +394,7 @@ let f = class extends Xe {
       },
       {
         type: "select",
-        key: L,
+        key: k,
         label: this.localize.term("umbracoCommunityCleanup_mediaFilterFileType"),
         value: this._fileType,
         options: this.buildOptions(
@@ -408,7 +408,7 @@ let f = class extends Xe {
       },
       {
         type: "date",
-        key: S,
+        key: L,
         label: this.localize.term("umbracoCommunityCleanup_mediaFilterAddedFrom"),
         value: this._addedFrom,
         max: this._addedTo,
@@ -447,7 +447,7 @@ let f = class extends Xe {
   }
   render() {
     return this.renderLayout({
-      icon: Pe,
+      icon: Se,
       headline: this.localize.term("umbracoCommunityCleanup_unusedMedia"),
       description: this.localize.term("umbracoCommunityCleanup_unusedMediaDescription"),
       unitText: (e, t) => this.localize.term("umbracoCommunityCleanup_mediaUnit", e, u(this, n, Q).call(this, Math.round(t))),
@@ -467,7 +467,7 @@ let f = class extends Xe {
           .state=${this._busy ? "waiting" : void 0}
           @click=${u(this, n, Ue)}></uui-button>
       `,
-      columns: c(this, n, ze),
+      columns: c(this, n, xe),
       emptyText: this.localize.term("umbracoCommunityCleanup_mediaEmpty"),
       emptyFilteredText: this.localize.term("umbracoCommunityCleanup_mediaEmptyFiltered"),
       hiddenItems: c(this, n, Oe)
@@ -490,7 +490,7 @@ j = function() {
   };
 };
 Q = function(e) {
-  return e == null ? "" : me(e, { culture: this.localize.lang() });
+  return e == null ? "" : he(e, { culture: this.localize.lang() });
 };
 Oe = function() {
   const e = [];
@@ -512,37 +512,37 @@ Ue = function() {
     const i = new Map(t.items.map((o) => [o.id, o])), s = [], a = [];
     let r = 0, l = 0;
     for (const o of e) {
-      const C = i.get(o), $ = this.nameOf(o, C?.name);
-      if (!C) {
-        a.push({ id: o, name: $, reason: u(this, n, B).call(this, "NotFound") });
+      const b = i.get(o), $ = this.nameOf(o, b?.name);
+      if (!b) {
+        a.push({ id: o, name: $, reason: u(this, n, z).call(this, "NotFound") });
         continue;
       }
-      if (C.status !== "CanMove") {
+      if (b.status !== "CanMove") {
         a.push({
           id: o,
           name: $,
-          reason: u(this, n, xe).call(this, C),
-          shortReason: u(this, n, B).call(this, C.status)
+          reason: u(this, n, Be).call(this, b),
+          shortReason: u(this, n, z).call(this, b.status)
         });
         continue;
       }
-      if (C.isMoveBlocked) {
+      if (b.isMoveBlocked) {
         l++, a.push({
           id: o,
           name: $,
-          reason: u(this, n, Me).call(this, C),
+          reason: u(this, n, Me).call(this, b),
           shortReason: this.localize.term("umbracoCommunityCleanup_moveBlocked")
         });
         continue;
       }
       const re = [];
-      C.totalUses > 0 && (r++, re.push({ level: "warning", text: u(this, n, se).call(this, C) })), s.push({ id: o, name: $, notes: re });
+      b.totalUses > 0 && (r++, re.push({ level: "warning", text: u(this, n, se).call(this, b) })), s.push({ id: o, name: $, notes: re });
     }
-    const m = [];
-    r > 0 && m.push({
+    const h = [];
+    r > 0 && h.push({
       level: "warning",
       text: this.countTerm("umbracoCommunityCleanup_mediaUsedOnlyInRecycleBinWarning", r)
-    }), l > 0 && m.push({
+    }), l > 0 && h.push({
       level: "warning",
       text: this.countTerm("umbracoCommunityCleanup_mediaMoveRefusedWarning", l)
     });
@@ -551,7 +551,7 @@ Ue = function() {
       verb: "move",
       headline: this.localize.term("umbracoCommunityCleanup_mediaMoveHeadline"),
       text: N,
-      warnings: m,
+      warnings: h,
       willProcess: s,
       willNotProcess: a,
       confirmLabel: this.localize.term("umbracoCommunityCleanup_moveToRecycleBin")
@@ -566,7 +566,7 @@ Ue = function() {
       readResult: (o) => ({
         id: o.id,
         name: this.nameOf(o.id, o.name),
-        reason: o.status === "MovedToRecycleBin" ? void 0 : u(this, n, B).call(this, o.status, o.message)
+        reason: o.status === "MovedToRecycleBin" ? void 0 : u(this, n, z).call(this, o.status, o.message)
       }),
       doneHeadline: this.localize.term("umbracoCommunityCleanup_movedHeadline"),
       doneMessage: (o) => this.countTerm("umbracoCommunityCleanup_mediaMovedMessage", o),
@@ -574,9 +574,8 @@ Ue = function() {
     });
   });
 };
-xe = function(e) {
-  const t = u(this, n, B).call(this, e.status);
-  return e.status !== "InUse" || e.uses.length === 0 ? t : `${t}: ${u(this, n, oe).call(this, e)}`;
+Be = function(e) {
+  return e.status !== "InUse" || e.uses.length === 0 ? u(this, n, z).call(this, e.status) : `${this.localize.term("umbracoCommunityCleanup_mediaStatusInUseBy")} ${u(this, n, oe).call(this, e)}`;
 };
 Me = function(e) {
   const t = this.localize.term("umbracoCommunityCleanup_moveBlocked");
@@ -586,14 +585,14 @@ se = function(e) {
   return `${this.localize.term("umbracoCommunityCleanup_usedBy")} ${u(this, n, oe).call(this, e)}`;
 };
 oe = function(e) {
-  const t = e.uses.map((s) => u(this, n, Be).call(this, s)), i = e.totalUses - e.uses.length;
+  const t = e.uses.map((s) => u(this, n, ze).call(this, s)), i = e.totalUses - e.uses.length;
   return i > 0 && t.push(this.localize.term("umbracoCommunityCleanup_moreUses", this.localize.number(i))), t.join(", ");
 };
-Be = function(e) {
-  const i = `${this.localize.term(`umbracoCommunityCleanup_useKind${e.kind}`)}: ${Qe(e.name)}`;
-  return e.isTrashed ? `${i} (${this.localize.term("umbracoCommunityCleanup_inRecycleBin")})` : i;
+ze = function(e) {
+  const t = this.localize.term(`umbracoCommunityCleanup_useKind${e.kind}`), i = e.isTrashed ? `${t}, ${this.localize.term("umbracoCommunityCleanup_inRecycleBin")}` : t;
+  return `${Qe(e.name)} (${i})`;
 };
-B = function(e, t) {
+z = function(e, t) {
   switch (e) {
     case "NotFound":
       return this.localize.term("umbracoCommunityCleanup_statusNotFound");
@@ -613,7 +612,7 @@ B = function(e, t) {
       return this.failedText(t);
   }
 };
-ze = function() {
+xe = function() {
   return [
     {
       name: this.localize.term("umbracoCommunityCleanup_mediaColumnPreview"),
@@ -669,32 +668,32 @@ f.styles = [
     `
 ];
 g([
-  b()
+  C()
 ], f.prototype, "_options", 2);
 g([
-  b()
+  C()
 ], f.prototype, "_folderId", 2);
 g([
-  b()
+  C()
 ], f.prototype, "_fileType", 2);
 g([
-  b()
+  C()
 ], f.prototype, "_addedById", 2);
 g([
-  b()
+  C()
 ], f.prototype, "_addedFrom", 2);
 g([
-  b()
+  C()
 ], f.prototype, "_addedTo", 2);
 g([
-  b()
+  C()
 ], f.prototype, "_hideUsedOnlyByTrashedItems", 2);
 f = g([
   ee("umbraco-community-cleanup-unused-media-workspace")
 ], f);
-const Ct = f;
+const bt = f;
 export {
   f as UnusedMediaWorkspaceElement,
-  Ct as default
+  bt as default
 };
-//# sourceMappingURL=unused-media-workspace.element-sZTIpgdO.js.map
+//# sourceMappingURL=unused-media-workspace.element-IU7JrkB2.js.map

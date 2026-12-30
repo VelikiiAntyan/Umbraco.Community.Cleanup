@@ -46,6 +46,7 @@ export default {
   mediaNotMovedHeadline: (count: number, shown: string) =>
     count === 1 ? "1 media item was not moved" : `${shown} media items were not moved`,
   mediaStatusInUse: "it is in use",
+  mediaStatusInUseBy: "it is in use by",
   mediaStatusNotListed: "it is not in the list of the last analysis",
   mediaStatusHasItemsBelow: "it has items below it",
   mediaStatusMoveRefused: "another item refers to it, so Umbraco refused the move",

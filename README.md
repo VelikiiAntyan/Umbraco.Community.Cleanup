@@ -1,31 +1,76 @@
-```text
-     U M B R A C O   C O M M U N I T Y
+# Umbraco Community Cleanup
 
-        ________                                    ·
-       / ____/ /__  ____ _____  __  ______            ·         ·
-      / /   / / _ \/ __ `/ __ \/ / / / __ \       •    ·      ·
-     / /___/ /  __/ /_/ / / / / /_/ / /_/ /    •    •    ·        ·
-     \____/_/\___/\__,_/_/ /_/\__,_/ .___/   •    •    ·      ·
-                                  /_/         ·    ·
-```
-
-[![License: MIT](https://img.shields.io/badge/license-MIT-f5c1bc?labelColor=1b264f)](https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup/blob/main/LICENSE)
+[![NuGet](https://img.shields.io/nuget/v/Umbraco.Community.Cleanup?label=NuGet&color=f5c1bc&labelColor=1b264f)](https://www.nuget.org/packages/Umbraco.Community.Cleanup)
 ![Umbraco 17.4 or newer](https://img.shields.io/badge/Umbraco-17.4%2B-f5c1bc?labelColor=1b264f)
-![.NET 10](https://img.shields.io/badge/.NET-10-f5c1bc?labelColor=1b264f)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f5c1bc?labelColor=1b264f)](https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup/blob/main/LICENSE)
 
-**Finds what your Umbraco 17 site no longer uses. You look through the lists and decide what goes.**
+**Finds what your Umbraco 17 site no longer uses: media, unpublished pages, dictionary items, properties and data types. You look through the lists in the backoffice and decide what goes.**
 
-A new backoffice section with five lists:
+![The Overview page: five cards with the number of unused media, unpublished pages, unused dictionary items, unused properties and unused data types](https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/overview.png)
 
-| List | Also needs the section | Removed items |
+## The problem
+
+After a few years every site is full of leftovers: photos of an old campaign, drafts that nobody finished, texts for a button that is gone, properties that no template reads. They take up space, and editors and developers have to look past them every day.
+
+Nobody deletes them, because nobody is sure. Umbraco shows where one item is used, but it has no list of everything that is unused. It also misses some uses, for example a file that a text links by its path. For a dictionary item or a property it does not show whether your code still reads it.
+
+This plugin does that search for the whole site and gives you five lists.
+
+## The five lists
+
+### Unused media
+
+Files that no page, media item, member or document blueprint uses, and how much space they take. Point at a small picture to see a large one. Files added in the last 30 days are hidden at first.
+
+![The list of unused media with file type, size, date and user, and a large preview of one photo](https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unused-media.png)
+
+### Unpublished pages
+
+Pages that are not published and that nothing uses, with who edited, published and unpublished them, and when. Pages edited in the last year are hidden at first.
+
+![The list of unpublished pages with their type, state, dates, users and number of subpages](https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unpublished-pages.png)
+
+### Unused dictionary items
+
+Items whose key is not in your compiled code, your views or the labels of the backoffice.
+
+![The list of unused dictionary items with their texts in two languages](https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unused-dictionary-items.png)
+
+### Unused properties
+
+Properties of document, element, media and member types whose alias is not in your code, views, settings or `App_Plugins`. Properties with saved values are hidden at first.
+
+![The list of unused properties with their type, tab and data type](https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unused-properties.png)
+
+### Unused data types
+
+Data types that no property and no collection uses. The default data types of Umbraco are never listed.
+
+![The list of unused data types with their editor, folder and dates](https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/unused-data-types.png)
+
+## Nothing goes without a check
+
+The plugin removes only what you select. Right before that it checks every item again, and an item in use stays. For media, pages and properties you see the result before you confirm:
+
+![The dialog before media is moved: three files will be moved, one will not, because a page uses it now](https://raw.githubusercontent.com/VelikiiAntyan/Umbraco.Community.Cleanup/main/docs/images/check.png)
+
+| List | A user also needs the section | Removed items |
 |---|---|---|
 | Unused media | Media | go to the recycle bin |
-| Unpublished pages | Content | go to the recycle bin |
-| Unused dictionary items | Translation | are deleted for good, "Download" saves a copy first |
+| Unpublished pages | Content | go to the recycle bin, with their subpages |
+| Unused dictionary items | Translation | are deleted for good, "Download" saves a copy that Umbraco can import |
 | Unused properties | Settings | are deleted for good, with their values |
 | Unused data types | Settings | are deleted for good |
 
-Every item is checked again right before it is removed. If a use is found, the item stays.
+## Why this plugin
+
+- **It looks where Umbraco does not.** For media and pages it reads the saved values too, also inside blocks and rich texts. For dictionary items and properties it reads your DLLs and views.
+- **It works right after the install.** No settings, no code, nothing to import. The first check runs by itself.
+- **You can work through long lists.** Filter them, for example by folder, type, user or date, sort them by column and remove many items at once.
+- **You see the progress.** Media, pages and properties keep a history of their checks: how many items there were and how many you cleaned up.
+- **It respects your rules.** Users see only the media and pages they have access to. What a site forbids with the Environment Permissions of Umbraco (since 17.9) can't be deleted. The Umbraco log says who removed how many items.
+- **It fits your site.** Optional settings add your own database tables to the search or keep types and properties off the lists.
+- **It is free**, with the MIT license. It works on SQL Server and SQLite.
 
 ## Start
 
@@ -37,16 +82,16 @@ dotnet add package Umbraco.Community.Cleanup
 2. Add the group **Cleanup** to your user: Users > your user > Groups.
 3. Take a database backup, reload the backoffice and open the section **Cleanup**.
 
-It works without any settings. The Overview page shows the optional ones, with the JSON for `appsettings.json`.
+The Overview page shows the optional settings, with the JSON for `appsettings.json`.
 
-## Good to know
+## Limits
 
-- The plugin can miss a use, for example in another app or in a key that the code builds from parts. Look through a list before you delete.
-- With ModelsBuilder in the mode `InMemoryAuto` unused properties are listed, but can't be removed.
-- A backoffice label such as `#my_key` also counts as a use of the dictionary item `my.key`.
-- Since 17.9 Umbraco lets a site forbid schema changes (Environment Permissions). The plugin follows that setting: the lists still open, but what the site forbids can't be deleted.
-- On an Umbraco older than 17.4 update Umbraco first. The install would raise only a part of its packages.
-- Works on SQL Server and SQLite.
+- **The plugin can miss a use**, so look through a list before you delete. It does not see what another app or a headless front end reads, or a key that the code builds from parts.
+- **Media and pages:** a file or page that only your code, views or CSS name is listed as unused.
+- **Unused properties and ModelsBuilder:** in the mode `InMemoryAuto`, the default of Umbraco, the list can hold properties in use, so it is only for reading and nothing can be removed. With models in the code of the site, the properties of these types are not listed at all. Only `Nothing` gives the full list.
+- **Large cleanups take time.** Moving media to the recycle bin can take seconds per file, and the browser tab has to stay open.
+- **Versions:** Umbraco 17.4 or newer, not 18. On an older 17 update Umbraco first, the install would raise only a part of its packages.
+- **Not included:** unused document types, duplicate files, and files on the disk without a media item.
 
 ## Uninstall
 
@@ -61,8 +106,10 @@ DROP TABLE cleanupAnalysisHistory;
 DELETE FROM umbracoKeyValue WHERE [key] LIKE '%Umbraco.Community.Cleanup%';
 ```
 
-## Build from source
+## Questions and ideas
 
-Open `Umbraco.Community.Cleanup.sln` in Visual Studio 2026. The built client is in the repository. To change it, use Node 24.13 or newer in `src/Umbraco.Community.Cleanup/Client`: `npm install`, then `npm run build`.
+Write [an issue on GitHub](https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup/issues).
+
+To build the plugin from source, open `Umbraco.Community.Cleanup.sln` in Visual Studio 2026. The built client is in the repository. To change it, use Node 24.13 or newer in `src/Umbraco.Community.Cleanup/Client`: `npm install`, then `npm run build`. How it works inside is in the [development notes](https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup/blob/main/docs/development.md).
 
 MIT © Anton Olefirenko

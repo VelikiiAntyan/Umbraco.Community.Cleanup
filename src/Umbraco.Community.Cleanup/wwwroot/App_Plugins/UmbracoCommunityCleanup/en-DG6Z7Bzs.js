@@ -72,6 +72,7 @@ const s = {
   mediaMovedMessage: (e, t) => e === 1 ? "1 media item" : `${t} media items`,
   mediaNotMovedHeadline: (e, t) => e === 1 ? "1 media item was not moved" : `${t} media items were not moved`,
   mediaStatusInUse: "it is in use",
+  mediaStatusInUseBy: "it is in use by",
   mediaStatusNotListed: "it is not in the list of the last analysis",
   mediaStatusHasItemsBelow: "it has items below it",
   mediaStatusMoveRefused: "another item refers to it, so Umbraco refused the move"
@@ -379,4 +380,4 @@ const s = {
 export {
   h as default
 };
-//# sourceMappingURL=en-hif5eXWt.js.map
+//# sourceMappingURL=en-DG6Z7Bzs.js.map

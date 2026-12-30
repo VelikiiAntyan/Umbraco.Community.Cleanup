@@ -3,7 +3,7 @@ import { UMB_EDIT_DOCUMENT_TYPE_WORKSPACE_PATH_PATTERN as vt } from "@umbraco-cm
 import { UMB_EDIT_MEDIA_TYPE_WORKSPACE_PATH_PATTERN as gt } from "@umbraco-cms/backoffice/media-type";
 import { UMB_EDIT_MEMBER_TYPE_WORKSPACE_PATH_PATTERN as It } from "@umbraco-cms/backoffice/member-type";
 import { J as Tt, e as wt, p as At, c as Et, K as Nt, L as kt, M as zt, N as Mt } from "./tab-icon.element-BpcrKapV.js";
-import { C as St, i as b, s as xt, c as Pt, n as Dt } from "./list-workspace-base-GSkvM3yb.js";
+import { C as St, i as b, s as xt, c as Pt, n as Dt } from "./list-workspace-base-Bj24wwQI.js";
 var Ut = Object.defineProperty, Ot = Object.getOwnPropertyDescriptor, F = (t) => {
   throw TypeError(t);
 }, y = (t, e, i, n) => {
@@ -526,4 +526,4 @@ export {
   c as UnusedPropertiesWorkspaceElement,
   Qt as default
 };
-//# sourceMappingURL=unused-properties-workspace.element-C7nosH25.js.map
+//# sourceMappingURL=unused-properties-workspace.element-DoTsJX7n.js.map

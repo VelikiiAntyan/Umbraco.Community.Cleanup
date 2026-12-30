@@ -864,11 +864,19 @@ export abstract class CleanupListWorkspaceBase<TItem extends { id: string }> ext
           overflow: auto;
           border: 1px solid var(--uui-color-border);
           border-radius: var(--uui-border-radius);
-          padding: 0 var(--uui-size-space-4);
+          padding: var(--uui-size-space-4);
         }
 
-        .cleanup-dialog h5 {
-          margin: var(--uui-size-space-4) 0 var(--uui-size-space-2);
+        .cleanup-dialog .list h5 {
+          margin: 0 0 var(--uui-size-space-2);
+        }
+
+        .cleanup-dialog .list ul {
+          margin-block: 0;
+        }
+
+        .cleanup-dialog .list > ul + h5 {
+          margin-top: var(--uui-size-space-5);
         }
 
         .cleanup-dialog .notice {

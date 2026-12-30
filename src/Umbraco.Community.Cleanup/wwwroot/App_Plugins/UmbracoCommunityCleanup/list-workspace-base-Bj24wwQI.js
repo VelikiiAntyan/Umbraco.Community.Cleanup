@@ -4,7 +4,7 @@ import { umbInfoModal as $t, umbConfirmModal as Ct } from "@umbraco-cms/backoffi
 import { UMB_NOTIFICATION_CONTEXT as zt } from "@umbraco-cms/backoffice/notification";
 import { tryExecute as St, UmbCancelError as Ce, UmbApiError as kt } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles as Et } from "@umbraco-cms/backoffice/style";
-import { D as j, P as Te, a as Ot } from "./bundle.manifests-KJ5jxW08.js";
+import { D as j, P as Te, a as Ot } from "./bundle.manifests-BbwW9Njy.js";
 import { O as Pt, P as Z, Q as oe } from "./tab-icon.element-BpcrKapV.js";
 import { UmbChangeEvent as fe } from "@umbraco-cms/backoffice/event";
 import { formatBytes as Dt } from "@umbraco-cms/backoffice/utils";
@@ -1518,10 +1518,13 @@ pe.styles = [
 
       /*
        * The text has the room for the arrow in its padding, and the space between them has no width (word-spacing above).
-       * So the arrow never goes to a line of its own.
+       * So the arrow never goes to a line of its own. With "clone" every line of a header has that padding, so the lines end
+       * at the same edge.
        */
       uui-table-head-cell button > span {
         padding-inline-end: calc(1.2em + var(--uui-size-space-1));
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
         word-spacing: normal;
       }
 
@@ -1945,11 +1948,19 @@ class f extends T {
           overflow: auto;
           border: 1px solid var(--uui-color-border);
           border-radius: var(--uui-border-radius);
-          padding: 0 var(--uui-size-space-4);
+          padding: var(--uui-size-space-4);
         }
 
-        .cleanup-dialog h5 {
-          margin: var(--uui-size-space-4) 0 var(--uui-size-space-2);
+        .cleanup-dialog .list h5 {
+          margin: 0 0 var(--uui-size-space-2);
+        }
+
+        .cleanup-dialog .list ul {
+          margin-block: 0;
+        }
+
+        .cleanup-dialog .list > ul + h5 {
+          margin-top: var(--uui-size-space-5);
         }
 
         .cleanup-dialog .notice {
@@ -2509,4 +2520,4 @@ export {
   Mi as p,
   Ti as s
 };
-//# sourceMappingURL=list-workspace-base-GSkvM3yb.js.map
+//# sourceMappingURL=list-workspace-base-Bj24wwQI.js.map

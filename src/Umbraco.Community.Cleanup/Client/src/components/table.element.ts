@@ -110,10 +110,13 @@ export class UmbracoCommunityCleanupTableElement extends UmbTableElement {
 
       /*
        * The text has the room for the arrow in its padding, and the space between them has no width (word-spacing above).
-       * So the arrow never goes to a line of its own.
+       * So the arrow never goes to a line of its own. With "clone" every line of a header has that padding, so the lines end
+       * at the same edge.
        */
       uui-table-head-cell button > span {
         padding-inline-end: calc(1.2em + var(--uui-size-space-1));
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
         word-spacing: normal;
       }
 

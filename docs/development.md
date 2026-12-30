@@ -36,7 +36,8 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 - `npm run generate-client` rebuilds `P/Client/src/api` from the Swagger document `/umbraco/swagger/umbracocommunitycleanup/swagger.json`. Put the URL of the running site into the script in `P/Client/package.json` first, and do not commit it.
 - API: `/umbraco/umbracocommunitycleanup/api/v1/`. Umbraco's Swagger filter adds the 401 and 403 answers. A `ProducesResponseType(401)` on an action breaks the document (duplicate key).
 - Texts: area `umbracoCommunityCleanup` in `P/Client/src/lang/en/`: `shared.ts`, `overview.ts` and one file per tab. A text with a count is a function `(count, shown)`; `shown` is the count formatted for the backoffice language (`countTerm` in `P/Client/src/components/list-workspace-base.ts`).
-- `README.md` in the root of the repository is the page on GitHub and on nuget.org: the banner, the start, the uninstall, the build from source.
+- `README.md` in the root of the repository is the page on GitHub and on nuget.org: the problem, the lists with screenshots, the advantages, the start, the limits, the uninstall, the build from source. nuget.org shows no HTML and no images with relative paths, so it is plain Markdown, with full `raw.githubusercontent.com` URLs for the images.
+- `docs/images/` holds the screenshots of the readme, see "Screenshots".
 - `P/README.txt` is the first page a new user sees: it goes into the root of the package as `readme.txt`, and Visual Studio opens it after an install. UTF-8 with BOM, at most 75 characters in a line. The banner is made of strokes: letters of solid blocks (`█`) fall apart where the lines stand apart, as on GitHub.
 
 ## Section, menu and access
@@ -252,7 +253,7 @@ Relies on in the server code: core tables read with SQL (`umbracoPropertyData`, 
 - on a site that denies `Umb.DataType.Delete` (`builder.EnvironmentPermissionsConfigurators()`) "Unused data types" shows the notice.
 
 Relies on in the client: the markup inside `umb-table` (`P/Client/src/components/table.element.ts` names it), the `header` and `footer` slots of `umb-body-layout` and the padding of its scroll area (`--uui-size-layout-1`), `uui-popover-container`, the `menu` slot with `umb-menu` in the sidebar, `UmbExtensionsManifestInitializer` with the `menuItem` manifests. Check:
-- the header of a table has the font of the rows, the sort arrow stands right after the header text, also in "File size" and in a header of two lines ("Items below" of the dictionary items on a laptop);
+- the header of a table has the font of the rows, the sort arrow stands right after the header text, also in "File size" and in a header of two lines ("Items below" of the dictionary items on a laptop), whose lines end at the same edge;
 - with 50 rows the header stays at the top while the page scrolls, and no row shows above it;
 - in windows of 1,920 and 1,536 px no table is cut at the right side, and in a window of 1,280 px with a resized side menu the status above the table is not cut;
 - a selected row is tinted, the bar slides up at the bottom, after a delete the row fades out and the rows below move up;
@@ -265,6 +266,12 @@ When 17.11.0 is the lowest version, remove the `element` line in the tab manifes
 
 - A new empty site with SQLite: `dotnet new umbraco --development-database-type SQLite` in a folder outside the repository, with a reference to the project of the plugin. Add the admin to the user group "Cleanup" and start the site with `Umbraco__CMS__ModelsBuilder__ModelsMode=Nothing`, otherwise the removal of properties answers 400.
 - A fresh install on a database that already has the plugin: stop the site, drop the `cleanup*` tables, delete the `umbracoKeyValue` rows with `Umbraco.Community.Cleanup` in the key, start it. The first analyses run by themselves.
+
+## Screenshots
+
+- They are in `docs/images/`, taken on a demo site with made-up content. Nothing of a real site may be on them, the repository is public.
+- Do not rename, move or delete them: the readme of a published version on nuget.org can't be changed and loads them from the branch `main`. A new picture under the same name also changes the pages of the old versions.
+- Take new ones when the look of a tab changes: English backoffice, scale 2, a window of 1,280 to 1,536 px, the table cut after a whole row.
 
 ## Check that the listed items are really unused
 

@@ -384,12 +384,11 @@ export class UnusedMediaWorkspaceElement extends CleanupListWorkspaceBase<Unused
   }
 
   #checkReason(check: MediaUsesItemResponseModel) {
-    const statusText = this.#statusText(check.status);
     if (check.status !== "InUse" || check.uses.length === 0) {
-      return statusText;
+      return this.#statusText(check.status);
     }
 
-    return `${statusText}: ${this.#usesText(check)}`;
+    return `${this.localize.term("umbracoCommunityCleanup_mediaStatusInUseBy")} ${this.#usesText(check)}`;
   }
 
   #moveBlockedReason(check: MediaUsesItemResponseModel) {
@@ -417,12 +416,9 @@ export class UnusedMediaWorkspaceElement extends CleanupListWorkspaceBase<Unused
 
   #useText(use: MediaUseResponseModel) {
     const kind = this.localize.term(`umbracoCommunityCleanup_useKind${use.kind}`);
-    const text = `${kind}: ${isolate(use.name)}`;
-    if (use.isTrashed) {
-      return `${text} (${this.localize.term("umbracoCommunityCleanup_inRecycleBin")})`;
-    }
+    const details = use.isTrashed ? `${kind}, ${this.localize.term("umbracoCommunityCleanup_inRecycleBin")}` : kind;
 
-    return text;
+    return `${isolate(use.name)} (${details})`;
   }
 
   #statusText(status: DeleteUnusedMediaStatus | MediaUsesStatus, message?: string | null) {

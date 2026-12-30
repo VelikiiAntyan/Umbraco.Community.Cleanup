@@ -1,8 +1,8 @@
 import { html as d, nothing as $, css as _e, state as g, customElement as ge } from "@umbraco-cms/backoffice/external/lit";
 import { UMB_EDIT_DOCUMENT_WORKSPACE_PATH_PATTERN as ye } from "@umbraco-cms/backoffice/document";
 import { y as Ce, C as be, i as Pe, w as W, r as x, b as we, h as Te, D as fe, t as Ee, E as ve, s as Ie, z as Se, F as Ae, G as Ue } from "./tab-icon.element-BpcrKapV.js";
-import { C as ze, s as G, p as Be, c as Ne, n as Oe } from "./list-workspace-base-GSkvM3yb.js";
-import { f as Me } from "./bundle.manifests-KJ5jxW08.js";
+import { C as ze, s as G, p as Be, c as Ne, n as Oe } from "./list-workspace-base-Bj24wwQI.js";
+import { f as Me } from "./bundle.manifests-BbwW9Njy.js";
 var De = Object.defineProperty, Fe = Object.getOwnPropertyDescriptor, q = (e) => {
   throw TypeError(e);
 }, p = (e, t, s, n) => {
@@ -315,8 +315,8 @@ D = function(e) {
     `;
 };
 J = function(e) {
-  const t = this.localize.term(`umbracoCommunityCleanup_useKind${e.kind}`), s = e.isTrashed ? ` (${this.localize.term("umbracoCommunityCleanup_inRecycleBin")})` : "";
-  return d`${t}: <span dir="auto">${e.name}</span>${s}`;
+  const t = this.localize.term(`umbracoCommunityCleanup_useKind${e.kind}`), s = e.isTrashed ? `${t}, ${this.localize.term("umbracoCommunityCleanup_inRecycleBin")}` : t;
+  return d`<span dir="auto">${e.name}</span> (${s})`;
 };
 F = function(e, t) {
   switch (e) {
@@ -492,4 +492,4 @@ export {
   u as UnpublishedPagesWorkspaceElement,
   Ke as default
 };
-//# sourceMappingURL=unpublished-pages-workspace.element-DaY5FhBq.js.map
+//# sourceMappingURL=unpublished-pages-workspace.element-DNRxq-y0.js.map
