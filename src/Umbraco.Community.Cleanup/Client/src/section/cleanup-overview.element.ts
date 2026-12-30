@@ -8,7 +8,7 @@ import { tryExecute } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles } from "@umbraco-cms/backoffice/style";
 import { getSettings } from "../api/index.js";
 import type { CleanupSettingsResponseModel } from "../api/index.js";
-import { CLEANUP_MENU_ALIAS, CLEANUP_SECTION_PATHNAME } from "../constants.js";
+import { CLEANUP_MENU_ALIAS, CLEANUP_SECTION_PATHNAME, NEW_ISSUE_URL } from "../constants.js";
 import { OVERVIEW_TABS } from "./overview-tabs.js";
 import { countSettingMistakes } from "./overview-settings.element.js";
 import "./overview-card.element.js";
@@ -255,6 +255,9 @@ export class UmbracoCommunityCleanupOverviewElement extends UmbLitElement {
         ${this.#renderBox("umbracoCommunityCleanup_overviewTabs", this.#renderTabs())}
         ${this.#renderBox("umbracoCommunityCleanup_overviewSettings", this.#renderSettings(), this.#renderMistakes())}
       </div>
+      <a class="report" href=${NEW_ISSUE_URL} target="_blank" rel="noopener noreferrer">
+        ${this.localize.term("umbracoCommunityCleanup_overviewReport")}
+      </a>
     `;
   }
 
@@ -472,6 +475,21 @@ export class UmbracoCommunityCleanupOverviewElement extends UmbLitElement {
         color: var(--uui-color-text-alt);
         font-size: var(--uui-type-small-size);
         font-weight: 400;
+      }
+
+      .report {
+        display: block;
+        width: fit-content;
+        margin-top: var(--uui-size-space-5);
+        color: var(--uui-color-text-alt);
+        font-size: var(--uui-type-small-size);
+        text-decoration: none;
+      }
+
+      .report:hover,
+      .report:focus-visible {
+        color: var(--uui-color-interactive-emphasis);
+        text-decoration: underline;
       }
     `,
   ];

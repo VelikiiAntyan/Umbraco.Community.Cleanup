@@ -41,7 +41,7 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 - `docs/images/` holds the screenshots of the readme and of the Marketplace, see "Screenshots".
 - `CHANGELOG.md`: a change that a user notices gets a line in the section of the next version, in the same commit. That section is also the text of the release on GitHub, so its links are full URLs. `PackageReleaseNotes` in the csproj points to the file.
 - `umbraco-marketplace.json`: title, categories, tags and screenshots on the Umbraco Marketplace, see "Publish a version".
-- `.github/ISSUE_TEMPLATE/`: the forms "Bug" and "Idea". A new tab also needs a line in the list "Where" of `bug.yml`.
+- `.github/ISSUE_TEMPLATE/`: the forms "Bug" and "Idea", which the link on the Overview leads to. A new tab also needs a line in the list "Where" of `bug.yml`.
 - `P/README.txt` is the first page a new user sees: it goes into the root of the package as `readme.txt`, and Visual Studio opens it after an install. UTF-8 with BOM, at most 75 characters in a line. The banner is made of strokes: letters of solid blocks (`█`) fall apart where the lines stand apart, as on GitHub.
 
 ## Section, menu and access
@@ -70,7 +70,7 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 
 ## Overview
 
-`P/Client/src/section/cleanup-overview.element.ts`, a dashboard: one card per tab, then the boxes "Cleanup", "Tabs" and "Settings".
+`P/Client/src/section/cleanup-overview.element.ts`, a dashboard: one card per tab, then the boxes "Cleanup", "Tabs" and "Settings", then the link "Report a problem".
 
 - Cards (`P/Client/src/section/overview-card.element.ts`) come from the `menuItem` manifests, so they have the names, order and access rules of the menu. `P/Client/src/section/overview-tabs.ts` holds the icon and the requests of each card. A new tab needs an entry there, otherwise it has no card.
 - The number on a card is the total that the tab shows when it opens. The request asks for a full first page, not for one item: SQL Server keeps the plan of the first request, and a plan for one row makes the last pages of Unused media slow.
@@ -79,6 +79,7 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 - The boxes are native `<details>` with the look of `uui-box`, which can't collapse. A text that points to another box names it, because that box can be closed.
 - The layout follows the width of the content (container queries), also inside each box. A wide screen has two columns.
 - The texts are short on purpose, for a person who opens the plugin for the first time.
+- "Report a problem" opens the page for a new issue on GitHub (`NEW_ISSUE_URL` in `P/Client/src/constants.ts`) in a new browser tab. It looks like a note on purpose, and the name of the author is not in the text (decided). It stands below the grid of the boxes, so it is the last line also with two columns. `noreferrer` keeps the address of the backoffice from GitHub.
 - "Settings" box (`P/Client/src/section/overview-settings.element.ts`, server `P/Settings/CleanupSettingsService.cs`): the settings JSON to copy, and per setting its text and current value with its mistakes. The values are those of the running server. A new setting needs a line in `SETTING_LINES`, its place in `SETTINGS_JSON` and an entry in `CleanupSettingsService` (`_knownSettingNames` and `GetSettings`).
 
 ## Rules for every tab

@@ -148,7 +148,8 @@ const s = {
   overviewSkipRules2: "SkipTabs: names or aliases of tabs and groups.",
   overviewSkipRules3: "SkipTypes: aliases of types, for the properties that the type itself defines.",
   overviewSkipRules4: 'SkipProperties: "alias" (on every type) or "typeAlias.alias".',
-  overviewDisableDelete: "Off by default. When on, Umbraco refuses to move an item that another item refers to, even if that other item is in the recycle bin."
+  overviewDisableDelete: "Off by default. When on, Umbraco refuses to move an item that another item refers to, even if that other item is in the recycle bin.",
+  overviewReport: "Report a problem"
 }, n = {
   unusedProperties: "Unused properties",
   propertiesDescription: "Properties that no code, view or setting names. Remove is final, so check each one first.",
@@ -380,4 +381,4 @@ const s = {
 export {
   h as default
 };
-//# sourceMappingURL=en-L8O6fkrK.js.map
+//# sourceMappingURL=en-BiV0r3rh.js.map

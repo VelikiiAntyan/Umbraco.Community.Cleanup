@@ -85,4 +85,5 @@ export default {
   overviewSkipRules4: 'SkipProperties: "alias" (on every type) or "typeAlias.alias".',
   overviewDisableDelete:
     "Off by default. When on, Umbraco refuses to move an item that another item refers to, even if that other item is in the recycle bin.",
+  overviewReport: "Report a problem",
 };

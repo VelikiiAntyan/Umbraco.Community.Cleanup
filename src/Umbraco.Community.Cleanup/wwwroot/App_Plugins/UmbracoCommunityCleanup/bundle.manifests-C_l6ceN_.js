@@ -5,7 +5,7 @@ const s = [
     type: "backofficeEntryPoint",
     js: () => import("./entrypoint-n0xWoSkW.js")
   }
-], n = "Umbraco.Community.Cleanup.Section", u = "cleanup", e = "Umbraco.Community.Cleanup.Menu", a = "cleanup-unused-data-types", t = "cleanup-unused-media", i = "cleanup-unpublished-pages", m = "cleanup-unused-dictionary-items", o = "cleanup-unused-properties", d = [10, 50, 100], b = 10, E = 30, I = 1, c = [
+], n = "Umbraco.Community.Cleanup.Section", u = "cleanup", e = "Umbraco.Community.Cleanup.Menu", a = "cleanup-unused-data-types", t = "cleanup-unused-media", i = "cleanup-unpublished-pages", m = "cleanup-unused-dictionary-items", o = "cleanup-unused-properties", d = "https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup/issues/new/choose", b = [10, 50, 100], E = 10, I = 30, _ = 1, c = [
   {
     type: "section",
     alias: n,
@@ -20,7 +20,7 @@ const s = [
     type: "sectionSidebarApp",
     alias: "Umbraco.Community.Cleanup.SectionSidebarApp",
     name: "Cleanup Sidebar Menu",
-    element: () => import("./sidebar-menu.element-BlJnRipR.js"),
+    element: () => import("./sidebar-menu.element-BRPMugyl.js"),
     conditions: [
       {
         alias: "Umb.Condition.SectionAlias",
@@ -37,7 +37,7 @@ const s = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.Overview",
     name: "Cleanup Overview Menu Item",
-    element: () => import("./menu-item.element-Y8Z3pCM-.js"),
+    element: () => import("./menu-item.element-D7MWORni.js"),
     weight: 600,
     meta: {
       label: "#umbracoCommunityCleanup_overview",
@@ -49,7 +49,7 @@ const s = [
     type: "dashboard",
     alias: "Umbraco.Community.Cleanup.Dashboard",
     name: "Cleanup Overview Dashboard",
-    element: () => import("./cleanup-overview.element-FvP7ga3n.js"),
+    element: () => import("./cleanup-overview.element-BEkIFDo9.js"),
     meta: {
       label: "#umbracoCommunityCleanup_overview",
       pathname: "overview"
@@ -66,7 +66,7 @@ const s = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedMedia",
     name: "Unused Media Menu Item",
-    element: () => import("./menu-item.element-Y8Z3pCM-.js"),
+    element: () => import("./menu-item.element-D7MWORni.js"),
     weight: 500,
     meta: {
       label: "#umbracoCommunityCleanup_unusedMedia",
@@ -85,7 +85,7 @@ const s = [
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedMedia",
     name: "Unused Media Workspace",
-    element: () => import("./unused-media-workspace.element-Dt1t9nsk.js"),
+    element: () => import("./unused-media-workspace.element-WL-m3XiR.js"),
     meta: {
       entityType: t
     }
@@ -95,7 +95,7 @@ const s = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedDataTypes",
     name: "Unused Data Types Menu Item",
-    element: () => import("./menu-item.element-Y8Z3pCM-.js"),
+    element: () => import("./menu-item.element-D7MWORni.js"),
     weight: 100,
     meta: {
       label: "#umbracoCommunityCleanup_unusedDataTypes",
@@ -114,7 +114,7 @@ const s = [
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedDataTypes",
     name: "Unused Data Types Workspace",
-    element: () => import("./unused-data-types-workspace.element-r93FKQC9.js"),
+    element: () => import("./unused-data-types-workspace.element-DXgRs3ED.js"),
     meta: {
       entityType: a
     }
@@ -124,7 +124,7 @@ const s = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnpublishedPages",
     name: "Unpublished Pages Menu Item",
-    element: () => import("./menu-item.element-Y8Z3pCM-.js"),
+    element: () => import("./menu-item.element-D7MWORni.js"),
     weight: 400,
     meta: {
       label: "#umbracoCommunityCleanup_unpublishedPages",
@@ -143,7 +143,7 @@ const s = [
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnpublishedPages",
     name: "Unpublished Pages Workspace",
-    element: () => import("./unpublished-pages-workspace.element-QH2aS8R7.js"),
+    element: () => import("./unpublished-pages-workspace.element-Cjr8d06W.js"),
     meta: {
       entityType: i
     }
@@ -153,7 +153,7 @@ const s = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedDictionaryItems",
     name: "Unused Dictionary Items Menu Item",
-    element: () => import("./menu-item.element-Y8Z3pCM-.js"),
+    element: () => import("./menu-item.element-D7MWORni.js"),
     weight: 300,
     meta: {
       label: "#umbracoCommunityCleanup_unusedDictionaryItems",
@@ -172,17 +172,17 @@ const s = [
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedDictionaryItems",
     name: "Unused Dictionary Items Workspace",
-    element: () => import("./unused-dictionary-items-workspace.element-BfyzkmoO.js"),
+    element: () => import("./unused-dictionary-items-workspace.element-BMO9HcZY.js"),
     meta: {
       entityType: m
     }
   }
-], C = [
+], U = [
   {
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedProperties",
     name: "Unused Properties Menu Item",
-    element: () => import("./menu-item.element-Y8Z3pCM-.js"),
+    element: () => import("./menu-item.element-D7MWORni.js"),
     weight: 200,
     meta: {
       label: "#umbracoCommunityCleanup_unusedProperties",
@@ -201,12 +201,12 @@ const s = [
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedProperties",
     name: "Unused Properties Workspace",
-    element: () => import("./unused-properties-workspace.element-Cpobj6SP.js"),
+    element: () => import("./unused-properties-workspace.element-DefyTin1.js"),
     meta: {
       entityType: o
     }
   }
-], U = [
+], C = [
   {
     type: "localization",
     alias: "Umbraco.Community.Cleanup.Localization.En",
@@ -214,30 +214,31 @@ const s = [
     meta: {
       culture: "en"
     },
-    js: () => import("./en-L8O6fkrK.js")
+    js: () => import("./en-BiV0r3rh.js")
   }
 ], T = [
   ...s,
-  ...U,
+  ...C,
   ...c,
   ...p,
   ...l,
   ...r,
   ...y,
-  ...C
+  ...U
 ];
 export {
   e as C,
-  b as D,
-  d as P,
+  E as D,
+  d as N,
+  b as P,
   a as U,
   u as a,
   o as b,
   m as c,
   i as d,
   t as e,
-  I as f,
-  E as g,
+  _ as f,
+  I as g,
   T as m
 };
-//# sourceMappingURL=bundle.manifests-C700_jr1.js.map
+//# sourceMappingURL=bundle.manifests-C_l6ceN_.js.map

@@ -6,6 +6,7 @@ export const UNUSED_MEDIA_ENTITY_TYPE = "cleanup-unused-media";
 export const UNPUBLISHED_PAGES_ENTITY_TYPE = "cleanup-unpublished-pages";
 export const UNUSED_DICTIONARY_ITEMS_ENTITY_TYPE = "cleanup-unused-dictionary-items";
 export const UNUSED_PROPERTIES_ENTITY_TYPE = "cleanup-unused-properties";
+export const NEW_ISSUE_URL = "https://github.com/VelikiiAntyan/Umbraco.Community.Cleanup/issues/new/choose";
 export const PAGE_SIZES = [10, 50, 100];
 export const DEFAULT_PAGE_SIZE = 10;
 export const DEFAULT_MEDIA_AGE_IN_DAYS = 30;
