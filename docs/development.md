@@ -1,0 +1,305 @@
+# Development notes
+
+How the plugin works inside, what was decided and why, and what to check after a change. The page for users is `README.md` in the root.
+
+`P/` means `src/Umbraco.Community.Cleanup/`.
+
+## What it does
+
+A backoffice section "Cleanup" with an Overview and five tabs. Each tab lists items that nothing uses and removes the selected ones.
+
+| Tab | Lists | Removes | Needs the section |
+|---|---|---|---|
+| Unused media | files that no reference, saved value or extra table uses | to the media recycle bin | Media |
+| Unpublished pages | pages that are not published and that nothing outside the recycle bin uses | to the content recycle bin, with all pages below | Content |
+| Unused dictionary items | items whose key is not in the site's code, views or backoffice labels | for good | Translation |
+| Unused properties | property types whose alias is not in code, views, settings, labels or `App_Plugins` | for good, with all values | Settings |
+| Unused data types | data types that no property and no collection uses | for good | Settings |
+
+Rules of the plugin (decided):
+1. By default every tab lists only dead items: nothing uses them, and their removal removes nothing used, for example a parent with a used item below it. A filter may show other items, but those can't be removed. Exception: a property with values can be removed after a red warning in the confirm dialog.
+2. An item that only items in the recycle bin use counts as unused.
+3. A user opens a tab and sees the results: no button, scan or import comes first. Exception: media, pages and properties need the result of an analysis. The first one runs by itself after the install, later ones only when a user clicks "Run again".
+4. The plugin finds the items itself. Nothing is prepared outside the site.
+5. It is a NuGet package for any Umbraco 17 site: a package reference, no registration code, optional settings. It uses only Umbraco services and core tables, nothing that a site adds.
+6. It works on SQL Server and SQLite: queries are built with NPoco `Sql<ISqlContext>` and paged by NPoco, casts and JSON are handled in C#. No long `UNION ALL` or `VALUES` lists, SQLite allows 500 terms.
+
+Decided against as tabs: the media recycle bin, empty media folders, duplicate media, users who never logged in. Media without a file and files without a media item need a check of the whole media storage, so they can't open at once. Old content versions are deleted by Umbraco's own cleanup job. Tabs that would fit: types with no items, data types whose editor UI is missing.
+
+## Project and build
+
+- Razor class library, `net10.0`, with `Nullable` and `ImplicitUsings` on. The client is built into `P/wwwroot/App_Plugins/UmbracoCommunityCleanup/`. The built files and `package-lock.json` are committed, so a build in Visual Studio needs no npm.
+- The solution is `Umbraco.Community.Cleanup.sln` in the root of the repository. It needs Visual Studio 2026 (.NET 10).
+- Package versions are in `P/Umbraco.Community.Cleanup.csproj`. The Umbraco packages have the range `[17.8.2, 18)`.
+- Version: one `<Version>` in the csproj. The target `WriteUmbracoPackageVersion` writes it into both `umbraco-package.json` files before each build. The backoffice uses it as the cache buster of the bundle URL, so raise it with every release.
+- Client (`P/Client`): Vite, TypeScript, Lit, `@umbraco-cms/backoffice`, Node 24.13 or newer. `npm run build` builds it, `npm run watch` rebuilds on change.
+- `npm run generate-client` rebuilds `P/Client/src/api` from the Swagger document `/umbraco/swagger/umbracocommunitycleanup/swagger.json`. Put the URL of the running site into the script in `P/Client/package.json` first, and do not commit it.
+- API: `/umbraco/umbracocommunitycleanup/api/v1/`. Umbraco's Swagger filter adds the 401 and 403 answers. A `ProducesResponseType(401)` on an action breaks the document (duplicate key).
+- Texts: area `umbracoCommunityCleanup` in `P/Client/src/lang/en/`: `shared.ts`, `overview.ts` and one file per tab. A text with a count is a function `(count, shown)`; `shown` is the count formatted for the backoffice language (`countTerm` in `P/Client/src/components/list-workspace-base.ts`).
+- `README.md` in the root of the repository is the page on GitHub and on nuget.org: the banner, the start, the uninstall, the build from source.
+- `P/README.txt` is the first page a new user sees: it goes into the root of the package as `readme.txt`, and Visual Studio opens it after an install. UTF-8 with BOM, at most 75 characters in a line. The banner is made of strokes: letters of solid blocks (`█`) fall apart where the lines stand apart, as on GitHub.
+
+## Section, menu and access
+
+- Manifests: `P/Client/src/section/manifest.ts` and one `manifest.ts` per tab. A tab is a `menuItem` and a `workspace` with its own entity type (`P/Client/src/constants.ts`), at `/umbraco/section/cleanup/workspace/<entityType>`. An entity type is unique in the whole backoffice, therefore the prefix `cleanup-`.
+- The sidebar is the plugin's own element (`P/Client/src/section/sidebar-menu.element.ts`): Umbraco's `menu` kind always shows a header, which would repeat the name of the section.
+- The menu items are the plugin's own element (`P/Client/src/section/menu-item.element.ts`): Umbraco's element does not highlight the open item after a page refresh. Umbraco fixed it in 17.11.0. On that version remove the `element` line in the five tab manifests. "Overview" still needs the element, because it is not a workspace.
+- Tab order: the `weight` in the manifests, for the menu and the Overview cards. The "Tabs" box has its own list, `TAB_BLOCKS` in `P/Client/src/section/cleanup-overview.element.ts`: change both.
+- Section access: the user's allowed sections must contain `Umbraco.Community.Cleanup.Section` (`P/Authorization/CleanupSectionHandler.cs`, policy on the base controller). Umbraco's own section check is internal.
+- User group: the package creates the group "Cleanup" (alias `cleanup`) with this section only. An admin adds it to a user (Users > user > Groups). A group that already exists is left as it is, a group deleted later is not made again.
+- Each tab also needs the Umbraco section whose data it changes: a condition on the menu item and Umbraco's policy on the controller. A tab opened by its URL without the section shows "To see this tab, you need access to the … section.". Workspace conditions are not used: with one, such a page shows a loader forever.
+- Umbraco's editing services do not check node permissions, only its controllers do. So the media and pages tabs check them for each item before a move, and their lists keep to the user's start nodes.
+
+## Database
+
+- Migration plan `Umbraco.Community.Cleanup` (`P/Migrations/CleanupMigration.cs`): the step `add-cleanup-user-group`, then `add-cleanup-tables`. The state is the `umbracoKeyValue` row `Umbraco.Core.Upgrader.State+Umbraco.Community.Cleanup`. After the first release a change of a table is a new step at the end.
+- `cleanupMediaUsage`, `cleanupMediaCandidate`: result of the media analysis.
+- `cleanupPageLink`: links to pages that Umbraco does not track, result of the pages analysis.
+- `cleanupPropertyValueCount`: values per property type, result of the properties analysis.
+- `cleanupAnalysisHistory`: one row per finished analysis, never deleted.
+- `umbracoKeyValue` rows `Umbraco.Community.Cleanup.<name>.*`: state of the analyses, see "Analyses".
+
+## Overview
+
+`P/Client/src/section/cleanup-overview.element.ts`, a dashboard: one card per tab, then the boxes "Cleanup", "Tabs" and "Settings".
+
+- Cards (`P/Client/src/section/overview-card.element.ts`) come from the `menuItem` manifests, so they have the names, order and access rules of the menu. `P/Client/src/section/overview-tabs.ts` holds the icon and the requests of each card. A new tab needs an entry there, otherwise it has no card.
+- The number on a card is the total that the tab shows when it opens. The request asks for a full first page, not for one item: SQL Server keeps the plan of the first request, and a plan for one row makes the last pages of Unused media slow.
+- Before the first analysis has finished a card shows "–", never 0.
+- Icons: the plugin's own drawings (`P/Client/src/section/overview-icons.ts`) on a pink tile, on the cards and in the titles of the tabs. The menu keeps Umbraco's icons, because the drawings can't be read at that size.
+- The boxes are native `<details>` with the look of `uui-box`, which can't collapse. A text that points to another box names it, because that box can be closed.
+- The layout follows the width of the content (container queries), also inside each box. A wide screen has two columns.
+- The texts are short on purpose, for a person who opens the plugin for the first time.
+- "Settings" box (`P/Client/src/section/overview-settings.element.ts`, server `P/Settings/CleanupSettingsService.cs`): the settings JSON to copy, and per setting its text and current value with its mistakes. The values are those of the running server. A new setting needs a line in `SETTING_LINES`, its place in `SETTINGS_JSON` and an entry in `CleanupSettingsService` (`_knownSettingNames` and `GetSettings`).
+
+## Rules for every tab
+
+Every tab extends `CleanupListWorkspaceBase` (`P/Client/src/components/list-workspace-base.ts`). It gives its section, page request, filters, columns, rows and action. The base has the paging, sort, URL, loading and error states, selection, confirm dialog, sending in parts and messages.
+
+### List
+- Every column sorts, on the server, over all pages. Equal values keep the name order in the same direction, then the key, so descending is the exact reverse of ascending. Empty values count as the lowest. Only the "Preview" column does not sort.
+- Page, page size, sort and filters are in the query string, so going back from an opened item restores them. A value that the server answers with 400 is dropped: first the sort and the page, then the filters. A cleared default date stays as an empty value, so a reload does not bring the default back.
+- An answer that comes after a newer request is dropped. A page past the end loads the last page.
+- Date filters go to the API as UTC. A "to" date is the start of the next local day and is exclusive.
+- Every option of a list filter shows how many items the table has after picking it: the count under all filters except its own. An option with 0 stays, so a chosen value is not lost. "Unused dictionary items" has no numbers.
+- `umb-input-date` is not used: it shows the date format of the browser, not of the backoffice language. The plugin has its own calendar (`P/Client/src/components/calendar.element.ts`).
+- `uui-pagination` is not used: with numbers of four digits it grows until it shows every page. The pager is `P/Client/src/components/pager.element.ts`.
+
+### Table
+- `P/Client/src/components/table.element.ts` extends `umb-table` and relies on its inner markup.
+- With the side menu open every table fits without a sideways scroll on a 1,920 px screen and in a window of 1,536 px, a laptop with 125% scaling (decided). Unpublished pages uses all the room in both, so a new column needs narrower others.
+- Laptop widths: a container query on the box of the table (`narrowTable` in `list-workspace-base.ts`, up to 1,500 px) sets smaller cell paddings and lets the headers break into lines. Unpublished pages and Unused properties also have narrower columns there: the widths are CSS variables in the styles of the tab. Unused properties needs them only with the two columns of the values.
+- The box of the table is a size container, so a table that is too wide scrolls inside it. Without that it pushes the whole page out of the window: after the side menu was resized, Umbraco's split panel grows with its content. To see that state, set `umb-split-panel-position` in the localStorage to `15.625%`, use a window of 1,536 or 1,280 px and reload.
+- `umb-table` has the automatic table layout. A fixed column needs a `width` and a `div` with the same `min-width` in the cell, otherwise the columns move on every page change.
+- The table has no vertical scroll of its own, the page scrolls (decided). `overflow-x: auto` with `overflow-y: clip` lets the header stick to the page.
+- The box sets its own `scrollbar-color`: Umbraco's scroll container hides the scrollbars inside it until the mouse is over the page.
+- The host of a tab has `height: 100%`, otherwise `umb-body-layout` does not scroll.
+
+### Actions
+- Before media, pages and properties are removed, the tab asks the server for the uses of the selected items (`POST …/uses`). The dialog shows what will be removed, what will not and why. The server checks each item again right before it is removed.
+- Items go to the server in parts, one part at a time. Small selections of media and pages go one by one, so the rows leave one after the other. Properties go by owning type.
+- When a part fails or the user leaves the tab, the rest is not sent, and the result names how many items were not processed. The part already sent goes on on the server.
+- No answer (lost connection, 408, 502, 503, 504, 524) and a server error (500) have their own warnings: some items may be processed. Only the statuses in `NOT_PROCESSED_STATUSES` count as not processed.
+- An item that stays is deselected and shows the reason under its name. For items on other pages the message lists the reasons.
+- Log (`P/Actions/ActionLogger.cs`): one Information entry per request with the tab, the counts and the user. An item that Umbraco refuses writes a Warning, an exception an Error.
+- Names of items have `dir="auto"`, and Unicode isolates in messages, so Hebrew and Arabic names keep their punctuation in place.
+- Animations are off with "reduce motion" and in a hidden browser tab. An animation stands still in a hidden tab, so each wait for one has a timer.
+
+## Analyses
+
+Media, pages and properties read all saved values, which is too slow for a request. An analysis does it in the background.
+
+- `P/Analysis/AnalysisRunner.cs` runs the three `ICleanupAnalysis`: `MediaUsage`, `PageLinks`, `UnusedProperties`. A server runs one at a time, the others wait in a queue. The start of one that is queued or running, on any server, is ignored.
+- First run: `P/Analysis/FirstAnalysisHandler.cs`, at the start of a `Single` or `SchedulingPublisher` server, for each analysis that has never finished.
+- `….AnalysisRun` holds the state of the run with its id, server and heartbeat. The server writes the heartbeat every 30 s. A run without one for 2 minutes counts as interrupted, and another server can start a new one.
+- Two servers can't run the same analysis: the start, the heartbeat and every write of a result check the run id under the lock `Constants.Locks.KeyValues`. A server that lost its run stops and can't write anything more.
+- `….AnalysisStarted` and `….AnalysisFinished` are written in the transaction that writes the result. A run that fails or stops keeps the previous result.
+- The actions also read the values saved since the start of the analysis minus 1 hour, so a use that is newer than the analysis is found.
+- State line (`P/Client/src/components/analysis-status.element.ts`): green, orange from 3 days, red from 30 days. The server does not know how far a run is: the bar compares the time with the last run.
+
+History (`P/Analysis/AnalysisHistoryService.cs`):
+- `itemCount` is the total that the tab opens with, for a user who sees everything. So the defaults of the filters are in two places. Change both:
+  - media and pages: the default age in `P/Client/src/constants.ts` and in the analysis service of the tab;
+  - properties: `UnusedPropertiesFilterModel` on the server, `P/Client/src/section/overview-tabs.ts` and the tab itself on the client.
+- "Run again" of media and pages sends the time zone of the browser, because their default dates end at midnight of the user. The first run uses the time zone of the server.
+- `removedCount`: what the tab removed after that analysis and before the next one. Without it a cleanup is hidden by the items that editors add.
+- The change against the previous analysis shows only while the tab has its default filters.
+- A user who sees only a part of the items (a start node, no Browse permission) gets no history.
+
+## Unused media
+
+Code: `P/UnusedMedia/`, shared readers in `P/References/`, client `P/Client/src/unused-media/`.
+
+What counts as a use:
+- a relation whose type is a dependency (`isDependency`), from an item outside the recycle bin;
+- the key, the UDI or the file path in a saved value: the current version of every document, media item, member and blueprint, and the published version of a published document;
+- a column of an extra table from the settings.
+
+Relations and values are both needed: links in rich texts converted from 13 have no relation. A media item that holds its own key or path does not use itself. Old versions, logs and files on disk are not a use.
+
+- Path matching (`MediaReferenceFinder`): the folder decides, not the file name. A path with another or a cut file name counts for every file of the folder, a doubtful match counts as a use. `\/` and `%2F` are read as `/`.
+- Never listed: folders, items with children, items in the recycle bin.
+- Media used only by items in the recycle bin are hidden by a filter that is on by default. The tag shows the state at the last analysis.
+- Default filter "Added to": 30 days ago, so a new upload that is not placed yet is not listed.
+- The analysis writes its rows under a new run id in small transactions, so other requests are not blocked. One last transaction switches `….MediaUsage.RunId` to the new run. The lists read only the current run.
+- The file size and the file type are saved by the analysis, because reading them for the list is slow. The size is that of the original files, without the resized copies of the image cache.
+- Folder filter: a folder includes everything below it. The list holds the folders with the most files (`_maxFolderOptions`) and always the chosen one.
+- The list joins the candidates to `umbracoNode` instead of checking `umbracoRelation` per row: that table has no index on `childId` alone.
+- `DisableDeleteWhenReferenced`: when on, Umbraco refuses the move while any relation except "relate parent on delete" points to the item, also from the recycle bin. The dialog shows such items under "Will not be moved".
+
+## Unpublished pages
+
+Code: `P/UnpublishedPages/`, client `P/Client/src/unpublished-pages/`.
+
+Not listed:
+- pages of a type in `SkipDocumentTypes`;
+- pages that an item outside the recycle bin uses: a dependency relation, a link in a saved value that has no relation (`cleanupPageLink`), or a row of an extra table. An owner that is the page itself or below it does not count, because it moves with the page;
+- pages with such an unpublished used page below them;
+- pages with a value in a property from `KeepPagesWithValueIn`, pages with a scheduled publish, and the unpublished pages above them;
+- pages that the user can't browse;
+- while `DisableDeleteWhenReferenced` is on, pages with any relation that makes Umbraco refuse the move, also a copy related to its original.
+
+How it works:
+- A page moves with every page below it, so a page with a published page below is never moved. A filter that is on by default hides such pages, and their rows have no checkbox. A site can still use such a published page, for example in its search index or in an API.
+- `delete` and `uses` take the reason from the same method, `GetNotMovedStatus`, so the dialog and the move agree.
+- "Published before" and "Never published": `umbracoDocument.published` is 0 for both. A page that was published keeps an `umbracoDocumentVersion` row with `published = 1`, which also gives the date and the user of "Last published".
+- "Unpublished": the latest `Unpublish` row in `umbracoLog`, empty when the log does not go back that far.
+- Default filter "Last edited to": one year ago.
+- "Root page" (decided): the cleanup is done site by site. It is the second id in the path of the page.
+- There is no URL column, an unpublished page has no working URL. There is no filter by the unpublish date or user, "Last edited" covers them.
+- The list reads the ids of all candidate pages with one query. The hidden pages, the filter by root page, the sort by "Subpages" and the paging run in C#. An id list in the text of a SQL query with `GROUP BY` is very slow.
+- `GetPagesBelow` has a path condition per database: `LIKE` on SQL Server, a range on SQLite, which does not use the index for a `LIKE` with a pattern from a column.
+
+## Unused dictionary items
+
+Code: `P/UnusedDictionaryItems/`, `P/CodeScan/`, client `P/Client/src/unused-dictionary-items/`.
+
+A key counts as used when one of these holds, case ignored:
+- it is a string literal in a scanned assembly (`CodeLiteralReader`: the metadata of the DLLs, read once per app run);
+- it is a text in double quotes in `Views/**/*.cshtml` outside `@* *@` (`ViewLiteralReader`: read again when a file changes);
+- it starts with a literal of at least 4 characters that ends in `.`, `-` or `_`;
+- it starts with a text that the code joins with something else and passes to a dictionary read (`DictionaryKeyStartFinder`);
+- a backoffice label names it: `#Key`, `{#Key}` or `{umbLocalize: Key}` in names and descriptions of properties, groups and types, and in data type settings. `.` and `_` are the same there, because a site can offer its dictionary items as backoffice terms with `_` for `.`.
+
+- "Found" only means that the same text is somewhere, also in code that never runs. "Not found" is not a proof: a key built from parts without a fixed start, or read by another app, is not seen.
+- A delete takes everything below the item, so a parent is listed only when nothing below it is used.
+- There is no date column: Umbraco stores no dates for dictionary items.
+- "Download" saves a ZIP with one `.udt` file per selected top item, which Translation > Import restores. "Delete" downloads nothing.
+- The ZIP is saved with `blobDownload` of the backoffice: the router catches a link click of the plugin's own.
+
+## Unused properties
+
+Code: `P/UnusedProperties/`, `P/CodeScan/`, client `P/Client/src/unused-properties/`.
+
+One row per property type, on the type that owns it. A property of a composition is one row, and a removal takes it from every type that composes it.
+
+An alias counts as used when it is found in one of these places (`UnusedPropertyUseFinder`), case ignored:
+1. compiled code: an exact string literal of the scanned assemblies;
+2. views: a text in double quotes in `Views/**/*.cshtml`;
+3. a string value in a `*.json` file of the app folder, without the web root, Umbraco's data folder and build files;
+4. a value in the settings, without the plugin's own section. An alias in `KeepPagesWithValueIn` is a use;
+5. a whole word in the `.js`, `.json` and `.html` files under `App_Plugins`, without the plugin's own folder;
+6. data type settings: block labels of the element type, collection columns;
+7. Umbraco's own property aliases (`Constants.Conventions`), and member properties with "Member can edit".
+
+- A property found nowhere whose data type has an editor UI that is not Umbraco's gets the tag "Custom editor": the editor itself can be the reason for the property. A filter that is on by default hides it.
+- "Has saved values" is "No" by default (decided), so the tab opens with the properties that have no content to lose.
+- The analysis counts per property type the items with a value of their own, and the items with a value inside blocks (`BlockValueCounter`: Block List, Block Grid, Single Block and rich text with blocks, nested blocks too). Empty values, `[]`, `{}` and a true/false property that is off don't count. Only blocks that the layout names count, as in the editor.
+- Models (`UnusedPropertiesSiteCheck`): with ModelsBuilder `InMemoryAuto` a read as `Model.X` is not found, so the removal is off. Source code models name every alias, so nothing of these types is listed. The Delivery API can read a property without its alias. The tab says so in each case.
+- Removal: one save per owning type. Umbraco deletes the values of every version. Values inside blocks stay in the stored JSON, and Umbraco drops them when the item is saved.
+- With `ContentTypeRebuildMode` `Immediate` (Umbraco's default) Umbraco re-indexes every item of the type inside the request, so the tab sends one type per request.
+- Not seen: aliases built at runtime, aliases in content values, other apps and headless front ends, code that reads all properties.
+
+## Unused data types
+
+Code: `P/UnusedDataTypes/`, client `P/Client/src/unused-data-types/`.
+
+- Unused: no `cmsPropertyType.dataTypeId` and no `cmsContentType.listView` points to it. Umbraco's `is-used` endpoint does not fit, it only looks at saved values.
+- The references are checked again before each delete. Umbraco itself does not refuse to delete a data type in use: it removes its properties with all their values.
+- Umbraco's default data types are never listed or deleted (`UmbracoDefaultDataTypes`: a negative id, or a key of the installers of 9 to 17). A project data type that took over the key of a default one counts as a default.
+- "Last saved" and "Created" come from `umbracoLog`, because `umbracoDataType` has no dates. "Created" falls back to the node, whose date Umbraco writes in the time zone of the server. The query needs the entity type: ids of data types and dictionary items overlap in `umbracoLog.NodeId`.
+- The list does not load the data types through `IDataTypeService`, which logs a warning for every legacy data type without an editor.
+
+## Settings
+
+Section `UmbracoCommunityCleanup` in `appsettings.json`. Each server reads its own file. `SkipTabs`, `SkipTypes`, `SkipProperties` follow a change of the file at once, the others need a restart.
+
+| Setting | What it does |
+|---|---|
+| `UnusedMedia:ExtraSources` | columns of other tables that refer to media |
+| `UnpublishedPages:ExtraSources` | the same for pages |
+| `UnpublishedPages:SkipDocumentTypes` | types whose pages are never listed |
+| `UnpublishedPages:KeepPagesWithValueIn` | a page with a value in one of these properties stays |
+| `CodeScan:Assemblies` | the only DLLs to scan; empty: every DLL that references Umbraco, without Umbraco's own |
+| `UnusedProperties:SkipTabs` | tabs and groups whose properties are never listed |
+| `UnusedProperties:SkipTypes` | the same for the properties that a type owns |
+| `UnusedProperties:SkipProperties` | `alias` or `typeAlias.alias` |
+
+- `ExtraSources` entries: `Table`, `Column`, `Format`. `Id`: the column holds ids. `Text` or empty: it holds text with keys, UDIs or paths.
+- An entry with a mistake is skipped and named once per app run in the log, and on the Overview.
+
+## After an Umbraco update
+
+Relies on in the server code: core tables read with SQL (`umbracoPropertyData`, `umbracoContentVersion`, `umbracoDocumentVersion`, `umbracoRelation`, `cmsPropertyType` and others), the file size in `umbracoBytes`, the file type in `umbracoExtension`, the lock `Constants.Locks.KeyValues`, the format of links in saved texts (`umb://document/` UDIs, `{localLink:<guid>}`). Check:
+- every tab opens, "Run again" ends without an error;
+- "Unused media" shows file types, file sizes and a total size, its "Folder" filter shows folders with numbers;
+- a page linked only from a rich text is not in "Unpublished pages".
+
+Relies on in the client: the markup inside `umb-table` (`P/Client/src/components/table.element.ts` names it), the `header` and `footer` slots of `umb-body-layout` and the padding of its scroll area (`--uui-size-layout-1`), `uui-popover-container`, the `menu` slot with `umb-menu` in the sidebar, `UmbExtensionsManifestInitializer` with the `menuItem` manifests. Check:
+- the header of a table has the font of the rows, the sort arrow stands right after the header text, also in "File size" and in a header of two lines ("Items below" of the dictionary items on a laptop);
+- with 50 rows the header stays at the top while the page scrolls, and no row shows above it;
+- in windows of 1,920 and 1,536 px no table is cut at the right side, and in a window of 1,280 px with a resized side menu the status above the table is not cut;
+- a selected row is tinted, the bar slides up at the bottom, after a delete the row fades out and the rows below move up;
+- a filter chip opens its list below it;
+- the Overview has a card for each tab of the menu, the title of a tab has its icon, the menu starts with "Overview" without a header above it.
+
+On 17.11.0 remove the `element` line in the tab manifests, see "Section, menu and access".
+
+## Test sites
+
+- A new empty site with SQLite: `dotnet new umbraco --development-database-type SQLite` in a folder outside the repository, with a reference to the project of the plugin. Add the admin to the user group "Cleanup" and start the site with `Umbraco__CMS__ModelsBuilder__ModelsMode=Nothing`, otherwise the removal of properties answers 400.
+- A fresh install on a database that already has the plugin: stop the site, drop the `cleanup*` tables, delete the `umbracoKeyValue` rows with `Umbraco.Community.Cleanup` in the key, start it. The first analyses run by themselves.
+
+## Check that the listed items are really unused
+
+A search that does not use the code of the plugin, for example before a cleanup of a database or after a change in how the plugin finds uses. It only reads, on a local copy of the production database.
+
+1. Rebuild each list and compare the count with the total in the tab, once with the default filters and once without. A different count means a different list, so stop and find out why.
+2. Media and pages, all items: read all property values in parallel by ranges of `umbracoPropertyData.id`, with the versions in memory (no joins in SQL). Take out every key in any notation, media folder name, file name and integer id, and look them up in the list. Do the same for the text, guid and integer columns of all other tables. Keep apart: current, published, old version, item in the recycle bin, the item itself.
+3. Media and pages, random sample with a fixed seed: a plain text search of the folder name, both forms of the key and the file name. Add a sample of used media as a control: all of them must be found.
+4. Search the files of the site's repository and the production settings for the same keys, paths and ids.
+5. Dictionary, properties and data types, all items: whole word search, case ignored, in all tracked files of the site without its docs. Then list the calls that build a key or an alias at runtime, and search labels, data type settings and SQL code in the database.
+6. Look for uses that the database cannot show: integrations that keep the ids. The production logs show which listed pages they touched.
+
+Traps:
+- Media folder names are unique, file names are not. A match of the file name alone is another file in most cases.
+- Small numbers match page ids by chance (sizes, colours, times). Read the text around the match.
+- The entry `key` of a media picker value is not the media, `mediaKey` is.
+- A query that returns nothing at all is a reason to check the query with an item that is known to be used.
+- `\d` also matches Arabic digits in .NET, use `[0-9]`.
+
+Result, for each list: how many items were checked, which are used and where, and what could not be checked. No use in n random items means an error rate below about 3/n.
+
+## NuGet package
+
+- Pack: the `Release` configuration, then "Pack" on the project in Visual Studio. The file is in `P/bin/Release/`. The metadata is in the csproj.
+- Before a package is published: unzip it and look at the nuspec and the list of files, install it on a new empty site and open every tab.
+- Nothing of a private site goes into the repository or the package: names, addresses, emails, data, local paths.
+- `PathMap` in the csproj: without it the DLL holds the full path of the folder it was built in.
+- Lowest version 17.8.2 (decided for the beta): the plugin is built against it. A site on an older 17 gets its Umbraco packages raised by the install. `Swashbuckle.AspNetCore` has the version of Umbraco 17.8.2, so it raises nothing on a supported site.
+- No tag `umbraco-marketplace` (decided for the beta): with it the Umbraco Marketplace lists the package.
+- Umbraco 17.9.0 and newer let a site forbid schema changes (Environment Permissions). Only Umbraco's controllers check it, so the deletes of the plugin work anyway. This is a decision, named in both readme files.
+
+After the first beta:
+- A lower lowest version: `IContentPermissionService.FilterAuthorizedAccessAsync` exists from 17.2.0. `configureClient` in `P/Client/src/entrypoints/entrypoint.ts` does not exist in 17.0. Lower the version of `Swashbuckle.AspNetCore` together with the Umbraco packages, and open every tab on that version.
+- Umbraco 18 has no `OperationIdHandler` (`P/Composers/UmbracoCommunityCleanupApiComposer.cs`), so it needs a build of its own.
+
+## Known gaps
+
+- Media: a move takes seconds per item and runs only while the browser tab is open. A list with hundreds of thousands of files needs a job on the server.
+- Media and pages: code, views and settings are not read. A path, key or id that is only there is not seen as a use.
+- The filter options send the users' emails to the browser. This is a decision: the plugin is made for admins.
+- Pages: `SkipDocumentTypes` is checked only for the page itself. A page of a skipped type below another page moves with it. The Overview says so.
+- Dictionary: a key that starts like the keys that the code builds counts as used, for example `SearchTitle` when the code reads `"Search" + name`.
+- SQLite: a move can fail when something else writes to the database during it. Umbraco takes the write lock late in the transaction (`ContentEditingServiceBase.HandleDeletionAsync`), SQLite then refuses it (error 517). Umbraco 17 and 18 try again for about 5 minutes, then the item gets "it failed" and the next one goes on.
+- Speed of Unpublished pages: every page click, sort and filter reads the hidden pages again, and the filter options read them a second time.
