@@ -2,7 +2,7 @@ import { html as d, state as u, customElement as V } from "@umbraco-cms/backoffi
 import { UMB_EDIT_DICTIONARY_WORKSPACE_PATH_PATTERN as R } from "@umbraco-cms/backoffice/dictionary";
 import { blobDownload as H } from "@umbraco-cms/backoffice/utils";
 import { h as W, a as Y, I as K, J as q } from "./tab-icon.element-CybjBUot.js";
-import { C as X, c as G, s as v } from "./list-workspace-base-DQt9tEfL.js";
+import { C as X, c as G, s as v } from "./list-workspace-base-DDj_MXz1.js";
 var J = Object.defineProperty, Q = Object.getOwnPropertyDescriptor, E = (e) => {
   throw TypeError(e);
 }, c = (e, t, i, n) => {
@@ -281,4 +281,4 @@ export {
   l as UnusedDictionaryItemsWorkspaceElement,
   ue as default
 };
-//# sourceMappingURL=unused-dictionary-items-workspace.element-BqOmON4J.js.map
+//# sourceMappingURL=unused-dictionary-items-workspace.element-CFsVY3x-.js.map

@@ -63,16 +63,34 @@ export class UmbracoCommunityCleanupMenuItemElement extends UmbLitElement implem
 
   static override styles = [
     css`
-      /* No room for the arrow of an item with children: the tile takes it, so the names start where they do in other sections */
-      uui-menu-item {
-        --uui-menu-item-flat-structure: 1;
+      :host {
+        display: block;
+        container-type: inline-size;
       }
 
+      /* No room for the arrow of an item with children: the tile stands there */
+      uui-menu-item {
+        --uui-menu-item-flat-structure: 1;
+        font-size: 16px;
+      }
+
+      /* The tile and its margins make the item 46px high */
       umbraco-community-cleanup-tab-icon {
-        --drawing-size: 20px;
-        width: 28px;
-        height: 28px;
-        margin-right: 3px;
+        --drawing-size: 23px;
+        width: 32px;
+        height: 32px;
+        margin: 7px 4px 7px 0;
+      }
+
+      /* A side menu that the user made narrow: with the large font it cuts the longest name */
+      @container (max-width: 235px) {
+        uui-menu-item {
+          font-size: 14px;
+        }
+
+        umbraco-community-cleanup-tab-icon {
+          margin-right: 0;
+        }
       }
 
       /* In the light theme the open item is as pink as the tile */

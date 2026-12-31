@@ -5,8 +5,8 @@ import { UmbLitElement as E } from "@umbraco-cms/backoffice/lit-element";
 import { tryExecute as B } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles as D } from "@umbraco-cms/backoffice/style";
 import { g as pe } from "./tab-icon.element-CybjBUot.js";
-import { C as de, N as ve, a as he } from "./bundle.manifests-6wgfvcQs.js";
-import { O as I } from "./overview-tabs-Dmlz2FqH.js";
+import { C as de, N as ve, a as he } from "./bundle.manifests-CduJ_S81.js";
+import { O as I } from "./overview-tabs-DkODltsO.js";
 import { formatBytes as be } from "@umbraco-cms/backoffice/utils";
 import "./analysis-status.element-DYpcIWl2.js";
 var fe = Object.defineProperty, Ce = Object.getOwnPropertyDescriptor, A = (e) => {
@@ -951,4 +951,4 @@ export {
   h as UmbracoCommunityCleanupOverviewElement,
   Ke as default
 };
-//# sourceMappingURL=cleanup-overview.element-Dv2bLRZy.js.map
+//# sourceMappingURL=cleanup-overview.element-CZH-w5fd.js.map

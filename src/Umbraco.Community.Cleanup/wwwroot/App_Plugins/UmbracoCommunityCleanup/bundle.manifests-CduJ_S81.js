@@ -20,7 +20,7 @@ const o = [
     type: "sectionSidebarApp",
     alias: "Umbraco.Community.Cleanup.SectionSidebarApp",
     name: "Cleanup Sidebar Menu",
-    element: () => import("./sidebar-menu.element-BCSpmyhh.js"),
+    element: () => import("./sidebar-menu.element-iN9tCBoW.js"),
     conditions: [
       {
         alias: "Umb.Condition.SectionAlias",
@@ -37,7 +37,7 @@ const o = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.Overview",
     name: "Cleanup Overview Menu Item",
-    element: () => import("./menu-item.element-DdC_I8z2.js"),
+    element: () => import("./menu-item.element-BM1D4im9.js"),
     weight: 600,
     meta: {
       label: "#umbracoCommunityCleanup_overview",
@@ -48,7 +48,7 @@ const o = [
     type: "dashboard",
     alias: "Umbraco.Community.Cleanup.Dashboard",
     name: "Cleanup Overview Dashboard",
-    element: () => import("./cleanup-overview.element-Dv2bLRZy.js"),
+    element: () => import("./cleanup-overview.element-CZH-w5fd.js"),
     meta: {
       label: "#umbracoCommunityCleanup_overview",
       pathname: "overview"
@@ -65,7 +65,7 @@ const o = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedMedia",
     name: "Unused Media Menu Item",
-    element: () => import("./menu-item.element-DdC_I8z2.js"),
+    element: () => import("./menu-item.element-BM1D4im9.js"),
     weight: 500,
     meta: {
       label: "#umbracoCommunityCleanup_unusedMedia",
@@ -83,7 +83,7 @@ const o = [
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedMedia",
     name: "Unused Media Workspace",
-    element: () => import("./unused-media-workspace.element-CkjjIkTn.js"),
+    element: () => import("./unused-media-workspace.element-DJwwXUhs.js"),
     meta: {
       entityType: t
     }
@@ -93,7 +93,7 @@ const o = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedDataTypes",
     name: "Unused Data Types Menu Item",
-    element: () => import("./menu-item.element-DdC_I8z2.js"),
+    element: () => import("./menu-item.element-BM1D4im9.js"),
     weight: 100,
     meta: {
       label: "#umbracoCommunityCleanup_unusedDataTypes",
@@ -111,7 +111,7 @@ const o = [
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedDataTypes",
     name: "Unused Data Types Workspace",
-    element: () => import("./unused-data-types-workspace.element-BFSeqdUZ.js"),
+    element: () => import("./unused-data-types-workspace.element-BgdBIT-p.js"),
     meta: {
       entityType: a
     }
@@ -121,7 +121,7 @@ const o = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnpublishedPages",
     name: "Unpublished Pages Menu Item",
-    element: () => import("./menu-item.element-DdC_I8z2.js"),
+    element: () => import("./menu-item.element-BM1D4im9.js"),
     weight: 400,
     meta: {
       label: "#umbracoCommunityCleanup_unpublishedPages",
@@ -139,7 +139,7 @@ const o = [
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnpublishedPages",
     name: "Unpublished Pages Workspace",
-    element: () => import("./unpublished-pages-workspace.element-DfOqkZGL.js"),
+    element: () => import("./unpublished-pages-workspace.element-afYFiP7W.js"),
     meta: {
       entityType: m
     }
@@ -149,7 +149,7 @@ const o = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedDictionaryItems",
     name: "Unused Dictionary Items Menu Item",
-    element: () => import("./menu-item.element-DdC_I8z2.js"),
+    element: () => import("./menu-item.element-BM1D4im9.js"),
     weight: 300,
     meta: {
       label: "#umbracoCommunityCleanup_unusedDictionaryItems",
@@ -167,7 +167,7 @@ const o = [
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedDictionaryItems",
     name: "Unused Dictionary Items Workspace",
-    element: () => import("./unused-dictionary-items-workspace.element-BqOmON4J.js"),
+    element: () => import("./unused-dictionary-items-workspace.element-CFsVY3x-.js"),
     meta: {
       entityType: i
     }
@@ -177,7 +177,7 @@ const o = [
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedProperties",
     name: "Unused Properties Menu Item",
-    element: () => import("./menu-item.element-DdC_I8z2.js"),
+    element: () => import("./menu-item.element-BM1D4im9.js"),
     weight: 200,
     meta: {
       label: "#umbracoCommunityCleanup_unusedProperties",
@@ -195,7 +195,7 @@ const o = [
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedProperties",
     name: "Unused Properties Workspace",
-    element: () => import("./unused-properties-workspace.element-CBakJ57w.js"),
+    element: () => import("./unused-properties-workspace.element-diuKKK64.js"),
     meta: {
       entityType: s
     }
@@ -235,4 +235,4 @@ export {
   I as g,
   T as m
 };
-//# sourceMappingURL=bundle.manifests-6wgfvcQs.js.map
+//# sourceMappingURL=bundle.manifests-CduJ_S81.js.map

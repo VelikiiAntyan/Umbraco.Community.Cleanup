@@ -1,7 +1,7 @@
 import { html as I, css as N, state as d, customElement as L } from "@umbraco-cms/backoffice/external/lit";
 import { UMB_EDIT_DATA_TYPE_WORKSPACE_PATH_PATTERN as M } from "@umbraco-cms/backoffice/data-type";
 import { B as x, c as k, w as A, r as D, d as W, C as $, s as B, A as H } from "./tab-icon.element-CybjBUot.js";
-import { C as q, r as Q, a as G, s as K, c as V, n as X } from "./list-workspace-base-DQt9tEfL.js";
+import { C as q, r as Q, a as G, s as K, c as V, n as X } from "./list-workspace-base-DDj_MXz1.js";
 var Y = Object.defineProperty, J = Object.getOwnPropertyDescriptor, v = (e) => {
   throw TypeError(e);
 }, n = (e, a, t, s) => {
@@ -286,4 +286,4 @@ export {
   o as UnusedDataTypesWorkspaceElement,
   re as default
 };
-//# sourceMappingURL=unused-data-types-workspace.element-BFSeqdUZ.js.map
+//# sourceMappingURL=unused-data-types-workspace.element-BgdBIT-p.js.map
