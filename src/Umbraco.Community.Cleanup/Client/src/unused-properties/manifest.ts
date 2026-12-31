@@ -9,7 +9,6 @@ export const manifests: Array<UmbExtensionManifest> = [
     weight: 200,
     meta: {
       label: "#umbracoCommunityCleanup_unusedProperties",
-      icon: "icon-brackets",
       entityType: UNUSED_PROPERTIES_ENTITY_TYPE,
       menus: [CLEANUP_MENU_ALIAS],
     },

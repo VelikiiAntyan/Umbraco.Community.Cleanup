@@ -15,6 +15,7 @@ New since 1.0.0-beta.1:
 - "Unused properties" works in every ModelsBuilder mode. A property that a view or the code reads from a model, for example as `Model.HeroTitle`, counts as used. With `InMemoryAuto` you can remove properties now, and with models in the code of the site their unused properties are listed too.
 - "Unused media" also searches the code, the views, the CSS and the settings of the site. A file that only they name, for example a background in a CSS file, is not listed.
 - The dialog before a removal says more clearly where an item is used, and it fits into a low window, for example on a laptop.
+- The menu has the icons of the Overview and of the lists.
 - The Overview has a small link "Report a problem" at the bottom. It opens the page for a new issue on GitHub.
 - Fixed: on SQLite the check of the media could wait up to an hour when something else wrote to the database at the same moment.
 - Fixed: these were listed as unused although they are in use:

@@ -48,7 +48,7 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 
 - Manifests: `P/Client/src/section/manifest.ts` and one `manifest.ts` per tab. A tab is a `menuItem` and a `workspace` with its own entity type (`P/Client/src/constants.ts`), at `/umbraco/section/cleanup/workspace/<entityType>`. An entity type is unique in the whole backoffice, therefore the prefix `cleanup-`.
 - The sidebar is the plugin's own element (`P/Client/src/section/sidebar-menu.element.ts`): Umbraco's `menu` kind always shows a header, which would repeat the name of the section.
-- The menu items are the plugin's own element (`P/Client/src/section/menu-item.element.ts`): Umbraco's element does not highlight the open item after a page refresh. Umbraco fixed it in 17.11.0. When that is the lowest version of the plugin, remove the `element` line in the five tab manifests. "Overview" still needs the element, because it is not a workspace.
+- The menu items are the plugin's own element (`P/Client/src/section/menu-item.element.ts`): Umbraco's element shows only icons of its own icon registry, not a drawing on a tile. Before Umbraco 17.11.0 it also does not highlight the open item after a page refresh, and "Overview" is not a workspace. A manifest has no `icon`, the element takes the drawing from `P/Client/src/section/overview-tabs.ts`.
 - Tab order: the `weight` in the manifests, for the menu and the Overview cards. The "Tabs" box has its own list, `TAB_BLOCKS` in `P/Client/src/section/cleanup-overview.element.ts`: change both.
 - Section access: the user's allowed sections must contain `Umbraco.Community.Cleanup.Section` (`P/Authorization/CleanupSectionHandler.cs`, policy on the base controller). Umbraco's own section check is internal.
 - User group: the package creates the group "Cleanup" (alias `cleanup`) with this section only. An admin adds it to a user (Users > user > Groups). A group that already exists is left as it is, a group deleted later is not made again.
@@ -72,10 +72,10 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 
 `P/Client/src/section/cleanup-overview.element.ts`, a dashboard: one card per tab, then the boxes "Cleanup", "Tabs" and "Settings", then the link "Report a problem".
 
-- Cards (`P/Client/src/section/overview-card.element.ts`) come from the `menuItem` manifests, so they have the names, order and access rules of the menu. `P/Client/src/section/overview-tabs.ts` holds the icon and the requests of each card. A new tab needs an entry there, otherwise it has no card.
+- Cards (`P/Client/src/section/overview-card.element.ts`) come from the `menuItem` manifests, so they have the names, order and access rules of the menu. `P/Client/src/section/overview-tabs.ts` holds the icon and the requests of each card. A new tab needs an entry there, otherwise it has no card and no icon in the menu.
 - The number on a card is the total that the tab shows when it opens. The request asks for a full first page, not for one item: SQL Server keeps the plan of the first request, and a plan for one row makes the last pages of Unused media slow.
 - Before the first analysis has finished a card shows "–", never 0.
-- Icons: the plugin's own drawings (`P/Client/src/section/overview-icons.ts`) on a pink tile, on the cards and in the titles of the tabs. The menu keeps Umbraco's icons, because the drawings can't be read at that size.
+- Icons: the plugin's own drawings (`P/Client/src/section/overview-icons.ts`) on a pink tile, on the cards, in the titles of the tabs and in the menu, so a tab has the same picture everywhere (decided). In the menu the tile is 28 px and the drawing 20 px, at 16 px it can't be read. The tile of the open item is white, because in the light theme the item itself is pink. The menu has no room for the arrow of an item with children: the tile stands there, so the names start where they do in other sections and need no wider side menu.
 - The boxes are native `<details>` with the look of `uui-box`, which can't collapse. A text that points to another box names it, because that box can be closed.
 - The layout follows the width of the content (container queries), also inside each box. A wide screen has two columns.
 - The texts are short on purpose, for a person who opens the plugin for the first time.
@@ -292,15 +292,13 @@ Relies on in the server code: core tables read with SQL (`umbracoPropertyData`, 
 - a page linked only from a rich text is not in "Unpublished pages";
 - on a site that denies `Umb.DataType.Delete` (`builder.EnvironmentPermissionsConfigurators()`) "Unused data types" shows the notice.
 
-Relies on in the client: the markup inside `umb-table` (`P/Client/src/components/table.element.ts` names it), the `header` and `footer` slots of `umb-body-layout` and the padding of its scroll area (`--uui-size-layout-1`), `uui-popover-container`, the `menu` slot with `umb-menu` in the sidebar, `UmbExtensionsManifestInitializer` with the `menuItem` manifests. Check:
+Relies on in the client: the markup inside `umb-table` (`P/Client/src/components/table.element.ts` names it), the `header` and `footer` slots of `umb-body-layout` and the padding of its scroll area (`--uui-size-layout-1`), `uui-popover-container`, the `menu` slot with `umb-menu` in the sidebar, `--uui-menu-item-flat-structure` and the `icon` slot of `uui-menu-item`, `UmbExtensionsManifestInitializer` with the `menuItem` manifests. Check:
 - the header of a table has the font of the rows, the sort arrow stands right after the header text, also in "File size" and in a header of two lines ("Items below" of the dictionary items on a laptop), whose lines end at the same edge;
 - with 50 rows the header stays at the top while the page scrolls, and no row shows above it;
 - in windows of 1,920 and 1,536 px no table is cut at the right side, and in a window of 1,280 px with a resized side menu the status above the table is not cut;
 - a selected row is tinted, the bar slides up at the bottom, after a delete the row fades out and the rows below move up;
 - a filter chip opens its list below it;
-- the Overview has a card for each tab of the menu, the title of a tab has its icon, the menu starts with "Overview" without a header above it.
-
-When 17.11.0 is the lowest version, remove the `element` line in the tab manifests, see "Section, menu and access".
+- the Overview has a card for each tab of the menu, the title of a tab has its icon, the menu starts with "Overview" without a header above it, each of its items has its icon on a tile, and the tile of the open item is white.
 
 ## Test sites
 

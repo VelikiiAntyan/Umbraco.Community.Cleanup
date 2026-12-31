@@ -1,19 +1,19 @@
 import { html as d, state as u, customElement as V } from "@umbraco-cms/backoffice/external/lit";
 import { UMB_EDIT_DICTIONARY_WORKSPACE_PATH_PATTERN as R } from "@umbraco-cms/backoffice/dictionary";
 import { blobDownload as H } from "@umbraco-cms/backoffice/utils";
-import { f as W, a as Y, H as K, I as q } from "./tab-icon.element-BpcrKapV.js";
-import { C as X, c as G, s as v } from "./list-workspace-base-WwKNNHsT.js";
-var Q = Object.defineProperty, Z = Object.getOwnPropertyDescriptor, E = (e) => {
+import { h as W, a as Y, I as K, J as q } from "./tab-icon.element-CybjBUot.js";
+import { C as X, c as G, s as v } from "./list-workspace-base-DQt9tEfL.js";
+var J = Object.defineProperty, Q = Object.getOwnPropertyDescriptor, E = (e) => {
   throw TypeError(e);
 }, c = (e, t, i, n) => {
-  for (var o = n > 1 ? void 0 : n ? Z(t, i) : t, r = e.length - 1, _; r >= 0; r--)
+  for (var o = n > 1 ? void 0 : n ? Q(t, i) : t, r = e.length - 1, _; r >= 0; r--)
     (_ = e[r]) && (o = (n ? _(t, i, o) : _(o)) || o);
-  return n && o && Q(t, i, o), o;
-}, D = (e, t, i) => t.has(e) || E("Cannot " + i), y = (e, t, i) => (D(e, t, "read from private field"), i ? i.call(e) : t.get(e)), J = (e, t, i) => t.has(e) ? E("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), a = (e, t, i) => (D(e, t, "access private method"), i), s, w, $, T, k, A, B, N, S, g, z, b, F;
+  return n && o && J(t, i, o), o;
+}, D = (e, t, i) => t.has(e) || E("Cannot " + i), y = (e, t, i) => (D(e, t, "read from private field"), i ? i.call(e) : t.get(e)), Z = (e, t, i) => t.has(e) ? E("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), a = (e, t, i) => (D(e, t, "access private method"), i), s, w, $, T, k, A, B, N, S, g, z, b, F;
 const I = "Key", x = "Value", M = "Parent", O = "ItemsBelow", m = `${x}:`, j = 180, ee = 110, te = 45, ie = 12, P = 100, se = "icon-book-alt", L = 500, oe = "application/zip", h = "true", U = "false", p = "key", C = "hasItemsBelow", f = "hasValue";
 let l = class extends X {
   constructor() {
-    super(), J(this, s), this.section = "translation", this._languages = [], this._key = "", this._hasItemsBelow = "", this._hasValue = "", this._orderBy = I;
+    super(), Z(this, s), this.section = "translation", this._languages = [], this._key = "", this._hasItemsBelow = "", this._hasValue = "", this._orderBy = I;
   }
   async fetchPage(e, t) {
     const i = this._orderBy.startsWith(m), n = i ? x : this._orderBy, o = i ? this._orderBy.substring(m.length) : void 0, r = {
@@ -281,4 +281,4 @@ export {
   l as UnusedDictionaryItemsWorkspaceElement,
   ue as default
 };
-//# sourceMappingURL=unused-dictionary-items-workspace.element-Cun0QFzR.js.map
+//# sourceMappingURL=unused-dictionary-items-workspace.element-BqOmON4J.js.map

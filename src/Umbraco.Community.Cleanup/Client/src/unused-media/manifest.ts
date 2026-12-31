@@ -9,7 +9,6 @@ export const manifests: Array<UmbExtensionManifest> = [
     weight: 500,
     meta: {
       label: "#umbracoCommunityCleanup_unusedMedia",
-      icon: "icon-pictures-alt-2",
       entityType: UNUSED_MEDIA_ENTITY_TYPE,
       menus: [CLEANUP_MENU_ALIAS],
     },

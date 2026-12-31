@@ -4,8 +4,9 @@ import { umbInfoModal as Ot, umbConfirmModal as Pt } from "@umbraco-cms/backoffi
 import { UMB_NOTIFICATION_CONTEXT as Dt } from "@umbraco-cms/backoffice/notification";
 import { tryExecute as Ft, UmbCancelError as Se, UmbApiError as Mt } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles as Tt } from "@umbraco-cms/backoffice/style";
-import { D as j, P as Ne, a as At } from "./bundle.manifests-DcGVv2Mq.js";
-import { O as Rt, P as Z, Q as oe } from "./tab-icon.element-BpcrKapV.js";
+import { D as j, P as Ne, a as At } from "./bundle.manifests-6wgfvcQs.js";
+import { p as Rt } from "./analysis-status.element-DYpcIWl2.js";
+import { P as Z, Q as oe } from "./tab-icon.element-CybjBUot.js";
 import { UmbChangeEvent as fe } from "@umbraco-cms/backoffice/event";
 import { formatBytes as Nt } from "@umbraco-cms/backoffice/utils";
 import { UmbTableElement as Ie } from "@umbraco-cms/backoffice/components";
@@ -1653,10 +1654,10 @@ const gi = 10, vi = 300, yi = 20, _i = 90, wi = 1500, xi = 400, $i = 403, Ci = 5
     notDone: "umbracoCommunityCleanup_notRemovedBecause"
   }
 }, Fe = "page", Me = "pageSize", Te = "orderBy", Ae = "desc";
-function Bi(t, e) {
+function Ui(t, e) {
   return t <= yi ? 1 : e;
 }
-function Ui(t, e) {
+function Li(t, e) {
   const i = [];
   for (let a = 0; a < t.length; a += e)
     i.push(t.slice(a, a + e));
@@ -2414,7 +2415,7 @@ m([
 m([
   me("umbraco-community-cleanup-analysis-status")
 ], f.prototype, "_statusElement");
-const ki = k`(max-width: 1500px)`, Li = [
+const ki = k`(max-width: 1500px)`, Wi = [
   Tt,
   k`
     :host {
@@ -2554,11 +2555,11 @@ const ki = k`(max-width: 1500px)`, Li = [
 export {
   f as C,
   Bt as a,
-  Li as c,
+  Wi as c,
   Ue as i,
   ki as n,
-  Bi as p,
+  Ui as p,
   Le as r,
-  Ui as s
+  Li as s
 };
-//# sourceMappingURL=list-workspace-base-WwKNNHsT.js.map
+//# sourceMappingURL=list-workspace-base-DQt9tEfL.js.map

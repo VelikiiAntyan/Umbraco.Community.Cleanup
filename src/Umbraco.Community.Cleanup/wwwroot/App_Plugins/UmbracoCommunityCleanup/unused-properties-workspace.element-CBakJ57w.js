@@ -2,15 +2,15 @@ import { html as p, nothing as T, css as ft, state as y, customElement as bt } f
 import { UMB_EDIT_DOCUMENT_TYPE_WORKSPACE_PATH_PATTERN as vt } from "@umbraco-cms/backoffice/document-type";
 import { UMB_EDIT_MEDIA_TYPE_WORKSPACE_PATH_PATTERN as gt } from "@umbraco-cms/backoffice/media-type";
 import { UMB_EDIT_MEMBER_TYPE_WORKSPACE_PATH_PATTERN as Tt } from "@umbraco-cms/backoffice/member-type";
-import { J as It, e as wt, p as At, c as Et, K as Nt, L as kt, M as zt, N as St } from "./tab-icon.element-BpcrKapV.js";
-import { C as Mt, i as f, r as Pt, s as xt, c as Dt, n as Ut } from "./list-workspace-base-WwKNNHsT.js";
+import { K as It, f as wt, p as At, e as Et, L as Nt, M as kt, N as zt, O as St } from "./tab-icon.element-CybjBUot.js";
+import { C as Mt, i as f, r as Pt, s as xt, c as Dt, n as Ut } from "./list-workspace-base-DQt9tEfL.js";
 var Ot = Object.defineProperty, Vt = Object.getOwnPropertyDescriptor, F = (t) => {
   throw TypeError(t);
 }, _ = (t, e, i, n) => {
   for (var r = n > 1 ? void 0 : n ? Vt(e, i) : e, o = t.length - 1, u; o >= 0; o--)
     (u = t[o]) && (r = (n ? u(e, i, r) : u(r)) || r);
   return n && r && Ot(e, i, r), r;
-}, H = (t, e, i) => e.has(t) || F("Cannot " + i), l = (t, e, i) => (H(t, e, "read from private field"), i ? i.call(t) : e.get(t)), g = (t, e, i) => e.has(t) ? F("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), a = (t, e, i) => (H(t, e, "access private method"), i), s, I, M, P, x, D, W, C, L, B, U, K, Y, q, G, Q, J, X, j, Z, d, b, tt, et, it, st, ot, nt, w, O, at, rt;
+}, H = (t, e, i) => e.has(t) || F("Cannot " + i), l = (t, e, i) => (H(t, e, "read from private field"), i ? i.call(t) : e.get(t)), g = (t, e, i) => e.has(t) ? F("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), a = (t, e, i) => (H(t, e, "access private method"), i), s, I, M, P, x, D, W, C, L, B, U, K, Y, q, G, Q, X, j, J, Z, d, b, tt, et, it, st, ot, nt, w, O, at, rt;
 const A = "Name", lt = "Type", ut = "Kind", pt = "TabGroup", ct = "DataType", V = "Items", $ = "LastValue", $t = [V, $], Rt = ["Document", "Element", "Media", "Member"], Ft = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i, Ht = "var(--name-min-width)", mt = "var(--type-width)", ht = "var(--kind-width)", dt = "var(--tab-group-width)", _t = "var(--data-type-width)", yt = "var(--items-width)", Ct = "var(--date-width)", Wt = "icon-document", Lt = 50, E = "kind", N = "type", k = "editor", z = "hasValues", S = "customEditor", R = "show", v = "true", c = "false";
 let m = class extends Mt {
   constructor() {
@@ -221,8 +221,8 @@ L = function() {
       send: (o) => St({ body: { ids: o } }),
       readResult: (o) => ({
         id: o.id,
-        name: this.nameOf(o.id, a(this, s, J).call(this, o)),
-        reason: o.status === "Removed" ? void 0 : a(this, s, X).call(this, o)
+        name: this.nameOf(o.id, a(this, s, X).call(this, o)),
+        reason: o.status === "Removed" ? void 0 : a(this, s, j).call(this, o)
       }),
       doneHeadline: this.localize.term("umbracoCommunityCleanup_removedHeadline"),
       doneMessage: (o) => this.countTerm("umbracoCommunityCleanup_propertiesRemovedMessage", o),
@@ -329,11 +329,11 @@ Q = function(t) {
     i.push(...xt(n, Lt));
   return i;
 };
-J = function(t) {
+X = function(t) {
   if (!(!t.alias || !t.typeName))
     return `${f(t.typeName)}: ${t.alias}`;
 };
-X = function(t) {
+j = function(t) {
   switch (t.status) {
     case "NotFound":
       return this.localize.term("umbracoCommunityCleanup_statusNotFound");
@@ -347,7 +347,7 @@ X = function(t) {
       return this.failedText(t.message);
   }
 };
-j = function() {
+J = function() {
   return this._hasValues === c ? [] : [
     {
       name: this.localize.term("umbracoCommunityCleanup_propertiesColumnSavedValues"),
@@ -366,7 +366,7 @@ j = function() {
 Z = function() {
   return [
     { name: this.localize.term("umbracoCommunityCleanup_columnName"), alias: A, allowSorting: !0 },
-    ...l(this, s, j),
+    ...l(this, s, J),
     {
       name: this.localize.term("umbracoCommunityCleanup_columnType"),
       alias: lt,
@@ -513,9 +513,9 @@ _([
 m = _([
   bt("umbraco-community-cleanup-unused-properties-workspace")
 ], m);
-const Jt = m;
+const Xt = m;
 export {
   m as UnusedPropertiesWorkspaceElement,
-  Jt as default
+  Xt as default
 };
-//# sourceMappingURL=unused-properties-workspace.element-B3zy0MdP.js.map
+//# sourceMappingURL=unused-properties-workspace.element-CBakJ57w.js.map

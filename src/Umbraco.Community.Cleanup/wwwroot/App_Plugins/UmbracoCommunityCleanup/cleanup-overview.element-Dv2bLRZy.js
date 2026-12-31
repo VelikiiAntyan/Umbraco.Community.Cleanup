@@ -1,60 +1,22 @@
-import { css as E, property as x, customElement as U, nothing as m, html as r, state as _, repeat as ce } from "@umbraco-cms/backoffice/external/lit";
-import { UmbExtensionsManifestInitializer as pe } from "@umbraco-cms/backoffice/extension-api";
-import { umbExtensionsRegistry as de } from "@umbraco-cms/backoffice/extension-registry";
-import { UmbLitElement as k } from "@umbraco-cms/backoffice/lit-element";
-import { tryExecute as F } from "@umbraco-cms/backoffice/resources";
-import { UmbTextStyles as B } from "@umbraco-cms/backoffice/style";
-import { d as ve, p as he, a as be, b as ye, m as _e, g as Ce, c as fe, e as ge, f as we, h as Te, i as xe, s as D, y as $e, j as ze, k as Se, l as Pe, n as Ee } from "./tab-icon.element-BpcrKapV.js";
-import { U as Ue, b as ke, c as Ae, d as Ie, e as Ne, D as De, f as Oe, g as Fe, C as Be, N as Me, a as Le } from "./bundle.manifests-DcGVv2Mq.js";
-import { formatBytes as We } from "@umbraco-cms/backoffice/utils";
-const f = { skip: 0, take: De }, M = {
-  [Ne]: {
-    icon: _e,
-    loadTotal: () => Se({
-      query: {
-        ...f,
-        addedTo: D(Pe(Fe)),
-        hideUsedOnlyByTrashedItems: !0
-      }
-    }),
-    loadAnalysis: () => ze(),
-    changeUnitTerm: "umbracoCommunityCleanup_mediaFileUnit"
-  },
-  [Ie]: {
-    icon: ye,
-    loadTotal: () => xe({
-      query: {
-        ...f,
-        lastEditedTo: D($e(Oe)),
-        hidePagesWithPublishedPagesBelow: !0
-      }
-    }),
-    loadAnalysis: () => Te(),
-    changeUnitTerm: "umbracoCommunityCleanup_pagesUnit"
-  },
-  [Ae]: {
-    icon: be,
-    loadTotal: () => we({ query: f })
-  },
-  [ke]: {
-    icon: he,
-    loadTotal: () => ge({ query: { ...f, hasValues: !1, hideCustomEditor: !0 } }),
-    loadAnalysis: () => fe(),
-    changeUnitTerm: "umbracoCommunityCleanup_propertiesUnit"
-  },
-  [Ue]: {
-    icon: ve,
-    loadTotal: () => Ce({ query: f })
-  }
-};
-var Re = Object.defineProperty, Ye = Object.getOwnPropertyDescriptor, L = (e) => {
+import { css as P, property as x, customElement as k, nothing as m, html as r, state as C, repeat as le } from "@umbraco-cms/backoffice/external/lit";
+import { UmbExtensionsManifestInitializer as me } from "@umbraco-cms/backoffice/extension-api";
+import { umbExtensionsRegistry as ce } from "@umbraco-cms/backoffice/extension-registry";
+import { UmbLitElement as E } from "@umbraco-cms/backoffice/lit-element";
+import { tryExecute as B } from "@umbraco-cms/backoffice/resources";
+import { UmbTextStyles as D } from "@umbraco-cms/backoffice/style";
+import { g as pe } from "./tab-icon.element-CybjBUot.js";
+import { C as de, N as ve, a as he } from "./bundle.manifests-6wgfvcQs.js";
+import { O as I } from "./overview-tabs-Dmlz2FqH.js";
+import { formatBytes as be } from "@umbraco-cms/backoffice/utils";
+import "./analysis-status.element-DYpcIWl2.js";
+var fe = Object.defineProperty, Ce = Object.getOwnPropertyDescriptor, A = (e) => {
   throw TypeError(e);
-}, A = (e, t, a, i) => {
-  for (var o = i > 1 ? void 0 : i ? Ye(t, a) : t, c = e.length - 1, p; c >= 0; c--)
+}, U = (e, t, a, i) => {
+  for (var o = i > 1 ? void 0 : i ? Ce(t, a) : t, c = e.length - 1, p; c >= 0; c--)
     (p = e[c]) && (o = (i ? p(t, a, o) : p(o)) || o);
-  return i && o && Re(t, a, o), o;
-}, Ve = (e, t, a) => t.has(e) || L("Cannot " + a), Ge = (e, t, a) => t.has(e) ? L("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, a), l = (e, t, a) => (Ve(e, t, "access private method"), a), u, S, w, W, R, Y, V, G, q, K, H;
-const qe = [
+  return i && o && fe(t, a, o), o;
+}, ye = (e, t, a) => t.has(e) || A("Cannot " + a), _e = (e, t, a) => t.has(e) ? A("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, a), l = (e, t, a) => (ye(e, t, "access private method"), a), u, z, g, M, W, L, R, V, K, G, q;
+const ge = [
   {
     name: "ExtraSources",
     values: [
@@ -112,104 +74,104 @@ const qe = [
     ],
     textTerms: ["umbracoCommunityCleanup_overviewDisableDelete"]
   }
-], Ke = `"UmbracoCommunityCleanup": {
+], we = `"UmbracoCommunityCleanup": {
   "UnusedMedia": { "ExtraSources": [] },
   "UnpublishedPages": { "SkipDocumentTypes": [], "KeepPagesWithValueIn": [], "ExtraSources": [] },
   "CodeScan": { "Assemblies": [] },
   "UnusedProperties": { "SkipTabs": [], "SkipTypes": [], "SkipProperties": [] }
 }`;
-function He(e) {
+function xe(e) {
   if (!e)
     return 0;
   const t = e.settings.filter((i) => i.hasWrongForm).length, a = e.settings.flatMap((i) => i.values).filter((i) => i.problem).length;
   return e.unknownNames.length + t + a;
 }
-let T = class extends k {
+let w = class extends E {
   constructor() {
-    super(...arguments), Ge(this, u), this.failed = !1;
+    super(...arguments), _e(this, u), this.failed = !1;
   }
   render() {
     return r`
       <p>${this.localize.term("umbracoCommunityCleanup_overviewSettingsIntro")}</p>
-      <umb-code-block language="JSON" copy>${Ke}</umb-code-block>
-      ${this.failed ? l(this, u, w).call(this, this.localize.term("umbracoCommunityCleanup_overviewSettingsFailed")) : m}
-      ${l(this, u, H).call(this)}
-      <dl>${qe.map((e) => l(this, u, K).call(this, e))}</dl>
+      <umb-code-block language="JSON" copy>${we}</umb-code-block>
+      ${this.failed ? l(this, u, g).call(this, this.localize.term("umbracoCommunityCleanup_overviewSettingsFailed")) : m}
+      ${l(this, u, q).call(this)}
+      <dl>${ge.map((e) => l(this, u, G).call(this, e))}</dl>
     `;
   }
 };
 u = /* @__PURE__ */ new WeakSet();
-S = function(e) {
+z = function(e) {
   return e.map((t) => r`<p>${this.localize.term(t)}</p>`);
 };
-w = function(e) {
+g = function(e) {
   return r`<p class="notice">${e}</p>`;
 };
-W = function() {
+M = function() {
   return r`<p class="note">${this.localize.term("umbracoCommunityCleanup_overviewNotSet")}</p>`;
 };
-R = function(e) {
+W = function(e) {
   const t = e.values.filter((a) => a.problem);
   return r`
-      ${e.hasWrongForm ? l(this, u, w).call(this, this.localize.term("umbracoCommunityCleanup_overviewWrongForm")) : m}
+      ${e.hasWrongForm ? l(this, u, g).call(this, this.localize.term("umbracoCommunityCleanup_overviewWrongForm")) : m}
       ${t.map(
-    (a) => l(this, u, w).call(this, this.localize.term(`umbracoCommunityCleanup_overviewProblem${a.problem}`, a.text))
+    (a) => l(this, u, g).call(this, this.localize.term(`umbracoCommunityCleanup_overviewProblem${a.problem}`, a.text))
   )}
     `;
 };
-Y = function(e) {
-  return e.values.length === 0 && !e.hasWrongForm ? l(this, u, W).call(this) : r`
+L = function(e) {
+  return e.values.length === 0 && !e.hasWrongForm ? l(this, u, M).call(this) : r`
       ${e.values.length > 0 ? r`
             <ul>
               ${e.values.map((a) => r`<li><code class=${a.problem ? "wrong" : ""}>${a.text}</code></li>`)}
             </ul>
           ` : m}
-      ${l(this, u, R).call(this, e)}
+      ${l(this, u, W).call(this, e)}
     `;
 };
-V = function(e) {
+R = function(e) {
   const t = this.settings?.settings.find((i) => i.name === e.name);
   if (!t)
     return m;
   const a = e.labelTerm ? this.localize.term(e.labelTerm) : e.label;
   return r`
-      <div class="value">${a ? r`<p class="note">${a}</p>` : m} ${l(this, u, Y).call(this, t)}</div>
+      <div class="value">${a ? r`<p class="note">${a}</p>` : m} ${l(this, u, L).call(this, t)}</div>
     `;
 };
-G = function() {
+V = function() {
   const e = this.settings?.disableDeleteWhenReferenced ? "umbracoCommunityCleanup_overviewOn" : "umbracoCommunityCleanup_overviewOff";
   return r`<ul><li><code>${this.localize.term(e)}</code></li></ul>`;
 };
-q = function(e) {
+K = function(e) {
   return this.settings ? r`
       <dd class="current">
         <p class="title">${this.localize.term("umbracoCommunityCleanup_overviewCurrentValue")}</p>
-        ${e.values.length > 0 ? e.values.map((t) => l(this, u, V).call(this, t)) : l(this, u, G).call(this)}
+        ${e.values.length > 0 ? e.values.map((t) => l(this, u, R).call(this, t)) : l(this, u, V).call(this)}
       </dd>
     ` : m;
 };
-K = function(e) {
+G = function(e) {
   const t = e.noteTerms.map((o) => this.localize.term(o)).join(", "), [a, ...i] = e.textTerms;
   return r`
       <div class="setting">
         <dt><code>${e.name}</code> <span class="note">${t}</span></dt>
         <dd class="text">
-          ${l(this, u, S).call(this, [a])}
+          ${l(this, u, z).call(this, [a])}
           ${e.example ? r`<p><code>${e.example}</code></p>` : m}
-          ${l(this, u, S).call(this, i)}
+          ${l(this, u, z).call(this, i)}
         </dd>
-        ${l(this, u, q).call(this, e)}
+        ${l(this, u, K).call(this, e)}
       </div>
     `;
 };
-H = function() {
+q = function() {
   return (this.settings?.unknownNames ?? []).map(
-    (t) => l(this, u, w).call(this, this.localize.term("umbracoCommunityCleanup_overviewUnknownName", t))
+    (t) => l(this, u, g).call(this, this.localize.term("umbracoCommunityCleanup_overviewUnknownName", t))
   );
 };
-T.styles = [
-  B,
-  E`
+w.styles = [
+  D,
+  P`
       :host {
         display: block;
         container-type: inline-size;
@@ -322,76 +284,76 @@ T.styles = [
       }
     `
 ];
-A([
+U([
   x({ attribute: !1 })
-], T.prototype, "settings", 2);
-A([
+], w.prototype, "settings", 2);
+U([
   x({ type: Boolean })
-], T.prototype, "failed", 2);
-T = A([
-  U("umbraco-community-cleanup-overview-settings")
-], T);
-var Je = Object.defineProperty, Ze = Object.getOwnPropertyDescriptor, J = (e) => {
+], w.prototype, "failed", 2);
+w = U([
+  k("umbraco-community-cleanup-overview-settings")
+], w);
+var Te = Object.defineProperty, $e = Object.getOwnPropertyDescriptor, J = (e) => {
   throw TypeError(e);
-}, C = (e, t, a, i) => {
-  for (var o = i > 1 ? void 0 : i ? Ze(t, a) : t, c = e.length - 1, p; c >= 0; c--)
+}, y = (e, t, a, i) => {
+  for (var o = i > 1 ? void 0 : i ? $e(t, a) : t, c = e.length - 1, p; c >= 0; c--)
     (p = e[c]) && (o = (i ? p(t, a, o) : p(o)) || o);
-  return i && o && Je(t, a, o), o;
-}, I = (e, t, a) => t.has(e) || J("Cannot " + a), P = (e, t, a) => (I(e, t, "read from private field"), a ? a.call(e) : t.get(e)), O = (e, t, a) => t.has(e) ? J("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, a), Qe = (e, t, a, i) => (I(e, t, "write to private field"), t.set(e, a), a), b = (e, t, a) => (I(e, t, "access private method"), a), Xe = (e, t, a, i) => ({
+  return i && o && Te(t, a, o), o;
+}, N = (e, t, a) => t.has(e) || J("Cannot " + a), S = (e, t, a) => (N(e, t, "read from private field"), a ? a.call(e) : t.get(e)), F = (e, t, a) => t.has(e) ? J("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, a), ze = (e, t, a, i) => (N(e, t, "write to private field"), t.set(e, a), a), b = (e, t, a) => (N(e, t, "access private method"), a), Se = (e, t, a, i) => ({
   set _(o) {
-    Qe(e, t, o);
+    ze(e, t, o);
   },
   get _() {
-    return P(e, t, i);
+    return S(e, t, i);
   }
-}), g, d, N, Z, Q, X, j, ee;
-let v = class extends k {
+}), _, d, O, Y, H, Q, X, Z;
+let v = class extends E {
   constructor() {
-    super(...arguments), O(this, d), this.label = "", this.href = "", this._loadFailed = !1, O(this, g, 0);
+    super(...arguments), F(this, d), this.label = "", this.href = "", this._loadFailed = !1, F(this, _, 0);
   }
   connectedCallback() {
-    super.connectedCallback(), b(this, d, N).call(this);
+    super.connectedCallback(), b(this, d, O).call(this);
   }
   render() {
     return r`
       <a href=${this.href}>
         <umbraco-community-cleanup-tab-icon .icon=${this.tab.icon}></umbraco-community-cleanup-tab-icon>
-        ${b(this, d, Q).call(this)}
+        ${b(this, d, H).call(this)}
         <strong>${this.label}</strong>
+        ${b(this, d, Q).call(this)}
         ${b(this, d, X).call(this)}
-        ${b(this, d, j).call(this)}
-        ${b(this, d, ee).call(this)}
+        ${b(this, d, Z).call(this)}
       </a>
     `;
   }
 };
-g = /* @__PURE__ */ new WeakMap();
+_ = /* @__PURE__ */ new WeakMap();
 d = /* @__PURE__ */ new WeakSet();
-N = async function() {
-  Xe(this, g)._++;
-  const e = P(this, g);
+O = async function() {
+  Se(this, _)._++;
+  const e = S(this, _);
   this._total = void 0, this._loadFailed = !1;
-  const { data: t } = await F(this, this.tab.loadTotal(), { disableNotifications: !0 });
-  e === P(this, g) && (this._total = t, this._loadFailed = !t);
+  const { data: t } = await B(this, this.tab.loadTotal(), { disableNotifications: !0 });
+  e === S(this, _) && (this._total = t, this._loadFailed = !t);
 };
-Z = function(e) {
-  this._status = e.detail.status, e.detail.hasFinished && b(this, d, N).call(this);
+Y = function(e) {
+  this._status = e.detail.status, e.detail.hasFinished && b(this, d, O).call(this);
 };
-Q = function() {
+H = function() {
   if (this._status !== void 0 && !this._status.lastAnalysisFinished || this._loadFailed)
     return r`<span class="number none" aria-hidden="true">–</span>`;
   const t = this.tab.loadAnalysis !== void 0 && !this._status;
   return !this._total || t ? r`<span class="number" aria-hidden="true"><span class="placeholder"></span></span>` : r`<span class="number">${this.localize.number(this._total.total)}</span>`;
 };
-X = function() {
+Q = function() {
   if (this._loadFailed)
     return r`<span>${this.localize.term("umbracoCommunityCleanup_overviewNumberFailed")}</span>`;
   if (!this._total?.totalFileSize)
     return m;
-  const e = We(this._total.totalFileSize, { culture: this.localize.lang() });
+  const e = be(this._total.totalFileSize, { culture: this.localize.lang() });
   return r`<span>${this.localize.term("umbracoCommunityCleanup_overviewCanBeFreed", e)}</span>`;
 };
-j = function() {
+X = function() {
   return r`
       <umbraco-community-cleanup-change
         short
@@ -400,16 +362,16 @@ j = function() {
         .unitTerm=${this.tab.changeUnitTerm ?? ""}></umbraco-community-cleanup-change>
     `;
 };
-ee = function() {
+Z = function() {
   return this._loadFailed && this.tab.loadAnalysis === void 0 ? m : r`
       <umbraco-community-cleanup-analysis-status
         display="line"
         .load=${this.tab.loadAnalysis}
-        @analysis-change=${b(this, d, Z)}></umbraco-community-cleanup-analysis-status>
+        @analysis-change=${b(this, d, Y)}></umbraco-community-cleanup-analysis-status>
     `;
 };
 v.styles = [
-  E`
+  P`
       :host {
         display: block;
       }
@@ -515,35 +477,35 @@ v.styles = [
       }
     `
 ];
-C([
+y([
   x({ attribute: !1 })
 ], v.prototype, "tab", 2);
-C([
+y([
   x()
 ], v.prototype, "label", 2);
-C([
+y([
   x()
 ], v.prototype, "href", 2);
-C([
-  _()
+y([
+  C()
 ], v.prototype, "_total", 2);
-C([
-  _()
+y([
+  C()
 ], v.prototype, "_loadFailed", 2);
-C([
-  _()
+y([
+  C()
 ], v.prototype, "_status", 2);
-v = C([
-  U("umbraco-community-cleanup-overview-card")
+v = y([
+  k("umbraco-community-cleanup-overview-card")
 ], v);
-var je = Object.defineProperty, et = Object.getOwnPropertyDescriptor, te = (e) => {
+var Pe = Object.defineProperty, ke = Object.getOwnPropertyDescriptor, j = (e) => {
   throw TypeError(e);
-}, $ = (e, t, a, i) => {
-  for (var o = i > 1 ? void 0 : i ? et(t, a) : t, c = e.length - 1, p; c >= 0; c--)
+}, T = (e, t, a, i) => {
+  for (var o = i > 1 ? void 0 : i ? ke(t, a) : t, c = e.length - 1, p; c >= 0; c--)
     (p = e[c]) && (o = (i ? p(t, a, o) : p(o)) || o);
-  return i && o && je(t, a, o), o;
-}, tt = (e, t, a) => t.has(e) || te("Cannot " + a), at = (e, t, a) => t.has(e) ? te("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, a), s = (e, t, a) => (tt(e, t, "access private method"), a), n, ae, ie, z, y, re, oe, ne, se, ue, le, me;
-const it = [
+  return i && o && Pe(t, a, o), o;
+}, Ee = (e, t, a) => t.has(e) || j("Cannot " + a), Ue = (e, t, a) => t.has(e) ? j("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, a), s = (e, t, a) => (Ee(e, t, "access private method"), a), n, ee, te, $, f, ae, ie, re, oe, ne, se, ue;
+const Ne = [
   {
     titleTerm: "umbracoCommunityCleanup_unusedMedia",
     sectionTerm: "sections_media",
@@ -604,45 +566,45 @@ const it = [
     carefulTerms: ["umbracoCommunityCleanup_overviewDataTypesCareful"]
   }
 ];
-let h = class extends k {
+let h = class extends E {
   constructor() {
-    super(), at(this, n), this._menuItems = [], this._openBoxes = ["umbracoCommunityCleanup_section"], this._settingsFailed = !1, new pe(
+    super(), Ue(this, n), this._menuItems = [], this._openBoxes = ["umbracoCommunityCleanup_section"], this._settingsFailed = !1, new me(
       this,
-      de,
+      ce,
       "menuItem",
-      (e) => e.meta.menus.includes(Be) && M[e.meta.entityType ?? ""] !== void 0,
+      (e) => e.meta.menus.includes(de) && I[e.meta.entityType ?? ""] !== void 0,
       (e) => this._menuItems = e.map((t) => t.manifest)
     );
   }
   connectedCallback() {
-    super.connectedCallback(), s(this, n, ae).call(this);
+    super.connectedCallback(), s(this, n, ee).call(this);
   }
   render() {
     return r`
       <div class="layout">
-        ${s(this, n, ne).call(this)} ${s(this, n, z).call(this, "umbracoCommunityCleanup_section", s(this, n, se).call(this))}
-        ${s(this, n, z).call(this, "umbracoCommunityCleanup_overviewTabs", s(this, n, ue).call(this))}
-        ${s(this, n, z).call(this, "umbracoCommunityCleanup_overviewSettings", s(this, n, le).call(this), s(this, n, me).call(this))}
+        ${s(this, n, re).call(this)} ${s(this, n, $).call(this, "umbracoCommunityCleanup_section", s(this, n, oe).call(this))}
+        ${s(this, n, $).call(this, "umbracoCommunityCleanup_overviewTabs", s(this, n, ne).call(this))}
+        ${s(this, n, $).call(this, "umbracoCommunityCleanup_overviewSettings", s(this, n, se).call(this), s(this, n, ue).call(this))}
       </div>
-      <a class="report" href=${Me} target="_blank" rel="noopener noreferrer">
+      <a class="report" href=${ve} target="_blank" rel="noopener noreferrer">
         ${this.localize.term("umbracoCommunityCleanup_overviewReport")}
       </a>
     `;
   }
 };
 n = /* @__PURE__ */ new WeakSet();
-ae = async function() {
-  const { data: e } = await F(this, Ee(), { disableNotifications: !0 });
+ee = async function() {
+  const { data: e } = await B(this, pe(), { disableNotifications: !0 });
   this._settings = e, this._settingsFailed = !e;
 };
-ie = function(e, t) {
+te = function(e, t) {
   const a = e.target, i = this._openBoxes.filter((o) => o !== t);
   this._openBoxes = a.open ? [...i, t] : i;
 };
-z = function(e, t, a = m) {
+$ = function(e, t, a = m) {
   const i = this._openBoxes.includes(e);
   return r`
-      <details ?open=${i} @toggle=${(o) => s(this, n, ie).call(this, o, e)}>
+      <details ?open=${i} @toggle=${(o) => s(this, n, te).call(this, o, e)}>
         <summary>
           <uui-symbol-expand ?open=${i}></uui-symbol-expand>
           <h5>${this.localize.term(e)}</h5>
@@ -652,10 +614,10 @@ z = function(e, t, a = m) {
       </details>
     `;
 };
-y = function(e) {
+f = function(e) {
   return e.map((t) => r`<p>${this.localize.term(t)}</p>`);
 };
-re = function(e) {
+ae = function(e) {
   const t = this.localize.term(e.sectionTerm), a = this.localize.term(e.buttonNameTerm);
   return r`
       <section>
@@ -666,80 +628,80 @@ re = function(e) {
         <dl class="tab">
           <div>
             <dt>${this.localize.term("umbracoCommunityCleanup_overviewLists")}</dt>
-            <dd>${s(this, n, y).call(this, e.listsTerms)}</dd>
+            <dd>${s(this, n, f).call(this, e.listsTerms)}</dd>
           </div>
           <div>
             <dt>${this.localize.term("umbracoCommunityCleanup_overviewButton", a)}</dt>
-            <dd>${s(this, n, y).call(this, e.buttonTerms)}</dd>
+            <dd>${s(this, n, f).call(this, e.buttonTerms)}</dd>
           </div>
           <div class="careful">
             <dt>${this.localize.term("umbracoCommunityCleanup_overviewCareful")}</dt>
-            <dd>${s(this, n, y).call(this, e.carefulTerms)}</dd>
+            <dd>${s(this, n, f).call(this, e.carefulTerms)}</dd>
           </div>
         </dl>
       </section>
     `;
 };
-oe = function(e) {
-  const { label: t, entityType: a } = e.meta, i = M[a ?? ""];
+ie = function(e) {
+  const { label: t, entityType: a } = e.meta, i = I[a ?? ""];
   return r`
       <umbraco-community-cleanup-overview-card
         .tab=${i}
         .label=${this.localize.string(t)}
-        .href=${`section/${Le}/workspace/${a}`}></umbraco-community-cleanup-overview-card>
+        .href=${`section/${he}/workspace/${a}`}></umbraco-community-cleanup-overview-card>
     `;
 };
-ne = function() {
+re = function() {
   return this._menuItems.length === 0 ? m : r`
       <div class="cards">
-        ${ce(
+        ${le(
     this._menuItems,
     (e) => e.alias,
-    (e) => s(this, n, oe).call(this, e)
+    (e) => s(this, n, ie).call(this, e)
   )}
       </div>
     `;
 };
-se = function() {
+oe = function() {
   return r`
       <p>${this.localize.term("umbracoCommunityCleanup_overviewIntro")}</p>
       <dl class="intro">
         <div class="careful">
           <dt>${this.localize.term("umbracoCommunityCleanup_overviewBefore")}</dt>
           <dd>
-            ${s(this, n, y).call(this, ["umbracoCommunityCleanup_overviewBefore1", "umbracoCommunityCleanup_overviewBefore2"])}
+            ${s(this, n, f).call(this, ["umbracoCommunityCleanup_overviewBefore1", "umbracoCommunityCleanup_overviewBefore2"])}
           </dd>
         </div>
         <div>
           <dt>${this.localize.term("umbracoCommunityCleanup_overviewAccess")}</dt>
-          <dd>${s(this, n, y).call(this, ["umbracoCommunityCleanup_overviewAccess1"])}</dd>
+          <dd>${s(this, n, f).call(this, ["umbracoCommunityCleanup_overviewAccess1"])}</dd>
         </div>
       </dl>
     `;
 };
-ue = function() {
+ne = function() {
   return r`
-      ${it.map((e) => s(this, n, re).call(this, e))}
-      ${s(this, n, y).call(this, ["umbracoCommunityCleanup_overviewAllTabs1", "umbracoCommunityCleanup_overviewAllTabs2"])}
+      ${Ne.map((e) => s(this, n, ae).call(this, e))}
+      ${s(this, n, f).call(this, ["umbracoCommunityCleanup_overviewAllTabs1", "umbracoCommunityCleanup_overviewAllTabs2"])}
     `;
 };
-le = function() {
+se = function() {
   return r`
       <umbraco-community-cleanup-overview-settings
         .settings=${this._settings}
         ?failed=${this._settingsFailed}></umbraco-community-cleanup-overview-settings>
     `;
 };
-me = function() {
-  const e = He(this._settings);
+ue = function() {
+  const e = xe(this._settings);
   if (e === 0)
     return m;
   const t = this.localize.term("umbracoCommunityCleanup_overviewMistakes", e, this.localize.number(e));
   return r`<uui-tag color="warning">${t}</uui-tag>`;
 };
 h.styles = [
-  B,
-  E`
+  D,
+  P`
       :host {
         display: block;
         padding: var(--uui-size-layout-1);
@@ -969,24 +931,24 @@ h.styles = [
       }
     `
 ];
-$([
-  _()
+T([
+  C()
 ], h.prototype, "_menuItems", 2);
-$([
-  _()
+T([
+  C()
 ], h.prototype, "_openBoxes", 2);
-$([
-  _()
+T([
+  C()
 ], h.prototype, "_settings", 2);
-$([
-  _()
+T([
+  C()
 ], h.prototype, "_settingsFailed", 2);
-h = $([
-  U("umbraco-community-cleanup-overview")
+h = T([
+  k("umbraco-community-cleanup-overview")
 ], h);
-const dt = h;
+const Ke = h;
 export {
   h as UmbracoCommunityCleanupOverviewElement,
-  dt as default
+  Ke as default
 };
-//# sourceMappingURL=cleanup-overview.element-DxvX9j-i.js.map
+//# sourceMappingURL=cleanup-overview.element-Dv2bLRZy.js.map

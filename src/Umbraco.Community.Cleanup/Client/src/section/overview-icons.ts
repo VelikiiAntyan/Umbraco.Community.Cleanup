@@ -2,6 +2,14 @@ import { svg } from "@umbraco-cms/backoffice/external/lit";
 
 // Classes: "paper" is the white part, "faded" the dashed part that nothing uses, "solid" is filled with the line colour, "tile" with the pink of the tile
 
+/** Four cards, the last one is empty */
+export const overviewIcon = svg`
+  <rect class="paper" x="3.5" y="3.5" width="11" height="11" rx="3" />
+  <rect class="paper" x="17.5" y="3.5" width="11" height="11" rx="3" />
+  <rect class="paper" x="3.5" y="17.5" width="11" height="11" rx="3" />
+  <rect class="faded" x="17.5" y="17.5" width="11" height="11" rx="3" />
+`;
+
 /** A text field and a switch */
 export const dataTypesIcon = svg`
   <rect class="paper" x="3" y="5" width="26" height="10" rx="3" />

@@ -9,7 +9,6 @@ export const manifests: Array<UmbExtensionManifest> = [
     weight: 300,
     meta: {
       label: "#umbracoCommunityCleanup_unusedDictionaryItems",
-      icon: "icon-book-alt",
       entityType: UNUSED_DICTIONARY_ITEMS_ENTITY_TYPE,
       menus: [CLEANUP_MENU_ALIAS],
     },

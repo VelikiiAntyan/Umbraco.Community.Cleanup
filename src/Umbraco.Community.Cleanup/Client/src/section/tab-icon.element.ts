@@ -2,7 +2,7 @@ import { css, customElement, html, property } from "@umbraco-cms/backoffice/exte
 import type { TemplateResult } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 
-/** The icon of a tab on its pink tile, on the overview card and in the title of the tab. */
+/** The icon of a tab on its pink tile, in the menu, on the overview card and in the title of the tab. */
 @customElement("umbraco-community-cleanup-tab-icon")
 export class UmbracoCommunityCleanupTabIconElement extends UmbLitElement {
   /** What goes into an <svg> of 32 x 32 */
@@ -26,11 +26,13 @@ export class UmbracoCommunityCleanupTabIconElement extends UmbLitElement {
         border-radius: 25%;
         background-color: var(--tile-color);
         color: #1b264f;
+        /* With a dark contrast theme of Windows the lines would be white on the white paper */
+        forced-color-adjust: none;
       }
 
       svg {
-        width: calc(100% * 32 / 52);
-        height: calc(100% * 32 / 52);
+        width: var(--drawing-size, calc(100% * 32 / 52));
+        height: var(--drawing-size, calc(100% * 32 / 52));
         fill: none;
         stroke: currentColor;
         stroke-width: 1.7;

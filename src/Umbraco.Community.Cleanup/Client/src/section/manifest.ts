@@ -36,7 +36,6 @@ export const manifests: Array<UmbExtensionManifest> = [
     weight: 600,
     meta: {
       label: "#umbracoCommunityCleanup_overview",
-      icon: "icon-layout-grid",
       menus: [CLEANUP_MENU_ALIAS],
     },
   },

@@ -1,8 +1,8 @@
 import { css as J, property as B, customElement as ee, nothing as O, html as _, state as C, query as me } from "@umbraco-cms/backoffice/external/lit";
 import { formatBytes as he } from "@umbraco-cms/backoffice/utils";
-import { l as Re, o as Ne, k as Pe, w as le, r as de, m as Se, j as ke, q as Le, t as We, u as He, v as qe, x as Ye, s as Ge, z as Ke } from "./tab-icon.element-BpcrKapV.js";
-import { C as Xe, s as Ze, p as je, i as Qe, c as Ve, n as Je } from "./list-workspace-base-WwKNNHsT.js";
-import { g as pe } from "./bundle.manifests-DcGVv2Mq.js";
+import { n as Re, q as Ne, l as Pe, w as le, r as de, m as Se, k as ke, t as Le, u as We, v as He, x as qe, z as Ye, s as Ge, A as Ke } from "./tab-icon.element-CybjBUot.js";
+import { C as Xe, s as Ze, p as Qe, i as Ve, c as je, n as Je } from "./list-workspace-base-DQt9tEfL.js";
+import { g as pe } from "./bundle.manifests-6wgfvcQs.js";
 import { UmbLitElement as _e } from "@umbraco-cms/backoffice/lit-element";
 import { UMB_EDIT_MEDIA_WORKSPACE_PATH_PATTERN as et } from "@umbraco-cms/backoffice/media";
 var tt = Object.defineProperty, it = Object.getOwnPropertyDescriptor, E = (e, t, i, s) => {
@@ -311,14 +311,14 @@ var rt = Object.defineProperty, lt = Object.getOwnPropertyDescriptor, Te = (e) =
   for (var a = s > 1 ? void 0 : s ? lt(t, i) : t, r = e.length - 1, l; r >= 0; r--)
     (l = e[r]) && (a = (s ? l(t, i, a) : l(a)) || a);
   return s && a && rt(t, i, a), a;
-}, Ie = (e, t, i) => t.has(e) || Te("Cannot " + i), c = (e, t, i) => (Ie(e, t, "read from private field"), i ? i.call(e) : t.get(e)), M = (e, t, i) => t.has(e) ? Te("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), u = (e, t, i) => (Ie(e, t, "access private method"), i), T, K, X, Z, n, j, Q, Oe, Ue, Be, Me, se, oe, ze, z, xe;
-const $e = "Preview", V = "Name", Fe = "FileType", Ae = "FileSize", Ee = "DateAdded", De = "AddedBy", dt = "icon-picture", ut = 5, ct = -1, S = "folder", k = "fileType", L = "addedFrom", W = "addedTo", H = "addedBy", q = "showUsedOnlyInRecycleBin";
+}, Ie = (e, t, i) => t.has(e) || Te("Cannot " + i), c = (e, t, i) => (Ie(e, t, "read from private field"), i ? i.call(e) : t.get(e)), M = (e, t, i) => t.has(e) ? Te("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i), u = (e, t, i) => (Ie(e, t, "access private method"), i), T, K, X, Z, n, Q, V, Oe, Ue, Be, Me, se, oe, ze, z, xe;
+const $e = "Preview", j = "Name", Fe = "FileType", Ae = "FileSize", Ee = "DateAdded", De = "AddedBy", dt = "icon-picture", ut = 5, ct = -1, S = "folder", k = "fileType", L = "addedFrom", W = "addedTo", H = "addedBy", q = "showUsedOnlyInRecycleBin";
 let f = class extends Xe {
   constructor() {
-    super(), M(this, n), this.section = "media", this._folderId = "", this._fileType = "", this._addedById = "", this._addedFrom = "", this._addedTo = "", this._hideUsedOnlyByTrashedItems = !0, M(this, T, Re(pe)), M(this, K, () => ke()), M(this, X, () => Le({ query: { timeZoneId: We() } })), M(this, Z, () => He()), this._orderBy = V;
+    super(), M(this, n), this.section = "media", this._folderId = "", this._fileType = "", this._addedById = "", this._addedFrom = "", this._addedTo = "", this._hideUsedOnlyByTrashedItems = !0, M(this, T, Re(pe)), M(this, K, () => ke()), M(this, X, () => Le({ query: { timeZoneId: We() } })), M(this, Z, () => He()), this._orderBy = j;
   }
   async loadFilterOptions() {
-    const e = await this.requestFilterOptions(Ne({ query: c(this, n, j) }));
+    const e = await this.requestFilterOptions(Ne({ query: c(this, n, Q) }));
     e && (this._options = e, this.onFilterOptionsLoaded());
   }
   reconcileFilters() {
@@ -327,7 +327,7 @@ let f = class extends Xe {
   }
   fetchPage(e, t) {
     const i = {
-      ...c(this, n, j),
+      ...c(this, n, Q),
       skip: e,
       take: t,
       orderBy: this._orderBy,
@@ -350,9 +350,9 @@ let f = class extends Xe {
       icon: e.icon || dt,
       data: [
         { columnAlias: $e, value: e },
-        { columnAlias: V, value: { media: e, reason: this.reasonOf(e.id) } },
+        { columnAlias: j, value: { media: e, reason: this.reasonOf(e.id) } },
         { columnAlias: Fe, value: e.fileType },
-        { columnAlias: Ae, value: u(this, n, Q).call(this, e.fileSize) },
+        { columnAlias: Ae, value: u(this, n, V).call(this, e.fileSize) },
         { columnAlias: Ee, value: this.renderDateAndUser(e.createDate) },
         { columnAlias: De, value: e.creatorName ? this.renderName(e.creatorName) : "" }
       ]
@@ -451,7 +451,7 @@ let f = class extends Xe {
       icon: Se,
       headline: this.localize.term("umbracoCommunityCleanup_unusedMedia"),
       description: this.localize.term("umbracoCommunityCleanup_unusedMediaDescription"),
-      unitText: (e, t) => this.localize.term("umbracoCommunityCleanup_mediaUnit", e, u(this, n, Q).call(this, Math.round(t))),
+      unitText: (e, t) => this.localize.term("umbracoCommunityCleanup_mediaUnit", e, u(this, n, V).call(this, Math.round(t))),
       analysis: {
         load: c(this, K),
         start: c(this, X),
@@ -480,7 +480,7 @@ K = /* @__PURE__ */ new WeakMap();
 X = /* @__PURE__ */ new WeakMap();
 Z = /* @__PURE__ */ new WeakMap();
 n = /* @__PURE__ */ new WeakSet();
-j = function() {
+Q = function() {
   return {
     folderId: this._folderId ? Number(this._folderId) : void 0,
     fileType: this._fileType || void 0,
@@ -490,7 +490,7 @@ j = function() {
     hideUsedOnlyByTrashedItems: this._hideUsedOnlyByTrashedItems
   };
 };
-Q = function(e) {
+V = function(e) {
   return e == null ? "" : he(e, { culture: this.localize.lang() });
 };
 Oe = function() {
@@ -561,7 +561,7 @@ Ue = function() {
     const ne = s.map((o) => o.id);
     await this.processItems({
       verb: "move",
-      parts: Ze(ne, je(ne.length, ut)),
+      parts: Ze(ne, Qe(ne.length, ut)),
       skipped: a,
       send: (o) => Ye({ body: { ids: o } }),
       readResult: (o) => ({
@@ -591,7 +591,7 @@ oe = function(e) {
 };
 ze = function(e) {
   const t = this.localize.term(`umbracoCommunityCleanup_useKind${e.kind}`), i = e.isTrashed ? `${t}, ${this.localize.term("umbracoCommunityCleanup_inRecycleBin")}` : t;
-  return `${Qe(e.name)} (${i})`;
+  return `${Ve(e.name)} (${i})`;
 };
 z = function(e, t) {
   switch (e) {
@@ -623,7 +623,7 @@ xe = function() {
     },
     {
       name: this.localize.term("umbracoCommunityCleanup_columnName"),
-      alias: V,
+      alias: j,
       elementName: "umbraco-community-cleanup-media-name-cell",
       allowSorting: !0
     },
@@ -655,7 +655,7 @@ xe = function() {
   ];
 };
 f.styles = [
-  Ve,
+  je,
   J`
       .table-scroll umbraco-community-cleanup-table {
         min-width: max(100%, 1140px);
@@ -697,4 +697,4 @@ export {
   f as UnusedMediaWorkspaceElement,
   bt as default
 };
-//# sourceMappingURL=unused-media-workspace.element--Za_Zhtt.js.map
+//# sourceMappingURL=unused-media-workspace.element-CkjjIkTn.js.map

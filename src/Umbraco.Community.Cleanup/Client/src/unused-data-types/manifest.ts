@@ -9,7 +9,6 @@ export const manifests: Array<UmbExtensionManifest> = [
     weight: 100,
     meta: {
       label: "#umbracoCommunityCleanup_unusedDataTypes",
-      icon: "icon-autofill",
       entityType: UNUSED_DATA_TYPES_ENTITY_TYPE,
       menus: [CLEANUP_MENU_ALIAS],
     },

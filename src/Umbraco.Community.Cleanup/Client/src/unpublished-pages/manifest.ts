@@ -9,7 +9,6 @@ export const manifests: Array<UmbExtensionManifest> = [
     weight: 400,
     meta: {
       label: "#umbracoCommunityCleanup_unpublishedPages",
-      icon: "icon-document-dashed-line",
       entityType: UNPUBLISHED_PAGES_ENTITY_TYPE,
       menus: [CLEANUP_MENU_ALIAS],
     },
