@@ -27,17 +27,15 @@ namespace Umbraco.Community.Cleanup.Actions
         public void LogResult(string tab, string action, int doneCount, int totalCount, IReadOnlyCollection<string>? names = null)
         {
             IUser? user = _backOfficeSecurityAccessor.BackOfficeSecurity?.CurrentUser;
-            int notDoneCount = totalCount - doneCount;
-
             bool hasNames = names != null && names.Count > 0;
             if (hasNames)
             {
                 _logger.LogInformation(
-                    "Cleanup, tab {tab}: {doneCount} items {action}, {notDoneCount} items not, by the user {userName} ({userKey}): {names}",
+                    "Cleanup, tab {tab}: {doneCount} of {totalCount} items {action} by the user {userName} ({userKey}): {names}",
                     tab,
                     doneCount,
+                    totalCount,
                     action,
-                    notDoneCount,
                     user?.Name,
                     user?.Key,
                     string.Join(", ", names!));
@@ -46,11 +44,11 @@ namespace Umbraco.Community.Cleanup.Actions
             }
 
             _logger.LogInformation(
-                "Cleanup, tab {tab}: {doneCount} items {action}, {notDoneCount} items not, by the user {userName} ({userKey})",
+                "Cleanup, tab {tab}: {doneCount} of {totalCount} items {action} by the user {userName} ({userKey})",
                 tab,
                 doneCount,
+                totalCount,
                 action,
-                notDoneCount,
                 user?.Name,
                 user?.Key);
         }

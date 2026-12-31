@@ -434,7 +434,7 @@ export class UnusedMediaWorkspaceElement extends CleanupListWorkspaceBase<Unused
       case "InUse":
         return this.localize.term("umbracoCommunityCleanup_mediaStatusInUse");
       case "MoveRefused":
-        return this.localize.term("umbracoCommunityCleanup_mediaStatusMoveRefused");
+        return this.localize.term("umbracoCommunityCleanup_moveBlocked");
       case "ReferencedByTrashedItem":
         return this.localize.term("umbracoCommunityCleanup_statusReferencedByTrashedItem");
       default:

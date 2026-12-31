@@ -2,8 +2,8 @@ import { html as p, nothing as T, css as ft, state as y, customElement as bt } f
 import { UMB_EDIT_DOCUMENT_TYPE_WORKSPACE_PATH_PATTERN as vt } from "@umbraco-cms/backoffice/document-type";
 import { UMB_EDIT_MEDIA_TYPE_WORKSPACE_PATH_PATTERN as gt } from "@umbraco-cms/backoffice/media-type";
 import { UMB_EDIT_MEMBER_TYPE_WORKSPACE_PATH_PATTERN as Tt } from "@umbraco-cms/backoffice/member-type";
-import { K as It, f as wt, p as At, e as Et, L as Nt, M as kt, N as zt, O as St } from "./tab-icon.element-5-e_qfy8.js";
-import { C as Mt, i as f, r as Pt, s as xt, c as Dt, n as Ut } from "./list-workspace-base-CTHnznBo.js";
+import { K as It, f as wt, p as At, e as Et, L as Nt, M as kt, N as zt, O as St } from "./tab-icon.element-DZBBi-Wr.js";
+import { C as Mt, i as f, r as Pt, s as xt, c as Dt, n as Ut } from "./list-workspace-base-DBgKMsPb.js";
 var Ot = Object.defineProperty, Vt = Object.getOwnPropertyDescriptor, F = (t) => {
   throw TypeError(t);
 }, _ = (t, e, i, n) => {
@@ -518,4 +518,4 @@ export {
   m as UnusedPropertiesWorkspaceElement,
   Xt as default
 };
-//# sourceMappingURL=unused-properties-workspace.element-Cp52qjdj.js.map
+//# sourceMappingURL=unused-properties-workspace.element-Ojo85OYT.js.map

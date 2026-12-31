@@ -1,6 +1,6 @@
 export default {
   unusedDictionaryItems: "Unused dictionary items",
-  dictionaryDescription: "Items whose keys are not found in the site's code, views or labels. Delete is final, so check each one first.",
+  dictionaryDescription: "Items whose keys are not found in the site's code, views or backoffice labels. Delete is final, so check each one first.",
   dictionaryColumnKey: "Key",
   dictionaryColumnParent: "Parent",
   dictionaryColumnItemsBelow: "Items below",

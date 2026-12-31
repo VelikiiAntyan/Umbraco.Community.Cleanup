@@ -492,7 +492,7 @@ export class UnpublishedPagesWorkspaceElement extends CleanupListWorkspaceBase<U
       case "HasScheduledPagesBelow":
         return this.localize.term("umbracoCommunityCleanup_pagesStatusHasScheduledPagesBelow");
       case "MoveRefused":
-        return this.localize.term("umbracoCommunityCleanup_pagesStatusMoveRefused");
+        return this.localize.term("umbracoCommunityCleanup_moveBlocked");
       case "ReferencedByTrashedItem":
         return this.localize.term("umbracoCommunityCleanup_statusReferencedByTrashedItem");
       default:

@@ -83,7 +83,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
         {
             CancellationToken cancellationToken = context.CancellationToken;
             var stopwatch = Stopwatch.StartNew();
-            _logger.LogInformation("Page link analysis started");
+            _logger.LogInformation("Page link check started");
 
             HashSet<(int PageId, int OwnerId)> links;
             int foundLinks;
@@ -126,7 +126,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
             }
 
             _logger.LogInformation(
-                "Page link analysis finished in {seconds} s: {foundLinks} links to pages in values, {savedLinks} of them without an Umbraco relation",
+                "Page link check finished in {seconds} s: {foundLinks} links to pages in values, {savedLinks} of them without an Umbraco relation",
                 Math.Round(stopwatch.Elapsed.TotalSeconds, 1),
                 foundLinks,
                 rows.Count);

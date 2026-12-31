@@ -83,7 +83,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
         {
             CancellationToken cancellationToken = context.CancellationToken;
             var stopwatch = Stopwatch.StartNew();
-            _logger.LogInformation("Unused properties analysis started");
+            _logger.LogInformation("Unused properties check started");
 
             PropertySchema schema;
             Dictionary<int, DirectValueCountRowModel> directCounts;
@@ -142,7 +142,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             int blockPropertyTypes = rows.Count(x => x.BlockItems > 0);
 
             _logger.LogInformation(
-                "Unused properties analysis finished in {seconds} s (direct values {directSeconds} s): {propertyTypes} property types, {directPropertyTypes} with direct values, {blockPropertyTypes} with values in blocks, {blocks} blocks, {blockValues} block values, {nestedValues} nested values, {unknownTypes} blocks of unknown types",
+                "Unused properties check finished in {seconds} s (direct values {directSeconds} s): {propertyTypes} property types, {directPropertyTypes} with direct values, {blockPropertyTypes} with values in blocks, {blocks} blocks, {blockValues} block values, {nestedValues} nested values, {unknownTypes} blocks of unknown types",
                 Math.Round(stopwatch.Elapsed.TotalSeconds, 1),
                 Math.Round(directSeconds, 1),
                 rows.Count,

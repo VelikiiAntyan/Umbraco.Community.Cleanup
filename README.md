@@ -56,7 +56,7 @@ The plugin removes only what you select. Right before that it checks every item 
 
 | List | A user also needs the section | Removed items |
 |---|---|---|
-| Unused media | Media | go to the recycle bin |
+| Unused media | Media | go to the recycle bin, the space is free only after you empty it |
 | Unpublished pages | Content | go to the recycle bin, with their subpages |
 | Unused dictionary items | Translation | are deleted for good, "Download" saves a copy that Umbraco can import |
 | Unused properties | Settings | are deleted for good, with their values |

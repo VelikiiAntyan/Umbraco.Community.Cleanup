@@ -518,7 +518,7 @@ export abstract class CleanupListWorkspaceBase<TItem extends { id: string }> ext
     this.applyFilters();
   }
 
-  #clearFilters() {
+  #resetFilters() {
     this.resetFilters();
     this.applyFilters();
   }
@@ -1097,8 +1097,8 @@ export abstract class CleanupListWorkspaceBase<TItem extends { id: string }> ext
           ? html`<uui-button
               compact
               class="clear-filters"
-              label=${this.localize.term("umbracoCommunityCleanup_clearFilters")}
-              @click=${this.#clearFilters}></uui-button>`
+              label=${this.localize.term("umbracoCommunityCleanup_resetFilters")}
+              @click=${this.#resetFilters}></uui-button>`
           : nothing}
       </div>
     `;
@@ -1157,8 +1157,8 @@ export abstract class CleanupListWorkspaceBase<TItem extends { id: string }> ext
           text=${options.emptyFilteredText}>
           <uui-button
             look="outline"
-            label=${this.localize.term("umbracoCommunityCleanup_clearFilters")}
-            @click=${this.#clearFilters}></uui-button>
+            label=${this.localize.term("umbracoCommunityCleanup_resetFilters")}
+            @click=${this.#resetFilters}></uui-button>
         </umbraco-community-cleanup-empty-state>
       `;
     }

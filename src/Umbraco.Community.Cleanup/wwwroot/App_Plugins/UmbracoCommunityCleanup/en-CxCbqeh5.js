@@ -19,7 +19,7 @@ const o = {
   statusProtected: "Umbraco needs it"
 }, s = {
   unusedDictionaryItems: "Unused dictionary items",
-  dictionaryDescription: "Items whose keys are not found in the site's code, views or labels. Delete is final, so check each one first.",
+  dictionaryDescription: "Items whose keys are not found in the site's code, views or backoffice labels. Delete is final, so check each one first.",
   dictionaryColumnKey: "Key",
   dictionaryColumnParent: "Parent",
   dictionaryColumnItemsBelow: "Items below",
@@ -74,8 +74,7 @@ const o = {
   mediaStatusInUse: "it is in use",
   mediaStatusInUseBy: "it is in use by",
   mediaStatusNotListed: "it is not in the list of the last check",
-  mediaStatusHasItemsBelow: "it has items below it",
-  mediaStatusMoveRefused: "another item refers to it, so Umbraco refused the move"
+  mediaStatusHasItemsBelow: "it has items below it"
 }, r = {
   overview: "Overview",
   overviewIntro: "Each tab lists items that the site does not seem to use. You choose what to remove.",
@@ -93,13 +92,13 @@ const o = {
   overviewCareful: "Be careful",
   overviewMediaLists1: "Files that no content, media, member or dictionary item used at the last check, and that the code, views, CSS and settings of the site did not name.",
   overviewMediaLists2: "Hidden by the filters: files added in the last 30 days, files used only in the recycle bin.",
-  overviewMediaButton: "The files go to the media recycle bin. You can restore them from there.",
+  overviewMediaButton: "The files go to the media recycle bin. You can restore them from there. The space is free only after you empty the recycle bin.",
   overviewMediaCareful1: "The plugin does not see files that only another app uses, or that the code finds by a number or by a path it builds from parts.",
   overviewMediaCareful2: 'The same goes for your own database tables, unless you add them to ExtraSources (see the "Settings" box).',
   overviewPagesLists1: "Pages that are not published and that nothing uses. Pages with a scheduled publish are not listed.",
   overviewPagesLists2: "Hidden by the filters: pages edited in the last year, pages with published pages below.",
   overviewPagesButton1: "The page and all pages below it go to the content recycle bin. You can restore them from there.",
-  overviewPagesButton2: "Nothing moves if one of these pages is published, scheduled, in use or kept by the settings.",
+  overviewPagesButton2: "A page stays if it or a page below it is published, scheduled, in use or kept by the settings.",
   overviewPagesCareful1: "Someone may still need the draft. Check who edited it last, and when.",
   overviewPagesCareful2: "The plugin does not see pages that only code or another app uses.",
   overviewPagesCareful3: 'The same goes for your own database tables, unless you add them to ExtraSources (see the "Settings" box).',
@@ -152,7 +151,7 @@ const o = {
   overviewReport: "Report a problem"
 }, n = {
   unusedProperties: "Unused properties",
-  propertiesDescription: "Properties that no code, view or setting names. Remove is final, so check each one first.",
+  propertiesDescription: "Properties whose alias is not found in the site's code, views or settings. Remove is final, so check each one first.",
   propertiesColumnKind: "Kind",
   propertiesColumnTabGroup: "Tab / group",
   propertiesColumnDataType: "Data type",
@@ -184,11 +183,11 @@ const o = {
   propertiesRemoveHeadline: "Remove properties",
   propertiesRemoveText: (e, t) => e === 1 ? "Remove this property from its type? Its values are deleted in every version of every item, for good." : `Remove these ${t} properties from their types? Their values are deleted in every version of every item, for good.`,
   propertiesNoneRemovable: "None of the selected properties can be removed.",
-  propertiesWithValuesWarning: (e, t) => e === 1 ? "1 of them has values. Removing it deletes the values." : `${t} of them have values. Removing them deletes the values.`,
-  propertiesCustomEditorWarning: (e, t) => e === 1 ? "1 of them has a data type with an editor that is not Umbraco's. Check that the editor does not need it." : `${t} of them have a data type with an editor that is not Umbraco's. Check that the editor does not need them.`,
-  propertiesReindexNote: (e, t, i) => e === 1 ? `Umbraco re-indexes the 1 item of ${i}.` : `Umbraco re-indexes the ${t} items of ${i}.`,
+  propertiesWithValuesWarning: (e, t) => e === 1 ? "1 property has values. Removing it deletes the values." : `${t} properties have values. Removing them deletes the values.`,
+  propertiesCustomEditorWarning: (e, t) => e === 1 ? "1 property has a data type with an editor that is not Umbraco's. Check that the editor does not need it." : `${t} properties have a data type with an editor that is not Umbraco's. Check that the editor does not need them.`,
+  propertiesReindexNote: (e, t, i) => e === 1 ? `Umbraco re-indexes 1 item of ${i}.` : `Umbraco re-indexes the ${t} items of ${i}.`,
   propertiesValuesDirect: (e, t) => e === 1 ? "1 item has a value of its own." : `${t} items have a value of their own.`,
-  propertiesValuesInBlocks: (e, t) => e === 1 ? "1 item has a value inside blocks at the last check." : `${t} items have values inside blocks at the last check.`,
+  propertiesValuesInBlocks: (e, t) => e === 1 ? "1 item had a value inside blocks at the last check." : `${t} items had values inside blocks at the last check.`,
   propertiesValuesInBlocksSince: (e, t, i) => e === 1 ? `1 item has a value inside blocks in versions saved since ${i}.` : `${t} items have values inside blocks in versions saved since ${i}.`,
   propertiesCustomEditorNote: "Its data type has an editor that is not Umbraco's.",
   propertiesComposingTypesNote: "Also removed from the types that compose its type:",
@@ -209,7 +208,7 @@ const o = {
   filterYes: "Yes",
   filterNo: "No",
   filters: "Filters",
-  clearFilters: "Clear filters",
+  resetFilters: "Reset filters",
   removeFilter: "Remove the filter %0%",
   searchOptions: "Search",
   noOptions: "Nothing found",
@@ -270,7 +269,7 @@ const o = {
   noAnswerHeadline: "The server has not answered yet",
   noAnswer: (e, t) => e === 1 ? "The server may still be working on 1 item. Wait a few minutes, then reload the list." : `The server may still be working on ${t} items. Wait a few minutes, then reload the list.`,
   serverErrorHeadline: "The server reported an error",
-  serverError: (e, t) => e === 1 ? "1 item may be processed or not, check the list. The details are in the Umbraco log." : `Some of ${t} items may be processed, check the list. The details are in the Umbraco log.`,
+  serverError: (e, t) => e === 1 ? "1 item may have been processed or not, check the list. The details are in the Umbraco log." : `Some of ${t} items may have been processed, check the list. The details are in the Umbraco log.`,
   checkFailedHeadline: "Nothing was changed",
   checkFailed: "The selected items could not be checked. Try again. If it happens again, look in the Umbraco log.",
   statusNotFound: "it was not found",
@@ -278,7 +277,7 @@ const o = {
   statusForbidden: "this site forbids it (Environment Permissions)",
   statusFailed: "it failed",
   statusFailedSeeLog: "it failed, the details are in the Umbraco log",
-  moveBlocked: "another item refers to it, so Umbraco blocks the move",
+  moveBlocked: "another item refers to it and the DisableDeleteWhenReferenced setting is on",
   statusReferencedByTrashedItem: "an item in the recycle bin refers to it, delete that item from the recycle bin first",
   usedBy: "Used by:",
   moreUses: "and %0% more",
@@ -370,8 +369,7 @@ const o = {
   pagesStatusKept: "the KeepPagesWithValueIn setting keeps it",
   pagesStatusHasKeptPagesBelow: "the KeepPagesWithValueIn setting keeps a page below it",
   pagesStatusScheduled: "a publish is scheduled",
-  pagesStatusHasScheduledPagesBelow: "a page below it has a scheduled publish",
-  pagesStatusMoveRefused: "another item refers to it and the DisableDeleteWhenReferenced setting is on"
+  pagesStatusHasScheduledPagesBelow: "a page below it has a scheduled publish"
 }, h = {
   umbracoCommunityCleanup: {
     ...d,
@@ -386,4 +384,4 @@ const o = {
 export {
   h as default
 };
-//# sourceMappingURL=en-DxdFWwid.js.map
+//# sourceMappingURL=en-CxCbqeh5.js.map

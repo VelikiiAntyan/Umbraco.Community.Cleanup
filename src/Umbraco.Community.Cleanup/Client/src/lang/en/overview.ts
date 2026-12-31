@@ -16,7 +16,7 @@ export default {
   overviewCareful: "Be careful",
   overviewMediaLists1: "Files that no content, media, member or dictionary item used at the last check, and that the code, views, CSS and settings of the site did not name.",
   overviewMediaLists2: "Hidden by the filters: files added in the last 30 days, files used only in the recycle bin.",
-  overviewMediaButton: "The files go to the media recycle bin. You can restore them from there.",
+  overviewMediaButton: "The files go to the media recycle bin. You can restore them from there. The space is free only after you empty the recycle bin.",
   overviewMediaCareful1: "The plugin does not see files that only another app uses, or that the code finds by a number or by a path it builds from parts.",
   overviewMediaCareful2:
     'The same goes for your own database tables, unless you add them to ExtraSources (see the "Settings" box).',
@@ -24,7 +24,7 @@ export default {
   overviewPagesLists2: "Hidden by the filters: pages edited in the last year, pages with published pages below.",
   overviewPagesButton1:
     "The page and all pages below it go to the content recycle bin. You can restore them from there.",
-  overviewPagesButton2: "Nothing moves if one of these pages is published, scheduled, in use or kept by the settings.",
+  overviewPagesButton2: "A page stays if it or a page below it is published, scheduled, in use or kept by the settings.",
   overviewPagesCareful1: "Someone may still need the draft. Check who edited it last, and when.",
   overviewPagesCareful2: "The plugin does not see pages that only code or another app uses.",
   overviewPagesCareful3:

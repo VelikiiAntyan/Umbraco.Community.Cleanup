@@ -47,7 +47,7 @@ namespace Umbraco.Community.Cleanup.Analysis
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Could not reset the state of analyses stopped by the last shutdown");
+                _logger.LogError(ex, "Could not reset the state of checks stopped by the last shutdown");
             }
 
             // Umbraco before 17.8 does not know the role yet when the site starts: it is Unknown then
@@ -70,7 +70,7 @@ namespace Umbraco.Community.Cleanup.Analysis
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "The first {analysis} analysis could not start", analysis.Name);
+                    _logger.LogError(ex, "The first {analysis} check could not start", analysis.Name);
                 }
             }
         }

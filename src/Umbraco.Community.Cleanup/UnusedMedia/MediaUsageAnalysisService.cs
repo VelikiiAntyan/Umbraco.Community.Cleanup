@@ -112,7 +112,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
         {
             CancellationToken cancellationToken = context.CancellationToken;
             var stopwatch = Stopwatch.StartNew();
-            _logger.LogInformation("Media usage analysis started");
+            _logger.LogInformation("Media usage check started");
 
             int maxMediaId;
             HashSet<(int MediaId, int OwnerId)> valueUses;
@@ -181,11 +181,11 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, "The rows of earlier media usage analyses could not be deleted, the next analysis deletes them");
+                _logger.LogWarning(ex, "The rows of earlier media usage checks could not be deleted, the next check deletes them");
             }
 
             _logger.LogInformation(
-                "Media usage analysis finished in {seconds} s: {valueUses} uses in values, {relationUses} uses in relations, {sourceUses} uses in dictionary items, settings of Umbraco and extra sources, {codeUses} uses in code, files and settings, {candidates} media items with no references",
+                "Media usage check finished in {seconds} s: {valueUses} uses in values, {relationUses} uses in relations, {sourceUses} uses in dictionary items, settings of Umbraco and extra sources, {codeUses} uses in code, files and settings, {candidates} media items with no references",
                 Math.Round(stopwatch.Elapsed.TotalSeconds, 1),
                 valueUses.Count,
                 relationUses.Count,

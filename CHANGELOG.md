@@ -15,6 +15,8 @@
 - The Umbraco log names the dictionary items, properties and data types that were deleted, because they have no recycle bin.
 - The Umbraco log has a warning for each JSON file and folder that "Unused properties" can't read. A file that "Unused media" can't read is there once, not at every check.
 - More error messages say that the Umbraco log has the details.
+- The Umbraco log says "check" where it said "analysis", as the backoffice does.
+- Clearer texts. The Overview and the readme say that moved media takes up space until you empty the recycle bin. "Clear filters" is now "Reset filters", because it brings back the filters of a new list.
 
 ## 1.0.0
 

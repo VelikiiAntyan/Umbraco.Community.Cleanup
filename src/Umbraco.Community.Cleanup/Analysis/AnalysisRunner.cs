@@ -303,17 +303,17 @@ namespace Umbraco.Community.Cleanup.Analysis
             catch (AnalysisTakenOverException)
             {
                 state = AnalysisRunState.Interrupted;
-                _logger.LogWarning("The {analysis} analysis stopped because its run was taken over", name);
+                _logger.LogWarning("The {analysis} check stopped because its run was taken over", name);
             }
             catch (OperationCanceledException)
             {
                 state = AnalysisRunState.Interrupted;
-                _logger.LogInformation("The {analysis} analysis was stopped", name);
+                _logger.LogInformation("The {analysis} check was stopped", name);
             }
             catch (Exception ex)
             {
                 state = AnalysisRunState.Failed;
-                _logger.LogError(ex, "The {analysis} analysis failed", name);
+                _logger.LogError(ex, "The {analysis} check failed", name);
             }
 
             run.State = state;
@@ -327,11 +327,11 @@ namespace Umbraco.Community.Cleanup.Analysis
                 }
                 catch (AnalysisTakenOverException)
                 {
-                    _logger.LogInformation("The state of the {analysis} analysis was not saved, its run was taken over", name);
+                    _logger.LogInformation("The state of the {analysis} check was not saved, its run was taken over", name);
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogWarning(ex, "Could not save the state of the {analysis} analysis", name);
+                    _logger.LogWarning(ex, "Could not save the state of the {analysis} check", name);
                 }
 
                 _activeAnalyses.Remove(name);
@@ -388,12 +388,12 @@ namespace Umbraco.Community.Cleanup.Analysis
                     }
                     catch (AnalysisTakenOverException)
                     {
-                        _logger.LogWarning("The run of the {analysis} analysis was taken over, stopping it here", name);
+                        _logger.LogWarning("The run of the {analysis} check was taken over, stopping it here", name);
                         activeAnalysis.Cancellation.Cancel();
                     }
                     catch (Exception ex)
                     {
-                        _logger.LogWarning(ex, "Could not save the state of the {analysis} analysis", name);
+                        _logger.LogWarning(ex, "Could not save the state of the {analysis} check", name);
                     }
                 }
             }
@@ -474,7 +474,7 @@ namespace Umbraco.Community.Cleanup.Analysis
             }
             catch (JsonException ex)
             {
-                _logger.LogWarning(ex, "Could not read the state of the {analysis} analysis", name);
+                _logger.LogWarning(ex, "Could not read the state of the {analysis} check", name);
 
                 return null;
             }

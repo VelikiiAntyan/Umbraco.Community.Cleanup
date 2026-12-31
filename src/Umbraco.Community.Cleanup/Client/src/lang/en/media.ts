@@ -49,5 +49,4 @@ export default {
   mediaStatusInUseBy: "it is in use by",
   mediaStatusNotListed: "it is not in the list of the last check",
   mediaStatusHasItemsBelow: "it has items below it",
-  mediaStatusMoveRefused: "another item refers to it, so Umbraco refused the move",
 };

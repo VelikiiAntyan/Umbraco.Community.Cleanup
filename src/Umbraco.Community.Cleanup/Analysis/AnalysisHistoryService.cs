@@ -68,7 +68,7 @@ namespace Umbraco.Community.Cleanup.Analysis
             }
             catch (Exception ex)
             {
-                _logger.LogWarning(ex, "Could not add {removedCount} removed items to the history of the {analysis} analysis", removedCount, analysisName);
+                _logger.LogWarning(ex, "Could not add {removedCount} removed items to the history of the {analysis} check", removedCount, analysisName);
             }
         }
 

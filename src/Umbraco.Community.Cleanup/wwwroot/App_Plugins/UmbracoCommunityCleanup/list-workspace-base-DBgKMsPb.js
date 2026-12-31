@@ -4,9 +4,9 @@ import { umbInfoModal as Ot, umbConfirmModal as Pt } from "@umbraco-cms/backoffi
 import { UMB_NOTIFICATION_CONTEXT as Dt } from "@umbraco-cms/backoffice/notification";
 import { tryExecute as Ft, UmbCancelError as Se, UmbApiError as Mt } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles as Tt } from "@umbraco-cms/backoffice/style";
-import { D as j, P as Ne, a as At } from "./bundle.manifests-CCSYq-ej.js";
+import { D as j, P as Ne, a as At } from "./bundle.manifests-B8H6VqM1.js";
 import { p as Rt } from "./analysis-status.element-DjPWbCbb.js";
-import { P as Z, Q as oe } from "./tab-icon.element-5-e_qfy8.js";
+import { P as Z, Q as oe } from "./tab-icon.element-DZBBi-Wr.js";
 import { UmbChangeEvent as fe } from "@umbraco-cms/backoffice/event";
 import { formatBytes as Nt } from "@umbraco-cms/backoffice/utils";
 import { UmbTableElement as Ie } from "@umbraco-cms/backoffice/components";
@@ -2136,7 +2136,7 @@ class f extends T {
         ${this.hasFilters() ? o`<uui-button
               compact
               class="clear-filters"
-              label=${this.localize.term("umbracoCommunityCleanup_clearFilters")}
+              label=${this.localize.term("umbracoCommunityCleanup_resetFilters")}
               @click=${this.#u}></uui-button>` : l}
       </div>
     `;
@@ -2184,7 +2184,7 @@ class f extends T {
           text=${e.emptyFilteredText}>
           <uui-button
             look="outline"
-            label=${this.localize.term("umbracoCommunityCleanup_clearFilters")}
+            label=${this.localize.term("umbracoCommunityCleanup_resetFilters")}
             @click=${this.#u}></uui-button>
         </umbraco-community-cleanup-empty-state>
       `;
@@ -2562,4 +2562,4 @@ export {
   Le as r,
   Li as s
 };
-//# sourceMappingURL=list-workspace-base-CTHnznBo.js.map
+//# sourceMappingURL=list-workspace-base-DBgKMsPb.js.map

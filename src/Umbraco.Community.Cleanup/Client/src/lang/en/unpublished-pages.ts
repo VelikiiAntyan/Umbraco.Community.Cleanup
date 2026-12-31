@@ -48,5 +48,4 @@ export default {
   pagesStatusHasKeptPagesBelow: "the KeepPagesWithValueIn setting keeps a page below it",
   pagesStatusScheduled: "a publish is scheduled",
   pagesStatusHasScheduledPagesBelow: "a page below it has a scheduled publish",
-  pagesStatusMoveRefused: "another item refers to it and the DisableDeleteWhenReferenced setting is on",
 };
