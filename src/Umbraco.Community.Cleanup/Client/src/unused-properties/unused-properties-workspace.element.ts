@@ -26,7 +26,6 @@ import type {
 import {
   CleanupListWorkspaceBase,
   cleanupListStyles,
-  isolate,
   narrowTable,
   splitIds,
 } from "../components/list-workspace-base.js";
@@ -40,6 +39,7 @@ import type {
   CleanupSection,
 } from "../components/list-workspace-base.js";
 import type { CleanupFilter, CleanupOption } from "../components/filter-chip.element.js";
+import { isolate, renderPath } from "../components/names.js";
 import { propertiesIcon } from "../section/overview-icons.js";
 
 const COLUMN_NAME: UnusedPropertiesOrderBy = "Name";
@@ -181,7 +181,7 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
         { columnAlias: COLUMN_KIND, value: this.#renderFixedWidth(KIND_WIDTH, this.#kindText(item.kind)) },
         {
           columnAlias: COLUMN_TAB_GROUP,
-          value: this.#renderFixedWidth(TAB_GROUP_WIDTH, this.renderName(this.#tabGroupText(item))),
+          value: this.#renderFixedWidth(TAB_GROUP_WIDTH, renderPath(this.#tabGroupNames(item))),
         },
         { columnAlias: COLUMN_DATA_TYPE, value: this.#renderFixedWidth(DATA_TYPE_WIDTH, this.#renderDataTypeCell(item)) },
       ],
@@ -616,7 +616,7 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
     `;
   }
 
-  #tabGroupText(item: UnusedPropertyResponseModel) {
+  #tabGroupNames(item: UnusedPropertyResponseModel) {
     const names: Array<string> = [];
     if (item.tabName) {
       names.push(item.tabName);
@@ -626,7 +626,7 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
       names.push(item.groupName);
     }
 
-    return names.join(" / ");
+    return names;
   }
 
   #renderDataTypeCell(item: UnusedPropertyResponseModel): TemplateResult {

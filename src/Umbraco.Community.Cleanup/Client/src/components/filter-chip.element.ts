@@ -4,6 +4,7 @@ import type { UUIPopoverContainerElement } from "@umbraco-cms/backoffice/externa
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import type { UmbracoCommunityCleanupCalendarElement } from "./calendar.element.js";
 import { fromIsoDate } from "./dates.js";
+import { pathText, renderPath, splitPath } from "./names.js";
 import "./calendar.element.js";
 
 export type CleanupOption = {
@@ -26,6 +27,8 @@ export interface CleanupSelectFilter extends CleanupFilterBase<string> {
   options?: Array<CleanupOption>;
   /** Shown below the options */
   note?: string;
+  /** The names of the options are paths of folders */
+  hasPaths?: boolean;
 }
 
 export interface CleanupDateFilter extends CleanupFilterBase<string> {
@@ -45,6 +48,8 @@ export interface CleanupToggleFilter extends CleanupFilterBase<boolean> {
 export type CleanupFilter = CleanupSelectFilter | CleanupDateFilter | CleanupTextFilter | CleanupToggleFilter;
 
 const MIN_OPTIONS_FOR_SEARCH = 9;
+
+const MAX_CHIP_NAMES = 3;
 
 /** One filter: a filled chip with a remove button when it is on, a dashed chip when it is off. */
 @customElement("umbraco-community-cleanup-filter-chip")
@@ -190,7 +195,12 @@ export class UmbracoCommunityCleanupFilterChipElement extends UmbLitElement {
     `;
   }
 
+  #optionNames(option: CleanupOption, filter: CleanupSelectFilter) {
+    return filter.hasPaths ? splitPath(option.name) : [option.name];
+  }
+
   #renderOption(option: CleanupOption, filter: CleanupSelectFilter) {
+    const names = this.#optionNames(option, filter);
     const hasCount = option.count !== undefined;
 
     return html`
@@ -199,16 +209,11 @@ export class UmbracoCommunityCleanupFilterChipElement extends UmbLitElement {
         class="option ${hasCount ? "counted" : ""}"
         role="option"
         tabindex="-1"
-        dir=${hasCount ? "ltr" : "auto"}
         aria-selected=${option.value === filter.value ? "true" : "false"}
-        title=${option.name}
+        title=${pathText(names)}
         @click=${() => this.#choose(option.value)}>
-        ${hasCount
-          ? html`
-              <bdi>${option.name}</bdi>
-              <span class="count">${this.localize.number(option.count ?? 0)}</span>
-            `
-          : option.name}
+        <span class="name">${renderPath(names)}</span>
+        ${hasCount ? html`<span class="count">${this.localize.number(option.count ?? 0)}</span>` : nothing}
       </button>
     `;
   }
@@ -271,7 +276,16 @@ export class UmbracoCommunityCleanupFilterChipElement extends UmbLitElement {
 
     const option = filter.options?.find((x) => x.value === filter.value);
 
-    return html`${filter.label}: <bdi title=${option?.name ?? ""}>${option?.name ?? "…"}</bdi>`;
+    if (!option) {
+      return html`${filter.label}: …`;
+    }
+
+    const names = this.#optionNames(option, filter);
+
+    const start = names.length > MAX_CHIP_NAMES ? "… / " : nothing;
+    const path = renderPath(names.slice(-MAX_CHIP_NAMES));
+
+    return html`${filter.label}: <span class="value" title=${pathText(names)}>${start}${path}</span>`;
   }
 
   #renderPicker(filter: CleanupSelectFilter | CleanupDateFilter) {
@@ -392,10 +406,21 @@ export class UmbracoCommunityCleanupFilterChipElement extends UmbLitElement {
         min-width: 0;
       }
 
-      #main bdi {
-        overflow: hidden;
+      .value {
+        display: flex;
         max-width: 280px;
+        white-space: pre;
+      }
+
+      /* Each name is cut at its own end. The chosen folder is the last name, so the folders above it are cut first. */
+      .value bdi {
+        flex-shrink: 100000;
+        overflow: hidden;
         text-overflow: ellipsis;
+      }
+
+      .value bdi:last-of-type {
+        flex-shrink: 1;
       }
 
       .chip.on:not(:has([aria-pressed])) #main {
@@ -521,7 +546,7 @@ export class UmbracoCommunityCleanupFilterChipElement extends UmbLitElement {
       }
 
       /* The end of a folder path is its most important part, so a long name is not cut */
-      .option bdi {
+      .option .name {
         overflow-wrap: anywhere;
         white-space: normal;
       }

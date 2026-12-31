@@ -17,6 +17,7 @@ import { CleanupListWorkspaceBase, cleanupListStyles, narrowTable, splitIds } fr
 import type { CleanupApiResult, CleanupListPage, CleanupSection } from "../components/list-workspace-base.js";
 import type { CleanupFilter } from "../components/filter-chip.element.js";
 import { readDateParam, startOfLocalDay, startOfNextLocalDay, writeDateParam } from "../components/dates.js";
+import { renderPath, splitPath } from "../components/names.js";
 import { dataTypesIcon } from "../section/overview-icons.js";
 
 const ROOT_FOLDER_ID = -1;
@@ -134,7 +135,7 @@ export class UnusedDataTypesWorkspaceElement extends CleanupListWorkspaceBase<Un
         { columnAlias: COLUMN_EDITOR_UI, value: item.editorUiAlias ?? "" },
         {
           columnAlias: COLUMN_FOLDER,
-          value: this.renderName(item.folderPath ?? this.localize.term("umbracoCommunityCleanup_rootFolder")),
+          value: renderPath(splitPath(item.folderPath ?? this.localize.term("umbracoCommunityCleanup_rootFolder"))),
         },
         { columnAlias: COLUMN_CREATED, value: this.renderDateAndUser(item.createDate, item.creatorName) },
         { columnAlias: COLUMN_LAST_SAVED, value: this.renderDateAndUser(item.lastSaveDate, item.lastSaveUserName) },
@@ -307,6 +308,7 @@ export class UnusedDataTypesWorkspaceElement extends CleanupListWorkspaceBase<Un
           undefined,
           (folder) => folder.count,
         ),
+        hasPaths: true,
         onChange: (value) => (this._folderId = value),
       },
       {

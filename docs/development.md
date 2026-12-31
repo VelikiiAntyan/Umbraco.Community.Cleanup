@@ -113,6 +113,8 @@ Every tab extends `CleanupListWorkspaceBase` (`P/Client/src/components/list-work
 - An item that stays is deselected and shows the reason under its name. For items on other pages the message lists the reasons.
 - Log (`P/Actions/ActionLogger.cs`): one Information entry per request with the tab, the counts and the user. An item that Umbraco refuses writes a Warning, an exception an Error.
 - Names of items have `dir="auto"`, and Unicode isolates in messages, so Hebrew and Arabic names keep their punctuation in place.
+- A path (folders, tab and group) is shown name by name, each in its own direction (`renderPath` in `P/Client/src/components/names.ts`). As one text, its first Hebrew or Latin letter would set the order of the whole path. The server joins the names with ` / `, and the client splits the path there. A filter with paths needs `hasPaths`.
+- The chip of such a filter shows the last three names. The chosen folder is the last one, so the others are cut first. The tooltip has the whole path.
 - Animations are off with "reduce motion" and in a hidden browser tab. An animation stands still in a hidden tab, so each wait for one has a timer.
 
 ## Analyses

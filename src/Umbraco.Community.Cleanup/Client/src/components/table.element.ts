@@ -85,7 +85,7 @@ export class UmbracoCommunityCleanupTableElement extends UmbTableElement {
       }
 
       /* Names that editors write. Without the break a long one with no spaces widens its column. */
-      uui-table-cell [dir="auto"] {
+      uui-table-cell :is([dir="auto"], bdi) {
         overflow-wrap: anywhere;
       }
 

@@ -15,6 +15,7 @@ import type {
 import type { CleanupFilter, CleanupOption } from "./filter-chip.element.js";
 import type { CleanupHistoryLoader } from "./history.element.js";
 import { hasMotion, wait } from "./motion.js";
+import { isolate } from "./names.js";
 import type { UmbracoCommunityCleanupPagerElement } from "./pager.element.js";
 import type { CleanupProgress } from "./selection-bar.element.js";
 import type { UmbracoCommunityCleanupTableElement } from "./table.element.js";
@@ -167,10 +168,6 @@ const PARAM_PAGE = "page";
 const PARAM_PAGE_SIZE = "pageSize";
 const PARAM_ORDER_BY = "orderBy";
 const PARAM_ORDER_DESCENDING = "desc";
-
-export function isolate(text: string) {
-  return `\u2068${text}\u2069`;
-}
 
 /** A small selection goes to the server item by item, so its rows leave one by one. */
 export function partSizeFor(count: number, maxPartSize: number) {

@@ -1,18 +1,18 @@
-import { html as I, css as U, state as d, customElement as L } from "@umbraco-cms/backoffice/external/lit";
+import { html as I, css as N, state as d, customElement as L } from "@umbraco-cms/backoffice/external/lit";
 import { UMB_EDIT_DATA_TYPE_WORKSPACE_PATH_PATTERN as M } from "@umbraco-cms/backoffice/data-type";
 import { A as x, g as k, w as A, r as D, d as W, B as $, s as B, z as H } from "./tab-icon.element-BpcrKapV.js";
-import { C as q, s as Q, c as G, n as K } from "./list-workspace-base-ecOb4T2l.js";
-var V = Object.defineProperty, X = Object.getOwnPropertyDescriptor, v = (e) => {
+import { C as q, r as Q, a as G, s as K, c as V, n as X } from "./list-workspace-base-WwKNNHsT.js";
+var Y = Object.defineProperty, J = Object.getOwnPropertyDescriptor, v = (e) => {
   throw TypeError(e);
-}, n = (e, i, t, s) => {
-  for (var a = s > 1 ? void 0 : s ? X(i, t) : i, l = e.length - 1, c; l >= 0; l--)
-    (c = e[l]) && (a = (s ? c(i, t, a) : c(a)) || a);
-  return s && a && V(i, t, a), a;
-}, F = (e, i, t) => i.has(e) || v("Cannot " + t), m = (e, i, t) => (F(e, i, "read from private field"), t ? t.call(e) : i.get(e)), Y = (e, i, t) => i.has(e) ? v("Cannot add the same private member more than once") : i instanceof WeakSet ? i.add(e) : i.set(e, t), f = (e, i, t) => (F(e, i, "access private method"), t), r, b, O, g, E, w;
-const J = -1, Z = 500, T = "Name", z = "Editor", P = "EditorUi", R = "Folder", S = "Created", N = "LastSaved", h = "editor", _ = "folder", p = "creator", y = "createdFrom", C = "createdTo";
+}, n = (e, a, t, s) => {
+  for (var i = s > 1 ? void 0 : s ? J(a, t) : a, l = e.length - 1, c; l >= 0; l--)
+    (c = e[l]) && (i = (s ? c(a, t, i) : c(i)) || i);
+  return s && i && Y(a, t, i), i;
+}, F = (e, a, t) => a.has(e) || v("Cannot " + t), m = (e, a, t) => (F(e, a, "read from private field"), t ? t.call(e) : a.get(e)), Z = (e, a, t) => a.has(e) ? v("Cannot add the same private member more than once") : a instanceof WeakSet ? a.add(e) : a.set(e, t), f = (e, a, t) => (F(e, a, "access private method"), t), r, b, O, g, E, w;
+const j = -1, ee = 500, T = "Name", P = "Editor", z = "EditorUi", R = "Folder", S = "Created", U = "LastSaved", h = "editor", _ = "folder", p = "creator", y = "createdFrom", C = "createdTo";
 let o = class extends q {
   constructor() {
-    super(), Y(this, r), this.section = "settings", this._editorAlias = "", this._folderId = "", this._creatorId = "", this._createdFrom = "", this._createdTo = "", this._orderBy = T;
+    super(), Z(this, r), this.section = "settings", this._editorAlias = "", this._folderId = "", this._creatorId = "", this._createdFrom = "", this._createdTo = "", this._orderBy = T;
   }
   firstLoad() {
     this.loadFilterOptions(), this.loadPage();
@@ -22,14 +22,14 @@ let o = class extends q {
     e && (this._options = e, this.onFilterOptionsLoaded());
   }
   reconcileFilters() {
-    const e = (this._options?.editors ?? []).map((u) => u.alias), i = (this._options?.folders ?? []).map((u) => String(u.id)), t = (this._options?.creators ?? []).map((u) => String(u.id)), s = this.keepOption(this._editorAlias, e), a = this.keepOption(this._folderId, i), l = this.keepOption(this._creatorId, t), c = s !== this._editorAlias || a !== this._folderId || l !== this._creatorId;
-    return this._editorAlias = s, this._folderId = a, this._creatorId = l, c;
+    const e = (this._options?.editors ?? []).map((u) => u.alias), a = (this._options?.folders ?? []).map((u) => String(u.id)), t = (this._options?.creators ?? []).map((u) => String(u.id)), s = this.keepOption(this._editorAlias, e), i = this.keepOption(this._folderId, a), l = this.keepOption(this._creatorId, t), c = s !== this._editorAlias || i !== this._folderId || l !== this._creatorId;
+    return this._editorAlias = s, this._folderId = i, this._creatorId = l, c;
   }
-  fetchPage(e, i) {
+  fetchPage(e, a) {
     const t = {
       ...m(this, r, b),
       skip: e,
-      take: i,
+      take: a,
       orderBy: this._orderBy,
       orderDescending: this._orderDescending
     };
@@ -47,14 +47,14 @@ let o = class extends q {
       icon: "icon-autofill",
       data: [
         { columnAlias: T, value: f(this, r, w).call(this, e) },
-        { columnAlias: z, value: e.editorAlias },
-        { columnAlias: P, value: e.editorUiAlias ?? "" },
+        { columnAlias: P, value: e.editorAlias },
+        { columnAlias: z, value: e.editorUiAlias ?? "" },
         {
           columnAlias: R,
-          value: this.renderName(e.folderPath ?? this.localize.term("umbracoCommunityCleanup_rootFolder"))
+          value: Q(G(e.folderPath ?? this.localize.term("umbracoCommunityCleanup_rootFolder")))
         },
         { columnAlias: S, value: this.renderDateAndUser(e.createDate, e.creatorName) },
-        { columnAlias: N, value: this.renderDateAndUser(e.lastSaveDate, e.lastSaveUserName) }
+        { columnAlias: U, value: this.renderDateAndUser(e.lastSaveDate, e.lastSaveUserName) }
       ]
     };
   }
@@ -94,10 +94,11 @@ let o = class extends q {
         options: this.buildOptions(
           this._options?.folders,
           (e) => String(e.id),
-          (e) => e.id === J ? this.localize.term("umbracoCommunityCleanup_rootFolder") : e.path,
+          (e) => e.id === j ? this.localize.term("umbracoCommunityCleanup_rootFolder") : e.path,
           void 0,
           (e) => e.count
         ),
+        hasPaths: !0,
         onChange: (e) => this._folderId = e
       },
       {
@@ -176,7 +177,7 @@ O = function() {
       confirmLabel: this.localize.term("umbracoCommunityCleanup_deleteConfirm")
     }) && await this.processItems({
       verb: "delete",
-      parts: Q(e, Z),
+      parts: K(e, ee),
       send: (t) => $({ body: { ids: t } }),
       readResult: (t) => ({
         id: t.id,
@@ -211,13 +212,13 @@ E = function() {
     },
     {
       name: this.localize.term("umbracoCommunityCleanup_columnEditor"),
-      alias: z,
+      alias: P,
       allowSorting: !0,
       width: "16%"
     },
     {
       name: this.localize.term("umbracoCommunityCleanup_columnEditorUi"),
-      alias: P,
+      alias: z,
       allowSorting: !0,
       width: "18%"
     },
@@ -235,24 +236,24 @@ E = function() {
     },
     {
       name: this.localize.term("umbracoCommunityCleanup_columnLastSaved"),
-      alias: N,
+      alias: U,
       allowSorting: !0,
       width: "14%"
     }
   ];
 };
 w = function(e) {
-  const i = M.generateAbsolute({ unique: e.id });
-  return I`${this.renderName(e.name, i)} ${this.renderReason(e.id)}`;
+  const a = M.generateAbsolute({ unique: e.id });
+  return I`${this.renderName(e.name, a)} ${this.renderReason(e.id)}`;
 };
 o.styles = [
-  G,
-  U`
+  V,
+  N`
       .table-scroll umbraco-community-cleanup-table {
         min-width: max(100%, 1100px);
       }
 
-      @container ${K} {
+      @container ${X} {
         .table-scroll umbraco-community-cleanup-table {
           min-width: max(100%, 1050px);
         }
@@ -280,9 +281,9 @@ n([
 o = n([
   L("umbraco-community-cleanup-unused-data-types-workspace")
 ], o);
-const ae = o;
+const re = o;
 export {
   o as UnusedDataTypesWorkspaceElement,
-  ae as default
+  re as default
 };
-//# sourceMappingURL=unused-data-types-workspace.element-UCBA-F7y.js.map
+//# sourceMappingURL=unused-data-types-workspace.element-D8fRoPRd.js.map

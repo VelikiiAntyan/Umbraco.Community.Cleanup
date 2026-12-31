@@ -1,46 +1,59 @@
-import { css as k, property as b, customElement as M, nothing as l, html as r, svg as N, state as h, query as me, repeat as Me } from "@umbraco-cms/backoffice/external/lit";
+import { nothing as l, html as o, css as k, property as b, customElement as M, svg as N, state as d, query as me, repeat as Re } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement as T } from "@umbraco-cms/backoffice/lit-element";
-import { umbInfoModal as $t, umbConfirmModal as Ct } from "@umbraco-cms/backoffice/modal";
-import { UMB_NOTIFICATION_CONTEXT as zt } from "@umbraco-cms/backoffice/notification";
-import { tryExecute as St, UmbCancelError as Ce, UmbApiError as kt } from "@umbraco-cms/backoffice/resources";
-import { UmbTextStyles as Et } from "@umbraco-cms/backoffice/style";
-import { D as j, P as Te, a as Ot } from "./bundle.manifests-DUHQHLe2.js";
-import { O as Pt, P as Z, Q as oe } from "./tab-icon.element-BpcrKapV.js";
+import { umbInfoModal as Ot, umbConfirmModal as Pt } from "@umbraco-cms/backoffice/modal";
+import { UMB_NOTIFICATION_CONTEXT as Dt } from "@umbraco-cms/backoffice/notification";
+import { tryExecute as Ft, UmbCancelError as Se, UmbApiError as Mt } from "@umbraco-cms/backoffice/resources";
+import { UmbTextStyles as Tt } from "@umbraco-cms/backoffice/style";
+import { D as j, P as Ne, a as At } from "./bundle.manifests-DcGVv2Mq.js";
+import { O as Rt, P as Z, Q as oe } from "./tab-icon.element-BpcrKapV.js";
 import { UmbChangeEvent as fe } from "@umbraco-cms/backoffice/event";
-import { formatBytes as Dt } from "@umbraco-cms/backoffice/utils";
-import { UmbTableElement as Re } from "@umbraco-cms/backoffice/components";
-const Ft = "cubic-bezier(0.2, 0, 0.38, 0.9)";
+import { formatBytes as Nt } from "@umbraco-cms/backoffice/utils";
+import { UmbTableElement as Ie } from "@umbraco-cms/backoffice/components";
+const It = "cubic-bezier(0.2, 0, 0.38, 0.9)";
 function K() {
   return !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
-function Ae(t) {
+function Be(t) {
   return new Promise((e) => window.setTimeout(e, t));
 }
-var Mt = Object.defineProperty, Tt = Object.getOwnPropertyDescriptor, Ne = (t) => {
+const be = " / ";
+function Ue(t) {
+  return `⁨${t}⁩`;
+}
+function Bt(t) {
+  return t.split(be);
+}
+function Le(t) {
+  return o`${t.map((e, i) => o`${i > 0 ? be : l}<bdi>${e}</bdi>`)}`;
+}
+function We(t) {
+  return t.map(Ue).join(be);
+}
+var Ut = Object.defineProperty, Lt = Object.getOwnPropertyDescriptor, qe = (t) => {
   throw TypeError(t);
 }, G = (t, e, i, a) => {
-  for (var s = a > 1 ? void 0 : a ? Tt(e, i) : e, n = t.length - 1, o; n >= 0; n--)
-    (o = t[n]) && (s = (a ? o(e, i, s) : o(s)) || s);
-  return a && s && Mt(e, i, s), s;
-}, Rt = (t, e, i) => e.has(t) || Ne("Cannot " + i), At = (t, e, i) => e.has(t) ? Ne("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), re = (t, e, i) => (Rt(t, e, "access private method"), i), Y, Ie, Be, Ue;
+  for (var s = a > 1 ? void 0 : a ? Lt(e, i) : e, r = t.length - 1, n; r >= 0; r--)
+    (n = t[r]) && (s = (a ? n(e, i, s) : n(s)) || s);
+  return a && s && Ut(e, i, s), s;
+}, Wt = (t, e, i) => e.has(t) || qe("Cannot " + i), qt = (t, e, i) => e.has(t) ? qe("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), ne = (t, e, i) => (Wt(t, e, "access private method"), i), Y, He, Ye, Ge;
 let D = class extends T {
   constructor() {
-    super(...arguments), At(this, Y), this.drawing = "clean", this.headline = "", this.text = "", this.working = !1;
+    super(...arguments), qt(this, Y), this.drawing = "clean", this.headline = "", this.text = "", this.working = !1;
   }
   render() {
-    return r`
-      ${re(this, Y, Ue).call(this)}
+    return o`
+      ${ne(this, Y, Ge).call(this)}
       <div role="status">
         <strong>${this.headline}</strong>
-        ${this.text ? r`<p>${this.text}</p>` : l}
+        ${this.text ? o`<p>${this.text}</p>` : l}
       </div>
-      ${this.working ? r`<span class="progress unknown"><span></span></span>` : l}
+      ${this.working ? o`<span class="progress unknown"><span></span></span>` : l}
       <slot></slot>
     `;
   }
 };
 Y = /* @__PURE__ */ new WeakSet();
-Ie = function() {
+He = function() {
   return N`
       <g class="sparkles">
         <path d="M28 40l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" />
@@ -49,7 +62,7 @@ Ie = function() {
       </g>
     `;
 };
-Be = function() {
+Ye = function() {
   return N`
       <g class="magnifier" ?data-working=${this.working}>
         <path class="handle" d="M147 101l17 17" />
@@ -58,8 +71,8 @@ Be = function() {
       </g>
     `;
 };
-Ue = function() {
-  return r`
+Ge = function() {
+  return o`
       <svg viewBox="0 0 190 150" aria-hidden="true">
         <ellipse class="ground" cx="95" cy="136" rx="66" ry="8" />
         <path class="bin" d="M58 52h74l-8 82H66z" />
@@ -67,12 +80,12 @@ Ue = function() {
         <path class="ribs" d="M76 66l4 54M95 66v54M114 66l-4 54" />
         <rect class="lid" x="50" y="42" width="90" height="12" rx="6" />
         <path class="lid-handle" d="M82 42c0-14 26-14 26 0" />
-        ${this.drawing === "clean" ? re(this, Y, Ie).call(this) : re(this, Y, Be).call(this)}
+        ${this.drawing === "clean" ? ne(this, Y, He).call(this) : ne(this, Y, Ye).call(this)}
       </svg>
     `;
 };
 D.styles = [
-  Pt,
+  Rt,
   k`
       :host {
         --cleanup-drawing-accent: color-mix(
@@ -193,21 +206,21 @@ G([
 D = G([
   M("umbraco-community-cleanup-empty-state")
 ], D);
-var Nt = Object.defineProperty, It = Object.getOwnPropertyDescriptor, Le = (t) => {
+var Ht = Object.defineProperty, Yt = Object.getOwnPropertyDescriptor, Xe = (t) => {
   throw TypeError(t);
 }, B = (t, e, i, a) => {
-  for (var s = a > 1 ? void 0 : a ? It(e, i) : e, n = t.length - 1, o; n >= 0; n--)
-    (o = t[n]) && (s = (a ? o(e, i, s) : o(s)) || s);
-  return a && s && Nt(e, i, s), s;
-}, Bt = (t, e, i) => e.has(t) || Le("Cannot " + i), Ut = (t, e, i) => e.has(t) ? Le("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), z = (t, e, i) => (Bt(t, e, "access private method"), i), _, We, be, ne, qe, He, Ye, Ge;
+  for (var s = a > 1 ? void 0 : a ? Yt(e, i) : e, r = t.length - 1, n; r >= 0; r--)
+    (n = t[r]) && (s = (a ? n(e, i, s) : n(s)) || s);
+  return a && s && Ht(e, i, s), s;
+}, Gt = (t, e, i) => e.has(t) || Xe("Cannot " + i), Xt = (t, e, i) => e.has(t) ? Xe("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), z = (t, e, i) => (Gt(t, e, "access private method"), i), _, Ve, ge, re, je, Qe, Ze, Ke;
 const te = new Date(2024, 0, 7);
 let E = class extends T {
   constructor() {
-    super(...arguments), Ut(this, _), this.value = "", this._viewYear = (/* @__PURE__ */ new Date()).getFullYear(), this._viewMonth = (/* @__PURE__ */ new Date()).getMonth();
+    super(...arguments), Xt(this, _), this.value = "", this._viewYear = (/* @__PURE__ */ new Date()).getFullYear(), this._viewMonth = (/* @__PURE__ */ new Date()).getMonth();
   }
   connectedCallback() {
     super.connectedCallback();
-    const t = this.value ? Z(this.value) : z(this, _, We).call(this);
+    const t = this.value ? Z(this.value) : z(this, _, Ve).call(this);
     this._viewYear = t.getFullYear(), this._viewMonth = t.getMonth();
   }
   /** Puts the focus on the selected day, else on today, else on the first day that can be picked */
@@ -216,69 +229,69 @@ let E = class extends T {
   }
   render() {
     const t = new Date(this._viewYear, this._viewMonth, 1);
-    return r`
+    return o`
       <div class="month">
         <uui-button
           compact
           label=${this.localize.term("umbracoCommunityCleanup_previousMonth")}
-          @click=${() => z(this, _, ne).call(this, -1)}>
+          @click=${() => z(this, _, re).call(this, -1)}>
           <uui-icon name="icon-arrow-left"></uui-icon>
         </uui-button>
         <strong>${this.localize.date(t, { month: "long", year: "numeric" })}</strong>
         <uui-button
           compact
           label=${this.localize.term("umbracoCommunityCleanup_nextMonth")}
-          @click=${() => z(this, _, ne).call(this, 1)}>
+          @click=${() => z(this, _, re).call(this, 1)}>
           <uui-icon name="icon-arrow-right"></uui-icon>
         </uui-button>
       </div>
-      <div class="grid">${z(this, _, Ye).call(this)} ${z(this, _, Ge).call(this)}</div>
+      <div class="grid">${z(this, _, Ze).call(this)} ${z(this, _, Ke).call(this)}</div>
     `;
   }
 };
 _ = /* @__PURE__ */ new WeakSet();
-We = function() {
+Ve = function() {
   const t = oe(/* @__PURE__ */ new Date());
   return this.max && t > this.max ? Z(this.max) : this.min && t < this.min ? Z(this.min) : /* @__PURE__ */ new Date();
 };
-be = function() {
+ge = function() {
   const t = new Intl.Locale(this.localize.lang());
   return ((t.getWeekInfo?.() ?? t.weekInfo)?.firstDay ?? 7) % 7;
 };
-ne = function(t) {
+re = function(t) {
   const e = new Date(this._viewYear, this._viewMonth + t, 1);
   this._viewYear = e.getFullYear(), this._viewMonth = e.getMonth();
 };
-qe = function(t) {
+je = function(t) {
   this.value = t, this.dispatchEvent(new fe());
 };
-He = function(t) {
+Qe = function(t) {
   return !!(this.min && t < this.min || this.max && t > this.max);
 };
-Ye = function() {
-  const t = z(this, _, be).call(this), e = [];
+Ze = function() {
+  const t = z(this, _, ge).call(this), e = [];
   for (let i = 0; i < 7; i++) {
     const a = (t + i) % 7, s = new Date(te.getFullYear(), te.getMonth(), te.getDate() + a);
-    e.push(r`<div class="weekday">${this.localize.date(s, { weekday: "short" })}</div>`);
+    e.push(o`<div class="weekday">${this.localize.date(s, { weekday: "short" })}</div>`);
   }
   return e;
 };
-Ge = function() {
-  const t = new Date(this._viewYear, this._viewMonth, 1), e = new Date(this._viewYear, this._viewMonth + 1, 0).getDate(), i = (t.getDay() - z(this, _, be).call(this) + 7) % 7, a = oe(/* @__PURE__ */ new Date()), s = [];
-  for (let n = 0; n < i; n++)
-    s.push(r`<div></div>`);
-  for (let n = 1; n <= e; n++) {
-    const o = new Date(this._viewYear, this._viewMonth, n), g = oe(o), p = this.localize.date(o, { dateStyle: "full" });
-    s.push(r`
+Ke = function() {
+  const t = new Date(this._viewYear, this._viewMonth, 1), e = new Date(this._viewYear, this._viewMonth + 1, 0).getDate(), i = (t.getDay() - z(this, _, ge).call(this) + 7) % 7, a = oe(/* @__PURE__ */ new Date()), s = [];
+  for (let r = 0; r < i; r++)
+    s.push(o`<div></div>`);
+  for (let r = 1; r <= e; r++) {
+    const n = new Date(this._viewYear, this._viewMonth, r), g = oe(n), p = this.localize.date(n, { dateStyle: "full" });
+    s.push(o`
         <button
           type="button"
           class="day"
           aria-label=${p}
           aria-pressed=${g === this.value ? "true" : "false"}
           ?data-today=${g === a}
-          ?disabled=${z(this, _, He).call(this, g)}
-          @click=${() => z(this, _, qe).call(this, g)}>
-          ${n}
+          ?disabled=${z(this, _, Qe).call(this, g)}
+          @click=${() => z(this, _, je).call(this, g)}>
+          ${r}
         </button>
       `);
   }
@@ -351,70 +364,70 @@ B([
   b()
 ], E.prototype, "max", 2);
 B([
-  h()
+  d()
 ], E.prototype, "_viewYear", 2);
 B([
-  h()
+  d()
 ], E.prototype, "_viewMonth", 2);
 E = B([
   M("umbraco-community-cleanup-calendar")
 ], E);
-var Lt = Object.defineProperty, Wt = Object.getOwnPropertyDescriptor, Ve = (t) => {
+var Vt = Object.defineProperty, jt = Object.getOwnPropertyDescriptor, Je = (t) => {
   throw TypeError(t);
 }, U = (t, e, i, a) => {
-  for (var s = a > 1 ? void 0 : a ? Wt(e, i) : e, n = t.length - 1, o; n >= 0; n--)
-    (o = t[n]) && (s = (a ? o(e, i, s) : o(s)) || s);
-  return a && s && Lt(e, i, s), s;
-}, qt = (t, e, i) => e.has(t) || Ve("Cannot " + i), Ht = (t, e, i) => e.has(t) ? Ve("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), d = (t, e, i) => (qt(t, e, "access private method"), i), c, ge, ve, Xe, ye, _e, je, Qe, we, Ze, Ke, xe, Je, et, tt, it, at, st, ot;
-const Yt = 9;
+  for (var s = a > 1 ? void 0 : a ? jt(e, i) : e, r = t.length - 1, n; r >= 0; r--)
+    (n = t[r]) && (s = (a ? n(e, i, s) : n(s)) || s);
+  return a && s && Vt(e, i, s), s;
+}, Qt = (t, e, i) => e.has(t) || Je("Cannot " + i), Zt = (t, e, i) => e.has(t) ? Je("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), u = (t, e, i) => (Qt(t, e, "access private method"), i), c, ve, ye, et, _e, we, tt, it, xe, at, st, $e, Ce, ot, nt, rt, lt, ct, ut, ht;
+const Kt = 9, ke = 3;
 let O = class extends T {
   constructor() {
-    super(...arguments), Ht(this, c), this.optionsFailed = !1, this._isOpen = !1, this._search = "";
+    super(...arguments), Zt(this, c), this.optionsFailed = !1, this._isOpen = !1, this._search = "";
   }
   // The options can arrive after the editor was opened
   updated(t) {
     super.updated(t);
     const e = t.get("filter"), i = e?.type === "select" && !e.options;
-    this._isOpen && i && this.shadowRoot?.activeElement?.id === "main" && d(this, c, we).call(this);
+    this._isOpen && i && this.shadowRoot?.activeElement?.id === "main" && u(this, c, xe).call(this);
   }
   render() {
     switch (this.filter.type) {
       case "toggle":
-        return d(this, c, st).call(this, this.filter);
+        return u(this, c, ut).call(this, this.filter);
       case "text":
-        return d(this, c, ot).call(this, this.filter);
+        return u(this, c, ht).call(this, this.filter);
       default:
-        return d(this, c, at).call(this, this.filter);
+        return u(this, c, ct).call(this, this.filter);
     }
   }
 };
 c = /* @__PURE__ */ new WeakSet();
-ge = function(t) {
+ve = function(t) {
   this.filter.type !== "toggle" && this.filter.onChange(t);
 };
-ve = function() {
+ye = function() {
   this.shadowRoot?.querySelector("#main")?.focus();
 };
-Xe = function() {
-  d(this, c, ge).call(this, ""), d(this, c, ve).call(this);
+et = function() {
+  u(this, c, ve).call(this, ""), u(this, c, ye).call(this);
 };
-ye = function() {
-  this._editor?.hidePopover(), d(this, c, ve).call(this);
+_e = function() {
+  this._editor?.hidePopover(), u(this, c, ye).call(this);
 };
-_e = function(t) {
-  d(this, c, ye).call(this), t !== this.filter.value && d(this, c, ge).call(this, t);
+we = function(t) {
+  u(this, c, _e).call(this), t !== this.filter.value && u(this, c, ve).call(this, t);
 };
-je = function(t) {
+tt = function(t) {
   t.newState === "open" && (this._search = "", this._isOpen = !0);
 };
-Qe = async function(t) {
+it = async function(t) {
   if (t.newState !== "open") {
     this._isOpen = !1;
     return;
   }
-  await this.updateComplete, d(this, c, we).call(this);
+  await this.updateComplete, u(this, c, xe).call(this);
 };
-we = function() {
+xe = function() {
   const t = this.shadowRoot?.querySelector(
     "umbraco-community-cleanup-calendar"
   );
@@ -424,9 +437,9 @@ we = function() {
   }
   (this.shadowRoot?.querySelector("#search") ?? this.shadowRoot?.querySelector('.option[aria-selected="true"]') ?? this.shadowRoot?.querySelector(".option"))?.focus();
 };
-Ze = function(t) {
+at = function(t) {
   if (t.key === "Escape") {
-    t.preventDefault(), t.stopPropagation(), d(this, c, ye).call(this);
+    t.preventDefault(), t.stopPropagation(), u(this, c, _e).call(this);
     return;
   }
   if (this.filter.type !== "select")
@@ -447,48 +460,48 @@ Ze = function(t) {
   }
   s !== void 0 && (t.preventDefault(), e[s]?.focus());
 };
-Ke = function(t) {
+st = function(t) {
   const e = t.relatedTarget;
   e && e.id !== "main" && !this._editor?.contains(e) && this._editor?.hidePopover();
 };
-xe = function(t) {
-  return r`
+$e = function(t) {
+  return o`
       <button
         type="button"
         class="remove"
         aria-label=${this.localize.term("umbracoCommunityCleanup_removeFilter", t)}
-        @click=${d(this, c, Xe)}>
+        @click=${u(this, c, et)}>
         <span aria-hidden="true">×</span>
       </button>
     `;
 };
-Je = function(t, e) {
-  const i = t.count !== void 0;
-  return r`
+Ce = function(t, e) {
+  return e.hasPaths ? Bt(t.name) : [t.name];
+};
+ot = function(t, e) {
+  const i = u(this, c, Ce).call(this, t, e), a = t.count !== void 0;
+  return o`
       <button
         type="button"
-        class="option ${i ? "counted" : ""}"
+        class="option ${a ? "counted" : ""}"
         role="option"
         tabindex="-1"
-        dir=${i ? "ltr" : "auto"}
         aria-selected=${t.value === e.value ? "true" : "false"}
-        title=${t.name}
-        @click=${() => d(this, c, _e).call(this, t.value)}>
-        ${i ? r`
-              <bdi>${t.name}</bdi>
-              <span class="count">${this.localize.number(t.count ?? 0)}</span>
-            ` : t.name}
+        title=${We(i)}
+        @click=${() => u(this, c, we).call(this, t.value)}>
+        <span class="name">${Le(i)}</span>
+        ${a ? o`<span class="count">${this.localize.number(t.count ?? 0)}</span>` : l}
       </button>
     `;
 };
-et = function(t) {
+nt = function(t) {
   if (!t.options) {
     const a = this.optionsFailed ? "umbracoCommunityCleanup_optionsFailed" : "umbracoCommunityCleanup_optionsLoading";
-    return r`<p class="no-options">${this.localize.term(a)}</p>`;
+    return o`<p class="no-options">${this.localize.term(a)}</p>`;
   }
   const e = this._search.trim().toLocaleLowerCase(), i = e ? t.options.filter((a) => a.name.toLocaleLowerCase().includes(e)) : t.options;
-  return r`
-      ${t.options.length >= Yt ? r`<input
+  return o`
+      ${t.options.length >= Kt ? o`<input
             id="search"
             type="text"
             autocomplete="off"
@@ -498,66 +511,69 @@ et = function(t) {
             .value=${this._search}
             @input=${(a) => this._search = a.target.value} />` : l}
       <div class="options" role="listbox" tabindex="-1" aria-label=${t.label}>
-        ${i.map((a) => d(this, c, Je).call(this, a, t))}
+        ${i.map((a) => u(this, c, ot).call(this, a, t))}
       </div>
-      ${i.length === 0 ? r`<p class="no-options">${this.localize.term("umbracoCommunityCleanup_noOptions")}</p>` : l}
-      ${t.note ? r`<p class="note">${t.note}</p>` : l}
+      ${i.length === 0 ? o`<p class="no-options">${this.localize.term("umbracoCommunityCleanup_noOptions")}</p>` : l}
+      ${t.note ? o`<p class="note">${t.note}</p>` : l}
     `;
 };
-tt = function(t) {
-  return t.type === "select" ? d(this, c, et).call(this, t) : r`
+rt = function(t) {
+  return t.type === "select" ? u(this, c, nt).call(this, t) : o`
       <umbraco-community-cleanup-calendar
         .value=${t.value}
         .min=${t.min || void 0}
         .max=${t.max || void 0}
         @change=${(e) => {
-    e.stopPropagation(), d(this, c, _e).call(this, e.target.value);
+    e.stopPropagation(), u(this, c, we).call(this, e.target.value);
   }}></umbraco-community-cleanup-calendar>
     `;
 };
-it = function(t) {
+lt = function(t) {
   if (t.type === "date")
-    return r`${t.label} ${this.localize.date(Z(t.value), { dateStyle: "medium" })}`;
-  const e = t.options?.find((i) => i.value === t.value);
-  return r`${t.label}: <bdi title=${e?.name ?? ""}>${e?.name ?? "…"}</bdi>`;
+    return o`${t.label} ${this.localize.date(Z(t.value), { dateStyle: "medium" })}`;
+  const e = t.options?.find((r) => r.value === t.value);
+  if (!e)
+    return o`${t.label}: …`;
+  const i = u(this, c, Ce).call(this, e, t), a = i.length > ke ? "… / " : l, s = Le(i.slice(-ke));
+  return o`${t.label}: <span class="value" title=${We(i)}>${a}${s}</span>`;
 };
-at = function(t) {
+ct = function(t) {
   const e = t.value !== "";
-  return r`
+  return o`
       <span class="chip ${e ? "on" : ""}">
         <button type="button" id="main" popovertarget="editor" aria-haspopup="dialog">
-          ${e ? d(this, c, it).call(this, t) : r`<span aria-hidden="true">+</span> ${t.label}`}
+          ${e ? u(this, c, lt).call(this, t) : o`<span aria-hidden="true">+</span> ${t.label}`}
         </button>
-        ${e ? d(this, c, xe).call(this, t.label) : l}
+        ${e ? u(this, c, $e).call(this, t.label) : l}
       </span>
       <uui-popover-container
         id="editor"
         placement="bottom-start"
         margin="6"
-        @beforetoggle=${d(this, c, je)}
-        @toggle=${d(this, c, Qe)}
-        @keydown=${d(this, c, Ze)}
-        @focusout=${d(this, c, Ke)}>
-        ${this._isOpen ? r`<div class="editor">${d(this, c, tt).call(this, t)}</div>` : l}
+        @beforetoggle=${u(this, c, tt)}
+        @toggle=${u(this, c, it)}
+        @keydown=${u(this, c, at)}
+        @focusout=${u(this, c, st)}>
+        ${this._isOpen ? o`<div class="editor">${u(this, c, rt).call(this, t)}</div>` : l}
       </uui-popover-container>
     `;
 };
-st = function(t) {
-  return r`
+ut = function(t) {
+  return o`
       <span class="chip ${t.value ? "on" : ""}">
         <button
           type="button"
           id="main"
           aria-pressed=${t.value ? "true" : "false"}
           @click=${() => t.onChange(!t.value)}>
-          ${t.value ? l : r`<span aria-hidden="true">+</span>`} ${t.label}
-          ${t.value ? r`<span class="cross" aria-hidden="true">×</span>` : l}
+          ${t.value ? l : o`<span aria-hidden="true">+</span>`} ${t.label}
+          ${t.value ? o`<span class="cross" aria-hidden="true">×</span>` : l}
         </button>
       </span>
     `;
 };
-ot = function(t) {
-  return r`
+ht = function(t) {
+  return o`
       <span class="chip text ${t.value ? "on" : ""}">
         <uui-icon name="icon-search" aria-hidden="true"></uui-icon>
         <input
@@ -569,7 +585,7 @@ ot = function(t) {
           placeholder=${t.label}
           .value=${t.value}
           @input=${(e) => t.onChange(e.target.value)} />
-        ${t.value ? d(this, c, xe).call(this, t.label) : l}
+        ${t.value ? u(this, c, $e).call(this, t.label) : l}
       </span>
     `;
 };
@@ -624,10 +640,21 @@ O.styles = [
         min-width: 0;
       }
 
-      #main bdi {
-        overflow: hidden;
+      .value {
+        display: flex;
         max-width: 280px;
+        white-space: pre;
+      }
+
+      /* Each name is cut at its own end. The chosen folder is the last name, so the folders above it are cut first. */
+      .value bdi {
+        flex-shrink: 100000;
+        overflow: hidden;
         text-overflow: ellipsis;
+      }
+
+      .value bdi:last-of-type {
+        flex-shrink: 1;
       }
 
       .chip.on:not(:has([aria-pressed])) #main {
@@ -753,7 +780,7 @@ O.styles = [
       }
 
       /* The end of a folder path is its most important part, so a long name is not cut */
-      .option bdi {
+      .option .name {
         overflow-wrap: anywhere;
         white-space: normal;
       }
@@ -810,10 +837,10 @@ U([
   b({ type: Boolean })
 ], O.prototype, "optionsFailed", 2);
 U([
-  h()
+  d()
 ], O.prototype, "_isOpen", 2);
 U([
-  h()
+  d()
 ], O.prototype, "_search", 2);
 U([
   me("#editor")
@@ -821,14 +848,14 @@ U([
 O = U([
   M("umbraco-community-cleanup-filter-chip")
 ], O);
-var Gt = Object.defineProperty, Vt = Object.getOwnPropertyDescriptor, rt = (t) => {
+var Jt = Object.defineProperty, ei = Object.getOwnPropertyDescriptor, dt = (t) => {
   throw TypeError(t);
 }, J = (t, e, i, a) => {
-  for (var s = a > 1 ? void 0 : a ? Vt(e, i) : e, n = t.length - 1, o; n >= 0; n--)
-    (o = t[n]) && (s = (a ? o(e, i, s) : o(s)) || s);
-  return a && s && Gt(e, i, s), s;
-}, Xt = (t, e, i) => e.has(t) || rt("Cannot " + i), jt = (t, e, i) => e.has(t) ? rt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), y = (t, e, i) => (Xt(t, e, "access private method"), i), v, ee, nt, lt, le, W, ct, ut, ht, dt;
-const ze = 5, Qt = {
+  for (var s = a > 1 ? void 0 : a ? ei(e, i) : e, r = t.length - 1, n; r >= 0; r--)
+    (n = t[r]) && (s = (a ? n(e, i, s) : n(s)) || s);
+  return a && s && Jt(e, i, s), s;
+}, ti = (t, e, i) => e.has(t) || dt("Cannot " + i), ii = (t, e, i) => e.has(t) ? dt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), y = (t, e, i) => (ti(t, e, "access private method"), i), v, ee, pt, mt, le, W, ft, bt, gt, vt;
+const Ee = 5, ai = {
   first: N`<path d="M8 3 3 8l5 5M13 3 8 8l5 5" />`,
   previous: N`<path d="M10 3 5 8l5 5" />`,
   next: N`<path d="m6 3 5 5-5 5" />`,
@@ -836,17 +863,17 @@ const ze = 5, Qt = {
 };
 let I = class extends T {
   constructor() {
-    super(...arguments), jt(this, v), this.total = 0, this.page = 1, this.pageSize = j;
+    super(...arguments), ii(this, v), this.total = 0, this.page = 1, this.pageSize = j;
   }
   render() {
     if (this.total === 0)
       return l;
     const t = Math.ceil(this.total / this.pageSize);
-    return r`
+    return o`
       <div class="pager">
-        ${t > 1 ? y(this, v, ut).call(this, t) : l}
+        ${t > 1 ? y(this, v, bt).call(this, t) : l}
         <div class="controls">
-          ${t > 1 ? y(this, v, ht).call(this, t) : l} ${y(this, v, dt).call(this)}
+          ${t > 1 ? y(this, v, gt).call(this, t) : l} ${y(this, v, vt).call(this)}
         </div>
       </div>
     `;
@@ -856,35 +883,35 @@ v = /* @__PURE__ */ new WeakSet();
 ee = function(t) {
   t !== this.page && (this.page = t, this.dispatchEvent(new fe()));
 };
-nt = function(t, e) {
+pt = function(t, e) {
   const i = t.target, a = Math.round(Number(i.value));
   if (!(i.value.trim() !== "" && Number.isFinite(a))) {
     i.value = String(this.page);
     return;
   }
-  const n = Math.min(Math.max(a, 1), e);
-  i.value = String(n), y(this, v, ee).call(this, n);
+  const r = Math.min(Math.max(a, 1), e);
+  i.value = String(r), y(this, v, ee).call(this, r);
 };
-lt = function(t) {
+mt = function(t) {
   const e = t.target;
   this.pageSize = Number(e.value), this.page = 1, this.dispatchEvent(new fe());
 };
 le = function() {
-  return r`<span class="dots" aria-hidden="true">…</span>`;
+  return o`<span class="dots" aria-hidden="true">…</span>`;
 };
 W = function(t, e, i, a) {
-  return r`<button
+  return o`<button
       type="button"
       title=${e}
       aria-label=${e}
       ?disabled=${a}
       @click=${() => y(this, v, ee).call(this, i)}>
-      <svg viewBox="0 0 16 16" aria-hidden="true">${Qt[t]}</svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true">${ai[t]}</svg>
     </button>`;
 };
-ct = function(t) {
+ft = function(t) {
   const e = t === this.page;
-  return r`<button
+  return o`<button
       type="button"
       class="page"
       tabindex=${e ? "-1" : "0"}
@@ -894,33 +921,33 @@ ct = function(t) {
       ${t}
     </button>`;
 };
-ut = function(t) {
-  const e = Math.max(1, this.page - ze), i = Math.min(t, this.page + ze), a = [];
-  for (let o = e; o <= i; o++)
-    a.push(o);
-  const s = this.page <= 1, n = this.page >= t;
-  return r`
+bt = function(t) {
+  const e = Math.max(1, this.page - Ee), i = Math.min(t, this.page + Ee), a = [];
+  for (let n = e; n <= i; n++)
+    a.push(n);
+  const s = this.page <= 1, r = this.page >= t;
+  return o`
       <nav aria-label=${this.localize.term("umbracoCommunityCleanup_pagerPage")}>
         <span class="group">
           ${y(this, v, W).call(this, "first", this.localize.term("umbracoCommunityCleanup_pagerFirst"), 1, s)}
           ${y(this, v, W).call(this, "previous", this.localize.term("umbracoCommunityCleanup_pagerPrevious"), this.page - 1, s)}
           ${e > 1 ? y(this, v, le).call(this) : l}
         </span>
-        ${Me(
+        ${Re(
     a,
-    (o) => o,
-    (o) => y(this, v, ct).call(this, o)
+    (n) => n,
+    (n) => y(this, v, ft).call(this, n)
   )}
         <span class="group">
           ${i < t ? y(this, v, le).call(this) : l}
-          ${y(this, v, W).call(this, "next", this.localize.term("umbracoCommunityCleanup_pagerNext"), this.page + 1, n)}
-          ${y(this, v, W).call(this, "last", this.localize.term("umbracoCommunityCleanup_pagerLast"), t, n)}
+          ${y(this, v, W).call(this, "next", this.localize.term("umbracoCommunityCleanup_pagerNext"), this.page + 1, r)}
+          ${y(this, v, W).call(this, "last", this.localize.term("umbracoCommunityCleanup_pagerLast"), t, r)}
         </span>
       </nav>
     `;
 };
-ht = function(t) {
-  return r`
+gt = function(t) {
+  return o`
       <label>
         ${this.localize.term("umbracoCommunityCleanup_pagerPage")}
         <input
@@ -929,19 +956,19 @@ ht = function(t) {
           max=${t}
           aria-label=${this.localize.term("umbracoCommunityCleanup_pagerGoTo")}
           .value=${String(this.page)}
-          @change=${(e) => y(this, v, nt).call(this, e, t)} />
+          @change=${(e) => y(this, v, pt).call(this, e, t)} />
         ${this.localize.term("umbracoCommunityCleanup_pagerOf", this.localize.number(t))}
       </label>
     `;
 };
-dt = function() {
+vt = function() {
   const t = this.localize.term("umbracoCommunityCleanup_pageSize");
-  return r`
+  return o`
       <label>
         ${t}
-        <select aria-label=${t} @change=${y(this, v, lt)}>
-          ${Te.map(
-    (e) => r`<option value=${e} .selected=${e === this.pageSize}>${e}</option>`
+        <select aria-label=${t} @change=${y(this, v, mt)}>
+          ${Ne.map(
+    (e) => o`<option value=${e} .selected=${e === this.pageSize}>${e}</option>`
   )}
         </select>
       </label>
@@ -1108,16 +1135,16 @@ J([
 I = J([
   M("umbraco-community-cleanup-pager")
 ], I);
-var Zt = Object.defineProperty, Kt = Object.getOwnPropertyDescriptor, pt = (t) => {
+var si = Object.defineProperty, oi = Object.getOwnPropertyDescriptor, yt = (t) => {
   throw TypeError(t);
-}, R = (t, e, i, a) => {
-  for (var s = a > 1 ? void 0 : a ? Kt(e, i) : e, n = t.length - 1, o; n >= 0; n--)
-    (o = t[n]) && (s = (a ? o(e, i, s) : o(s)) || s);
-  return a && s && Zt(e, i, s), s;
-}, mt = (t, e, i) => e.has(t) || pt("Cannot " + i), ie = (t, e, i) => (mt(t, e, "read from private field"), i ? i.call(t) : e.get(t)), Jt = (t, e, i) => e.has(t) ? pt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), H = (t, e, i) => (mt(t, e, "access private method"), i), $, Q, ft, ce, bt, gt;
+}, A = (t, e, i, a) => {
+  for (var s = a > 1 ? void 0 : a ? oi(e, i) : e, r = t.length - 1, n; r >= 0; r--)
+    (n = t[r]) && (s = (a ? n(e, i, s) : n(s)) || s);
+  return a && s && si(e, i, s), s;
+}, _t = (t, e, i) => e.has(t) || yt("Cannot " + i), ie = (t, e, i) => (_t(t, e, "read from private field"), i ? i.call(t) : e.get(t)), ni = (t, e, i) => e.has(t) ? yt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), H = (t, e, i) => (_t(t, e, "access private method"), i), $, Q, wt, ce, xt, $t;
 let S = class extends T {
   constructor() {
-    super(...arguments), Jt(this, $), this.count = 0, this.countOnOtherPages = 0, this.bytes = 0, this.disabled = !1;
+    super(...arguments), ni(this, $), this.count = 0, this.countOnOtherPages = 0, this.bytes = 0, this.disabled = !1;
   }
   willUpdate(t) {
     super.willUpdate(t), ie(this, $, Q) && (this._shown = {
@@ -1129,12 +1156,12 @@ let S = class extends T {
   }
   render() {
     const t = this._shown, e = t?.progress !== void 0;
-    return r`
+    return o`
       <div class="space" ?data-open=${ie(this, $, Q)} ?inert=${!ie(this, $, Q)}>
         <div class="clip">
           <div class="bar" ?data-progress=${e}>
             <div class="text" role="status">
-              ${t?.progress ? H(this, $, bt).call(this, t.progress) : H(this, $, gt).call(this, t?.count ?? 0, t?.countOnOtherPages ?? 0, t?.bytes ?? 0)}
+              ${t?.progress ? H(this, $, xt).call(this, t.progress) : H(this, $, $t).call(this, t?.count ?? 0, t?.countOnOtherPages ?? 0, t?.bytes ?? 0)}
             </div>
             <div class="actions" ?hidden=${e}><slot></slot></div>
           </div>
@@ -1147,30 +1174,30 @@ $ = /* @__PURE__ */ new WeakSet();
 Q = function() {
   return this.count > 0 || this.progress !== void 0;
 };
-ft = function() {
+wt = function() {
   this.dispatchEvent(new CustomEvent("clear-selection"));
 };
 ce = function(t, e) {
   return this.localize.term(t, e, this.localize.number(e));
 };
-bt = function(t) {
+xt = function(t) {
   const e = this.localize.term(
     t.term,
     this.localize.number(t.done),
     this.localize.number(t.total)
   );
-  return r`
+  return o`
       <div class="fill" style="width: ${t.done / Math.max(1, t.total) * 100}%"></div>
       <strong class="info">${e}</strong>
-      ${t.needsOpenPage ? r`<span class="hint">${this.localize.term("umbracoCommunityCleanup_keepPageOpen")}</span>` : l}
+      ${t.needsOpenPage ? o`<span class="hint">${this.localize.term("umbracoCommunityCleanup_keepPageOpen")}</span>` : l}
     `;
 };
-gt = function(t, e, i) {
-  return r`
+$t = function(t, e, i) {
+  return o`
       <span class="info">
         <strong>${H(this, $, ce).call(this, "umbracoCommunityCleanup_selected", t)}</strong>
-        ${e > 0 ? r`<span>${H(this, $, ce).call(this, "umbracoCommunityCleanup_selectedOnOtherPages", e)}</span>` : l}
-        ${i > 0 ? r`<span>${Dt(i, { culture: this.localize.lang() })}</span>` : l}
+        ${e > 0 ? o`<span>${H(this, $, ce).call(this, "umbracoCommunityCleanup_selectedOnOtherPages", e)}</span>` : l}
+        ${i > 0 ? o`<span>${Nt(i, { culture: this.localize.lang() })}</span>` : l}
       </span>
       <uui-button
         compact
@@ -1178,7 +1205,7 @@ gt = function(t, e, i) {
         look="secondary"
         label=${this.localize.term("umbracoCommunityCleanup_clearSelection")}
         ?disabled=${this.disabled}
-        @click=${H(this, $, ft)}></uui-button>
+        @click=${H(this, $, wt)}></uui-button>
     `;
 };
 S.styles = [
@@ -1305,38 +1332,38 @@ S.styles = [
       }
     `
 ];
-R([
+A([
   b({ type: Number })
 ], S.prototype, "count", 2);
-R([
+A([
   b({ type: Number })
 ], S.prototype, "countOnOtherPages", 2);
-R([
+A([
   b({ type: Number })
 ], S.prototype, "bytes", 2);
-R([
+A([
   b({ type: Boolean })
 ], S.prototype, "disabled", 2);
-R([
+A([
   b({ attribute: !1 })
 ], S.prototype, "progress", 2);
-R([
-  h()
+A([
+  d()
 ], S.prototype, "_shown", 2);
-S = R([
+S = A([
   M("umbraco-community-cleanup-selection-bar")
 ], S);
-var ei = Object.defineProperty, ti = Object.getOwnPropertyDescriptor, vt = (t) => {
+var ri = Object.defineProperty, li = Object.getOwnPropertyDescriptor, Ct = (t) => {
   throw TypeError(t);
-}, V = (t, e, i, a) => {
-  for (var s = a > 1 ? void 0 : a ? ti(e, i) : e, n = t.length - 1, o; n >= 0; n--)
-    (o = t[n]) && (s = (a ? o(e, i, s) : o(s)) || s);
-  return a && s && ei(e, i, s), s;
-}, $e = (t, e, i) => e.has(t) || vt("Cannot " + i), Se = (t, e, i) => ($e(t, e, "read from private field"), e.get(t)), ke = (t, e, i) => e.has(t) ? vt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), ue = (t, e, i, a) => ($e(t, e, "write to private field"), e.set(t, i), i), ae = (t, e, i) => ($e(t, e, "access private method"), i), P, q, yt, he;
-const ii = 500;
+}, X = (t, e, i, a) => {
+  for (var s = a > 1 ? void 0 : a ? li(e, i) : e, r = t.length - 1, n; r >= 0; r--)
+    (n = t[r]) && (s = (a ? n(e, i, s) : n(s)) || s);
+  return a && s && ri(e, i, s), s;
+}, ze = (t, e, i) => e.has(t) || Ct("Cannot " + i), Oe = (t, e, i) => (ze(t, e, "read from private field"), e.get(t)), Pe = (t, e, i) => e.has(t) ? Ct("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), ue = (t, e, i, a) => (ze(t, e, "write to private field"), e.set(t, i), i), ae = (t, e, i) => (ze(t, e, "access private method"), i), P, q, zt, he;
+const ci = 500;
 let F = class extends T {
   constructor() {
-    super(...arguments), ke(this, q), this.bytes = 0, this.unitText = () => "", ke(this, P);
+    super(...arguments), Pe(this, q), this.bytes = 0, this.unitText = () => "", Pe(this, P);
   }
   willUpdate(t) {
     if (super.willUpdate(t), !t.has("count") && !t.has("bytes"))
@@ -1350,13 +1377,13 @@ let F = class extends T {
       this._shown = e;
       return;
     }
-    ae(this, q, yt).call(this, this._shown, e);
+    ae(this, q, zt).call(this, this._shown, e);
   }
   disconnectedCallback() {
     super.disconnectedCallback(), ae(this, q, he).call(this), this.count !== void 0 && (this._shown = { count: this.count, bytes: this.bytes });
   }
   render() {
-    return !this._shown || this.count === void 0 ? r`<div class="number" aria-hidden="true">&nbsp;</div>` : r`
+    return !this._shown || this.count === void 0 ? o`<div class="number" aria-hidden="true">&nbsp;</div>` : o`
       <div class="number" aria-hidden="true">
         ${this.localize.number(this._shown.count)}
         <small>${this.unitText(this._shown.count, this._shown.bytes)}</small>
@@ -1369,18 +1396,18 @@ let F = class extends T {
 };
 P = /* @__PURE__ */ new WeakMap();
 q = /* @__PURE__ */ new WeakSet();
-yt = function(t, e) {
+zt = function(t, e) {
   const i = performance.now(), a = (s) => {
-    const n = Math.min(1, Math.max(0, (s - i) / ii)), o = 1 - (1 - n) ** 3;
+    const r = Math.min(1, Math.max(0, (s - i) / ci)), n = 1 - (1 - r) ** 3;
     this._shown = {
-      count: Math.round(t.count + (e.count - t.count) * o),
-      bytes: t.bytes + (e.bytes - t.bytes) * o
-    }, ue(this, P, n < 1 ? window.requestAnimationFrame(a) : void 0);
+      count: Math.round(t.count + (e.count - t.count) * n),
+      bytes: t.bytes + (e.bytes - t.bytes) * n
+    }, ue(this, P, r < 1 ? window.requestAnimationFrame(a) : void 0);
   };
   ue(this, P, window.requestAnimationFrame(a));
 };
 he = function() {
-  Se(this, P) !== void 0 && (window.cancelAnimationFrame(Se(this, P)), ue(this, P, void 0));
+  Oe(this, P) !== void 0 && (window.cancelAnimationFrame(Oe(this, P)), ue(this, P, void 0));
 };
 F.styles = [
   k`
@@ -1413,36 +1440,36 @@ F.styles = [
       }
     `
 ];
-V([
+X([
   b({ type: Number })
 ], F.prototype, "count", 2);
-V([
+X([
   b({ type: Number })
 ], F.prototype, "bytes", 2);
-V([
+X([
   b({ attribute: !1 })
 ], F.prototype, "unitText", 2);
-V([
-  h()
+X([
+  d()
 ], F.prototype, "_shown", 2);
-F = V([
+F = X([
   M("umbraco-community-cleanup-summary")
 ], F);
-var ai = Object.getOwnPropertyDescriptor, _t = (t) => {
+var ui = Object.getOwnPropertyDescriptor, St = (t) => {
   throw TypeError(t);
-}, si = (t, e, i, a) => {
-  for (var s = a > 1 ? void 0 : a ? ai(e, i) : e, n = t.length - 1, o; n >= 0; n--)
-    (o = t[n]) && (s = o(s) || s);
+}, hi = (t, e, i, a) => {
+  for (var s = a > 1 ? void 0 : a ? ui(e, i) : e, r = t.length - 1, n; r >= 0; r--)
+    (n = t[r]) && (s = n(s) || s);
   return s;
-}, oi = (t, e, i) => e.has(t) || _t("Cannot " + i), ri = (t, e, i) => e.has(t) ? _t("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), ni = (t, e, i) => (oi(t, e, "access private method"), i), de, wt;
-const Ee = 180, li = 200;
-let pe = class extends Re {
+}, di = (t, e, i) => e.has(t) || St("Cannot " + i), pi = (t, e, i) => e.has(t) ? St("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), mi = (t, e, i) => (di(t, e, "access private method"), i), de, kt;
+const De = 180, fi = 200;
+let pe = class extends Ie {
   constructor() {
-    super(...arguments), ri(this, de);
+    super(...arguments), pi(this, de);
   }
   /** Fades the row out. The caller then takes it out of `items` and calls `closeGap`. */
   async fadeOutRow(t) {
-    const e = ni(this, de, wt).call(this, t);
+    const e = mi(this, de, kt).call(this, t);
     if (!e || !K())
       return;
     const i = e.animate(
@@ -1450,10 +1477,10 @@ let pe = class extends Re {
         { opacity: 1, transform: "none" },
         { opacity: 0, transform: "translateX(28px)" }
       ],
-      { duration: Ee, easing: "cubic-bezier(0.2, 0, 1, 0.9)", fill: "forwards" }
+      { duration: De, easing: "cubic-bezier(0.2, 0, 1, 0.9)", fill: "forwards" }
     );
     await Promise.race([i.finished.catch(() => {
-    }), Ae(Ee * 2)]);
+    }), Be(De * 2)]);
     const a = [];
     let s = e.nextElementSibling;
     for (; s; )
@@ -1464,18 +1491,18 @@ let pe = class extends Re {
     if (K())
       for (const e of t.rowsBelow)
         e.animate([{ transform: `translateY(${t.height}px)` }, { transform: "translateY(0)" }], {
-          duration: li,
-          easing: Ft,
+          duration: fi,
+          easing: It,
           composite: "add"
         });
   }
 };
 de = /* @__PURE__ */ new WeakSet();
-wt = function(t) {
+kt = function(t) {
   return this.shadowRoot?.querySelector(`uui-table-row[data-sortable-id="${CSS.escape(t)}"]`) ?? void 0;
 };
 pe.styles = [
-  ...Re.styles,
+  ...Ie.styles,
   k`
       uui-table {
         box-shadow: none;
@@ -1493,7 +1520,7 @@ pe.styles = [
       }
 
       /* Names that editors write. Without the break a long one with no spaces widens its column. */
-      uui-table-cell [dir="auto"] {
+      uui-table-cell :is([dir="auto"], bdi) {
         overflow-wrap: anywhere;
       }
 
@@ -1593,15 +1620,15 @@ pe.styles = [
       }
     `
 ];
-pe = si([
+pe = hi([
   M("umbraco-community-cleanup-table")
 ], pe);
-var ci = Object.defineProperty, m = (t, e, i, a) => {
-  for (var s = void 0, n = t.length - 1, o; n >= 0; n--)
-    (o = t[n]) && (s = o(e, i, s) || s);
-  return s && ci(e, i, s), s;
+var bi = Object.defineProperty, m = (t, e, i, a) => {
+  for (var s = void 0, r = t.length - 1, n; r >= 0; r--)
+    (n = t[r]) && (s = n(e, i, s) || s);
+  return s && bi(e, i, s), s;
 };
-const ui = 10, hi = 300, di = 20, pi = 90, mi = 1500, fi = 400, bi = 403, gi = 500, vi = [400, 401, 403, 404, 405, 409, 411, 413, 415, 429, 521, 522, 523, 525, 526, 530], yi = {
+const gi = 10, vi = 300, yi = 20, _i = 90, wi = 1500, xi = 400, $i = 403, Ci = 500, zi = [400, 401, 403, 404, 405, 409, 411, 413, 415, 429, 521, 522, 523, 525, 526, 530], Si = {
   content: "sections_content",
   media: "sections_media",
   settings: "sections_settings",
@@ -1625,14 +1652,11 @@ const ui = 10, hi = 300, di = 20, pi = 90, mi = 1500, fi = 400, bi = 403, gi = 5
     progress: "umbracoCommunityCleanup_progressRemoving",
     notDone: "umbracoCommunityCleanup_notRemovedBecause"
   }
-}, Oe = "page", Pe = "pageSize", De = "orderBy", Fe = "desc";
-function _i(t) {
-  return `⁨${t}⁩`;
+}, Fe = "page", Me = "pageSize", Te = "orderBy", Ae = "desc";
+function Bi(t, e) {
+  return t <= yi ? 1 : e;
 }
-function Mi(t, e) {
-  return t <= di ? 1 : e;
-}
-function Ti(t, e) {
+function Ui(t, e) {
   const i = [];
   for (let a = 0; a < t.length; a += e)
     i.push(t.slice(a, a + e));
@@ -1642,7 +1666,7 @@ class f extends T {
   constructor() {
     super(), this._items = [], this._total = 0, this._page = 1, this._pageSize = j, this._orderBy = "", this._orderDescending = !1, this._loading = !1, this._loaded = !1, this._optionsFailed = !1, this._selection = [], this._busy = !1, this._isDeleteForbidden = !1, this._startingAnalysis = !1, this._tableItems = [], this._totalBytes = 0, this._isComparable = !1, this.selectedItems = /* @__PURE__ */ new Map(), this.#t = /* @__PURE__ */ new Map(), this.tableConfig = {
       allowSelection: !0
-    }, this.#i = 0, this.#s = "", this.#o = !1, this.#l = !1, this.#r = 0, this.#e = !1, this.consumeContext(zt, (e) => {
+    }, this.#i = 0, this.#s = "", this.#o = !1, this.#l = !1, this.#n = 0, this.#e = !1, this.consumeContext(Dt, (e) => {
       this.notificationContext = e ?? this.notificationContext;
     });
   }
@@ -1652,14 +1676,14 @@ class f extends T {
   #o;
   #l;
   #a;
-  #r;
-  #e;
   #n;
+  #e;
+  #r;
   connectedCallback() {
     super.connectedCallback(), this.#y(), this.firstLoad();
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), window.clearTimeout(this.#n), this.#e = !0;
+    super.disconnectedCallback(), window.clearTimeout(this.#r), this.#e = !0;
   }
   get hasLeft() {
     return this.#e;
@@ -1676,22 +1700,22 @@ class f extends T {
     return 0;
   }
   request(e) {
-    return St(this, e, { disableNotifications: !0 });
+    return Ft(this, e, { disableNotifications: !0 });
   }
   async requestFilterOptions(e) {
-    this.#r++;
-    const i = this.#r, { data: a, error: s } = await this.request(e);
-    if (i === this.#r) {
+    this.#n++;
+    const i = this.#n, { data: a, error: s } = await this.request(e);
+    if (i === this.#n) {
       if (a)
         return this._optionsFailed = !1, a;
-      this._optionsFailed = !Ce.isUmbCancelError(s);
+      this._optionsFailed = !Se.isUmbCancelError(s);
     }
   }
   countTerm(e, i) {
     return this.localize.term(e, i, this.localize.number(i));
   }
   nameOf(e, i) {
-    const a = this.selectedItems.get(e) ?? this._items.find((o) => o.id === e), s = a ? this.itemName(a) : "";
+    const a = this.selectedItems.get(e) ?? this._items.find((n) => n.id === e), s = a ? this.itemName(a) : "";
     return i || s || this.localize.term("umbracoCommunityCleanup_unknownName");
   }
   #y() {
@@ -1700,18 +1724,18 @@ class f extends T {
     this.#l = !0, this.#s = this._orderBy, this.#o = this._orderDescending;
     const e = new URLSearchParams(window.location.search);
     this.#a = e.toString() ? "order" : void 0;
-    const i = Number(e.get(Oe));
+    const i = Number(e.get(Fe));
     Number.isInteger(i) && i > 1 && (this._page = i);
-    const a = Number(e.get(Pe));
-    Te.includes(a) && (this._pageSize = a);
-    const s = e.get(De);
-    s && (this._orderBy = s, this._orderDescending = e.get(Fe) === "true"), this.readFilterState(e);
+    const a = Number(e.get(Me));
+    Ne.includes(a) && (this._pageSize = a);
+    const s = e.get(Te);
+    s && (this._orderBy = s, this._orderDescending = e.get(Ae) === "true"), this.readFilterState(e);
   }
   #_() {
     if (!this.isConnected)
       return;
     const e = new URLSearchParams();
-    this._page > 1 && e.set(Oe, String(this._page)), this._pageSize !== j && e.set(Pe, String(this._pageSize)), this._orderBy === this.#s && this._orderDescending === this.#o || (e.set(De, this._orderBy), e.set(Fe, String(this._orderDescending))), this.writeFilterState(e);
+    this._page > 1 && e.set(Fe, String(this._page)), this._pageSize !== j && e.set(Me, String(this._pageSize)), this._orderBy === this.#s && this._orderDescending === this.#o || (e.set(Te, this._orderBy), e.set(Ae, String(this._orderDescending))), this.writeFilterState(e);
     const a = e.toString(), s = window.location.pathname + (a ? `?${a}` : "");
     s !== window.location.pathname + window.location.search && window.history.replaceState(window.history.state, "", s);
   }
@@ -1723,23 +1747,23 @@ class f extends T {
     if (e !== this.#i)
       return;
     if (this._loading = !1, !a) {
-      if (Ce.isUmbCancelError(s))
+      if (Se.isUmbCancelError(s))
         return;
-      const o = this.#c(s);
-      if (o === fi && this.#a) {
+      const n = this.#c(s);
+      if (n === xi && this.#a) {
         this.#w(), this.loadPage(), this.loadFilterOptions();
         return;
       }
-      this._loadError = o === bi ? "forbidden" : "failed";
+      this._loadError = n === $i ? "forbidden" : "failed";
       return;
     }
     this.#a = void 0, this._loadError = void 0;
-    const n = Math.max(1, Math.ceil(a.total / this._pageSize));
-    if (a.items.length === 0 && this._page > n) {
-      this._page = n, this.loadPage();
+    const r = Math.max(1, Math.ceil(a.total / this._pageSize));
+    if (a.items.length === 0 && this._page > r) {
+      this._page = r, this.loadPage();
       return;
     }
-    this.itemsLoaded(a), this._items = a.items, this._total = a.total, this._totalBytes = this.totalBytes(a), this._isComparable = !i, this._tableItems = a.items.map((o) => this.buildRow(o)), this._loaded = !0;
+    this.itemsLoaded(a), this._items = a.items, this._total = a.total, this._totalBytes = this.totalBytes(a), this._isComparable = !i, this._tableItems = a.items.map((n) => this.buildRow(n)), this._loaded = !0;
   }
   #w() {
     if (this.#a === "order") {
@@ -1749,14 +1773,14 @@ class f extends T {
     this.readFilterState(new URLSearchParams()), this.#a = void 0;
   }
   #c(e) {
-    return kt.isUmbApiError(e) ? e.status : e?.status;
+    return Mt.isUmbApiError(e) ? e.status : e?.status;
   }
   applyFilters() {
-    window.clearTimeout(this.#n), this._page = 1, this.clearSelection(), this.#t.clear(), this.loadPage(), this.loadFilterOptions();
+    window.clearTimeout(this.#r), this._page = 1, this.clearSelection(), this.#t.clear(), this.loadPage(), this.loadFilterOptions();
   }
   #x(e) {
-    if (window.clearTimeout(this.#n), e.type === "text") {
-      this.#n = window.setTimeout(() => this.applyFilters(), hi);
+    if (window.clearTimeout(this.#r), e.type === "text") {
+      this.#r = window.setTimeout(() => this.applyFilters(), vi);
       return;
     }
     this.applyFilters();
@@ -1820,30 +1844,30 @@ class f extends T {
       serverErrorCount: 0,
       noAnswerCount: 0,
       hasLeft: !1
-    }, a = se[e.verb].progress, s = e.parts.flat().length, n = [];
-    let o = 0, g = 0, p = Promise.resolve();
+    }, a = se[e.verb].progress, s = e.parts.flat().length, r = [];
+    let n = 0, g = 0, p = Promise.resolve();
     this.#S();
-    for (const u of e.skipped ?? [])
-      this.#d(e.verb, u.id, u.shortReason ?? String(u.reason));
-    this._progress = { term: a, done: o, total: s, needsOpenPage: !0 };
-    for (const u of e.parts) {
+    for (const h of e.skipped ?? [])
+      this.#d(e.verb, h.id, h.shortReason ?? String(h.reason));
+    this._progress = { term: a, done: n, total: s, needsOpenPage: !0 };
+    for (const h of e.parts) {
       if (this.#e) {
         i.hasLeft = !0;
         break;
       }
-      const { data: w, error: X } = await this.request(e.send(u));
-      if (o += u.length, !w) {
-        this.#E(i, u.length, this.#c(X));
+      const { data: w, error: V } = await this.request(e.send(h));
+      if (n += h.length, !w) {
+        this.#E(i, h.length, this.#c(V));
         break;
       }
-      const A = w.results.map((x) => e.readResult(x)), L = A.filter((x) => !x.reason).map((x) => x.id), C = A.filter((x) => x.reason);
-      g += L.length, n.push(...C), this._progress = { term: a, done: o, total: s, needsOpenPage: !0 };
+      const R = w.results.map((x) => e.readResult(x)), L = R.filter((x) => !x.reason).map((x) => x.id), C = R.filter((x) => x.reason);
+      g += L.length, r.push(...C), this._progress = { term: a, done: n, total: s, needsOpenPage: !0 };
       for (const x of C)
         this.#d(e.verb, x.id, x.reason ?? "");
-      const xt = this.#i;
-      p = p.then(() => this.#k(L, xt));
+      const Et = this.#i;
+      p = p.then(() => this.#k(L, Et));
     }
-    await p, i.notProcessedCount += s - o, this._progress = void 0, g > 0 && !this.#e && this._statusElement?.reload(), await this.#D(e, g, n, i);
+    await p, i.notProcessedCount += s - n, this._progress = void 0, g > 0 && !this.#e && this._statusElement?.reload(), await this.#D(e, g, r, i);
   }
   #d(e, i, a) {
     this.#t.set(i, this.localize.term(se[e].notDone, a)), this._selection = this._selection.filter((s) => s !== i), this.#p(i);
@@ -1863,20 +1887,20 @@ class f extends T {
   }
   renderReason(e) {
     const i = this.reasonOf(e);
-    return i ? r`<div class="reason">${i}</div>` : l;
+    return i ? o`<div class="reason">${i}</div>` : l;
   }
   async #k(e, i) {
     if (this.#e)
       return;
-    const a = this._items.map((o) => o.id).filter((o) => e.includes(o)), s = e.filter((o) => !a.includes(o));
-    for (const o of s)
-      this.#m(o, i);
-    const n = Math.min(pi, mi / Math.max(1, a.length));
+    const a = this._items.map((n) => n.id).filter((n) => e.includes(n)), s = e.filter((n) => !a.includes(n));
+    for (const n of s)
+      this.#m(n, i);
+    const r = Math.min(_i, wi / Math.max(1, a.length));
     await Promise.all(
-      a.map(async (o, g) => {
-        K() && await Ae(g * n);
-        const p = await this._table?.fadeOutRow(o);
-        this.#m(o, i), await this.updateComplete, await this._table?.updateComplete, p && this._table?.closeGap(p);
+      a.map(async (n, g) => {
+        K() && await Be(g * r);
+        const p = await this._table?.fadeOutRow(n);
+        this.#m(n, i), await this.updateComplete, await this._table?.updateComplete, p && this._table?.closeGap(p);
       })
     );
   }
@@ -1885,11 +1909,11 @@ class f extends T {
     this._items = this._items.filter((s) => s.id !== e), this._tableItems = this._tableItems.filter((s) => s.id !== e), this._selection = this._selection.filter((s) => s !== e), i === this.#i && (this._total = Math.max(0, this._total - 1), this._totalBytes = Math.max(0, this._totalBytes - (a ? this.itemBytes(a) : 0)));
   }
   #E(e, i, a) {
-    if (a !== void 0 && vi.includes(a)) {
+    if (a !== void 0 && zi.includes(a)) {
       e.notProcessedCount += i;
       return;
     }
-    if (a === gi) {
+    if (a === Ci) {
       e.serverErrorCount += i;
       return;
     }
@@ -1912,10 +1936,10 @@ class f extends T {
     return this._analysisStatus !== void 0 && !this._analysisStatus.lastAnalysisFinished;
   }
   #O(e) {
-    const { status: i, isFirst: a, hasFinished: s } = e.detail, n = this.#f;
+    const { status: i, isFirst: a, hasFinished: s } = e.detail, r = this.#f;
     if (this._analysisStatus = i, !!i.lastAnalysisFinished) {
       if (s) {
-        this._isComparable = !1, this._loaded = this._loaded && !n, this.afterChange();
+        this._isComparable = !1, this._loaded = this._loaded && !r, this.afterChange();
         return;
       }
       a && this.loadFilterOptions();
@@ -1925,7 +1949,7 @@ class f extends T {
     this._startingAnalysis = !0, await this._statusElement?.runAnalysis(), this._startingAnalysis = !1;
   }
   renderNotice(e) {
-    return r`<div class="notice ${e.level}">${e.text}</div>`;
+    return o`<div class="notice ${e.level}">${e.text}</div>`;
   }
   renderDeleteForbidden() {
     return this._isDeleteForbidden ? this.renderNotice({ level: "warning", text: this.localize.term("umbracoCommunityCleanup_deleteForbiddenNotice") }) : l;
@@ -1933,7 +1957,7 @@ class f extends T {
   async confirmItems(e) {
     if (this.#e)
       return !1;
-    const i = se[e.verb], a = e.willProcess.length, s = e.willNotProcess.length, n = this.localize.term(i.will, this.localize.number(a)), o = this.localize.term(i.willNot, this.localize.number(s)), g = a > 0 && s > 0, p = r`
+    const i = se[e.verb], a = e.willProcess.length, s = e.willNotProcess.length, r = this.localize.term(i.will, this.localize.number(a)), n = this.localize.term(i.willNot, this.localize.number(s)), g = a > 0 && s > 0, p = o`
       <style>
         /* With many warnings only the list gets smaller, so the headline and the buttons stay in a low window */
         .cleanup-dialog {
@@ -1997,28 +2021,28 @@ class f extends T {
       <div class="cleanup-dialog">
         <div class="texts">
           <p>${e.text}</p>
-          ${(e.warnings ?? []).map((u) => this.renderNotice(u))}
+          ${(e.warnings ?? []).map((h) => this.renderNotice(h))}
           <p class="summary">
-            ${n}${s > 0 ? r` · ${o}` : l}
+            ${r}${s > 0 ? o` · ${n}` : l}
           </p>
         </div>
         <div class="list">
-          ${a > 0 ? r`
-                ${g ? r`<h5>${n}</h5>` : l}
+          ${a > 0 ? o`
+                ${g ? o`<h5>${r}</h5>` : l}
                 <ul>
                   ${e.willProcess.map(
-      (u) => r`<li>
-                      <span dir="auto">${u.name}</span>
-                      ${(u.notes ?? []).map((w) => this.renderNotice(w))}
+      (h) => o`<li>
+                      <span dir="auto">${h.name}</span>
+                      ${(h.notes ?? []).map((w) => this.renderNotice(w))}
                     </li>`
     )}
                 </ul>
               ` : l}
-          ${s > 0 ? r`
-                ${g ? r`<h5>${o}</h5>` : l}
+          ${s > 0 ? o`
+                ${g ? o`<h5>${n}</h5>` : l}
                 <ul>
                   ${e.willNotProcess.map(
-      (u) => r`<li><span dir="auto">${u.name}</span>: ${u.reason}</li>`
+      (h) => o`<li><span dir="auto">${h.name}</span>: ${h.reason}</li>`
     )}
                 </ul>
               ` : l}
@@ -2027,14 +2051,14 @@ class f extends T {
     `;
     if (a === 0) {
       try {
-        await $t(this, { headline: e.headline, content: p });
+        await Ot(this, { headline: e.headline, content: p });
       } catch {
         return !1;
       }
       return !1;
     }
     try {
-      await Ct(this, {
+      await Pt(this, {
         headline: e.headline,
         content: p,
         color: "danger",
@@ -2052,17 +2076,17 @@ class f extends T {
         message: e.doneMessage(i)
       }
     }), await this.afterChange();
-    const n = a.filter((C) => !this.#F(C.id)), o = n.slice(0, ui).map((C) => `${_i(C.name)}: ${C.reason}`), g = n.length - o.length;
-    g > 0 && o.push(this.localize.term("umbracoCommunityCleanup_moreLines", this.localize.number(g)));
-    const { notProcessedCount: p, serverErrorCount: u, noAnswerCount: w, hasLeft: X } = s;
+    const r = a.filter((C) => !this.#F(C.id)), n = r.slice(0, gi).map((C) => `${Ue(C.name)}: ${C.reason}`), g = r.length - n.length;
+    g > 0 && n.push(this.localize.term("umbracoCommunityCleanup_moreLines", this.localize.number(g)));
+    const { notProcessedCount: p, serverErrorCount: h, noAnswerCount: w, hasLeft: V } = s;
     if (p > 0) {
-      const C = X ? "umbracoCommunityCleanup_notSentAfterLeaving" : "umbracoCommunityCleanup_notSent";
-      o.push(this.countTerm(C, p));
+      const C = V ? "umbracoCommunityCleanup_notSentAfterLeaving" : "umbracoCommunityCleanup_notSent";
+      n.push(this.countTerm(C, p));
     }
-    const A = e.failedHeadline(a.length + p), L = a.length > n.length;
-    L && o.push(this.localize.term("umbracoCommunityCleanup_reasonsInList")), n.length > 0 || p > 0 ? this.notificationContext?.stay("danger", { data: { headline: A, message: o.join(`
-`) } }) : L && this.notificationContext?.peek("danger", { data: { headline: A, message: o.join(`
-`) } }), u > 0 && this.#b("umbracoCommunityCleanup_serverErrorHeadline", "umbracoCommunityCleanup_serverError", u), w > 0 && this.#b("umbracoCommunityCleanup_noAnswerHeadline", "umbracoCommunityCleanup_noAnswer", w);
+    const R = e.failedHeadline(a.length + p), L = a.length > r.length;
+    L && n.push(this.localize.term("umbracoCommunityCleanup_reasonsInList")), r.length > 0 || p > 0 ? this.notificationContext?.stay("danger", { data: { headline: R, message: n.join(`
+`) } }) : L && this.notificationContext?.peek("danger", { data: { headline: R, message: n.join(`
+`) } }), h > 0 && this.#b("umbracoCommunityCleanup_serverErrorHeadline", "umbracoCommunityCleanup_serverError", h), w > 0 && this.#b("umbracoCommunityCleanup_noAnswerHeadline", "umbracoCommunityCleanup_noAnswer", w);
   }
   #F(e) {
     return !this.isConnected || this._loadError ? !1 : this.#t.has(e) && this._items.some((i) => i.id === e);
@@ -2078,26 +2102,26 @@ class f extends T {
   failedText(e) {
     return e ? `${this.localize.term("umbracoCommunityCleanup_statusFailed")} (${e})` : this.localize.term("umbracoCommunityCleanup_statusFailedSeeLog");
   }
-  buildOptions(e, i, a, s, n) {
+  buildOptions(e, i, a, s, r) {
     if (!e)
       return;
-    const o = /* @__PURE__ */ new Map();
+    const n = /* @__PURE__ */ new Map();
     for (const p of e) {
-      const u = a(p);
-      o.set(u, (o.get(u) ?? 0) + 1);
+      const h = a(p);
+      n.set(h, (n.get(h) ?? 0) + 1);
     }
     return e.map((p) => {
-      const u = a(p), w = s?.(p);
-      return { name: (o.get(u) ?? 0) > 1 && w ? `${u} (${w})` : u, value: i(p), count: n?.(p) };
+      const h = a(p), w = s?.(p);
+      return { name: (n.get(h) ?? 0) > 1 && w ? `${h} (${w})` : h, value: i(p), count: r?.(p) };
     });
   }
   #M() {
-    return r`
+    return o`
       <div class="filters" ?inert=${this._busy} role="group" aria-label=${this.localize.term("umbracoCommunityCleanup_filters")}>
-        ${Me(
+        ${Re(
       this.filters,
       (e) => e.key,
-      (e) => r`
+      (e) => o`
             <umbraco-community-cleanup-filter-chip
               .optionsFailed=${this._optionsFailed}
               .filter=${{
@@ -2108,7 +2132,7 @@ class f extends T {
       }}></umbraco-community-cleanup-filter-chip>
           `
     )}
-        ${this.hasFilters() ? r`<uui-button
+        ${this.hasFilters() ? o`<uui-button
               compact
               class="clear-filters"
               label=${this.localize.term("umbracoCommunityCleanup_clearFilters")}
@@ -2117,11 +2141,11 @@ class f extends T {
     `;
   }
   #T(e) {
-    const i = new Set(this._items.map((n) => n.id)), a = this._selection.filter((n) => !i.has(n)).length;
+    const i = new Set(this._items.map((r) => r.id)), a = this._selection.filter((r) => !i.has(r)).length;
     let s = 0;
-    for (const n of this.selectedItems.values())
-      s += this.itemBytes(n);
-    return r`
+    for (const r of this.selectedItems.values())
+      s += this.itemBytes(r);
+    return o`
       <umbraco-community-cleanup-selection-bar
         slot="footer"
         .count=${this._selection.length}
@@ -2134,8 +2158,8 @@ class f extends T {
       </umbraco-community-cleanup-selection-bar>
     `;
   }
-  #R() {
-    return !this._optionsFailed || this._loadError ? l : r`
+  #A() {
+    return !this._optionsFailed || this._loadError ? l : o`
       <div class="notice warning options-notice" role="status">
         <span>${this.localize.term("umbracoCommunityCleanup_optionsFailed")}</span>
         <uui-button
@@ -2150,9 +2174,9 @@ class f extends T {
   hasNarrowingFilters() {
     return this.hasFilters();
   }
-  #A(e) {
+  #R(e) {
     if (this.hasNarrowingFilters())
-      return r`
+      return o`
         <umbraco-community-cleanup-empty-state
           drawing="search"
           headline=${this.localize.term("umbracoCommunityCleanup_emptyFilteredHeadline")}
@@ -2164,7 +2188,7 @@ class f extends T {
         </umbraco-community-cleanup-empty-state>
       `;
     const i = this.localize.term("umbracoCommunityCleanup_emptyHeadline"), a = e.hiddenItems;
-    return a && a.names.length > 0 ? r`
+    return a && a.names.length > 0 ? o`
         <umbraco-community-cleanup-empty-state
           headline=${i}
           text=${this.localize.term("umbracoCommunityCleanup_emptyHidden", a.names.join(", "))}>
@@ -2175,31 +2199,31 @@ class f extends T {
       a.show(), this.applyFilters();
     }}></uui-button>
         </umbraco-community-cleanup-empty-state>
-      ` : r`
+      ` : o`
       <umbraco-community-cleanup-empty-state headline=${i} text=${e.emptyText}>
         <uui-button
           look="outline"
-          href=${`section/${Ot}/dashboard/overview`}
+          href=${`section/${At}/dashboard/overview`}
           label=${this.localize.term("umbracoCommunityCleanup_openOverview")}></uui-button>
       </umbraco-community-cleanup-empty-state>
     `;
   }
   #N(e) {
     const i = this._analysisStatus;
-    return i?.isRunning ? r`
+    return i?.isRunning ? o`
         <umbraco-community-cleanup-empty-state
           drawing="search"
           working
           headline=${this.localize.term("umbracoCommunityCleanup_firstRunHeadline")}
           text=${`${e.firstRunText} ${this.localize.term("umbracoCommunityCleanup_firstRunLeave")}`}>
         </umbraco-community-cleanup-empty-state>
-      ` : i?.isQueued ? r`
+      ` : i?.isQueued ? o`
         <umbraco-community-cleanup-empty-state
           drawing="search"
           headline=${this.localize.term("umbracoCommunityCleanup_firstRunQueuedHeadline")}
           text=${this.localize.term("umbracoCommunityCleanup_firstRunQueued")}>
         </umbraco-community-cleanup-empty-state>
-      ` : r`
+      ` : o`
       <umbraco-community-cleanup-empty-state
         drawing="search"
         headline=${this.localize.term("umbracoCommunityCleanup_analysisNever")}
@@ -2218,7 +2242,7 @@ class f extends T {
     return e.analysis !== void 0 && !this._analysisStatus && this._total === 0;
   }
   #I(e) {
-    return this._loadError === "failed" ? r`
+    return this._loadError === "failed" ? o`
         <div class="state-message">
           <p>${this.localize.term("umbracoCommunityCleanup_loadFailed")}</p>
           <uui-button
@@ -2228,8 +2252,8 @@ class f extends T {
       this.loadFilterOptions(), this.loadPage();
     }}></uui-button>
         </div>
-      ` : !this._loaded || this.#g(e) ? r`<div class="state-message"><uui-loader></uui-loader></div>` : this._items.length === 0 && !this._loading && !this._busy ? this.#A(e) : r`
-      ${this._loading ? r`<uui-loader-bar></uui-loader-bar>` : r`<div class="loader-space"></div>`}
+      ` : !this._loaded || this.#g(e) ? o`<div class="state-message"><uui-loader></uui-loader></div>` : this._items.length === 0 && !this._loading && !this._busy ? this.#R(e) : o`
+      ${this._loading ? o`<uui-loader-bar></uui-loader-bar>` : o`<div class="loader-space"></div>`}
       <div class="table-scroll" ?data-loading=${this._loading}>
         <umbraco-community-cleanup-table
           ?inert=${this._loading || this._busy}
@@ -2253,7 +2277,7 @@ class f extends T {
   }
   // The "headline" of umb-body-layout is only a text, so the title with the icon goes into its "header" slot
   #v(e) {
-    return r`
+    return o`
       <div slot="header" class="title">
         <umbraco-community-cleanup-tab-icon .icon=${e.icon}></umbraco-community-cleanup-tab-icon>
         <h3 title=${e.headline}>${e.headline}</h3>
@@ -2263,7 +2287,7 @@ class f extends T {
   // The line keeps its place while the change is hidden, so the page does not jump when a filter is set
   #B(e, i) {
     const a = this._analysisStatus?.history?.previous;
-    return this._analysisStatus && !a ? l : r`
+    return this._analysisStatus && !a ? l : o`
       <div class="change-line">
         <umbraco-community-cleanup-change
           .count=${i && this._isComparable ? this._total : void 0}
@@ -2274,24 +2298,24 @@ class f extends T {
   }
   renderLayout(e) {
     if (this._loadError === "forbidden") {
-      const n = this.localize.term(yi[this.section]);
-      return r`
+      const r = this.localize.term(Si[this.section]);
+      return o`
         <umb-body-layout>
           ${this.#v(e)}
           <uui-box>
             <p class="description">${e.description}</p>
-            <p class="state-message">${this.localize.term("umbracoCommunityCleanup_forbidden", n)}</p>
+            <p class="state-message">${this.localize.term("umbracoCommunityCleanup_forbidden", r)}</p>
           </uui-box>
         </umb-body-layout>
       `;
     }
     const { analysis: i } = e, a = i !== void 0 && this.#f, s = this._loaded && !this._loadError && !this.#g(e);
-    return r`
+    return o`
       <umb-body-layout>
         ${this.#v(e)}
         <uui-box>
           <div class="summary">
-            ${a ? l : r`
+            ${a ? l : o`
                   <div class="summary-text">
                     <umbraco-community-cleanup-summary
                       .count=${s ? this._total : void 0}
@@ -2309,80 +2333,80 @@ class f extends T {
               @analysis-change=${this.#O}></umbraco-community-cleanup-analysis-status>
           </div>
           ${e.notices ?? l}
-          ${a ? this.#N(i) : r`${this.#M()} ${this.#R()} ${this.#I(e)}`}
+          ${a ? this.#N(i) : o`${this.#M()} ${this.#A()} ${this.#I(e)}`}
         </uui-box>
         ${a ? l : this.#T(e.actions)}
       </umb-body-layout>
     `;
   }
   renderName(e, i) {
-    return i ? r`<a href=${i} dir="auto">${e}</a>` : r`<span dir="auto">${e}</span>`;
+    return i ? o`<a href=${i} dir="auto">${e}</a>` : o`<span dir="auto">${e}</span>`;
   }
   renderDateAndUser(e, i) {
-    return e ? r`
+    return e ? o`
       <div>${this.localize.date(e, { dateStyle: "medium", timeStyle: "short" })}</div>
-      ${i ? r`<div
+      ${i ? o`<div
             style="color: var(--uui-color-text-alt); font-size: var(--uui-type-small-size);"
             dir="auto">${this.localize.term("umbracoCommunityCleanup_by", i)}</div>` : l}
     ` : l;
   }
 }
 m([
-  h()
+  d()
 ], f.prototype, "_items");
 m([
-  h()
+  d()
 ], f.prototype, "_total");
 m([
-  h()
+  d()
 ], f.prototype, "_page");
 m([
-  h()
+  d()
 ], f.prototype, "_pageSize");
 m([
-  h()
+  d()
 ], f.prototype, "_orderBy");
 m([
-  h()
+  d()
 ], f.prototype, "_orderDescending");
 m([
-  h()
+  d()
 ], f.prototype, "_loading");
 m([
-  h()
+  d()
 ], f.prototype, "_loaded");
 m([
-  h()
+  d()
 ], f.prototype, "_loadError");
 m([
-  h()
+  d()
 ], f.prototype, "_optionsFailed");
 m([
-  h()
+  d()
 ], f.prototype, "_selection");
 m([
-  h()
+  d()
 ], f.prototype, "_busy");
 m([
-  h()
+  d()
 ], f.prototype, "_progress");
 m([
-  h()
+  d()
 ], f.prototype, "_isDeleteForbidden");
 m([
-  h()
+  d()
 ], f.prototype, "_analysisStatus");
 m([
-  h()
+  d()
 ], f.prototype, "_startingAnalysis");
 m([
-  h()
+  d()
 ], f.prototype, "_tableItems");
 m([
-  h()
+  d()
 ], f.prototype, "_totalBytes");
 m([
-  h()
+  d()
 ], f.prototype, "_isComparable");
 m([
   me("umbraco-community-cleanup-table")
@@ -2390,8 +2414,8 @@ m([
 m([
   me("umbraco-community-cleanup-analysis-status")
 ], f.prototype, "_statusElement");
-const wi = k`(max-width: 1500px)`, Ri = [
-  Et,
+const ki = k`(max-width: 1500px)`, Li = [
+  Tt,
   k`
     :host {
       display: block;
@@ -2489,7 +2513,7 @@ const wi = k`(max-width: 1500px)`, Ri = [
       vertical-align: top;
     }
 
-    @container ${wi} {
+    @container ${ki} {
       .table-scroll umbraco-community-cleanup-table {
         --cleanup-cell-padding: 6px;
         --cleanup-header-wrap: normal;
@@ -2529,10 +2553,12 @@ const wi = k`(max-width: 1500px)`, Ri = [
 ];
 export {
   f as C,
-  Ri as c,
-  _i as i,
-  wi as n,
-  Mi as p,
-  Ti as s
+  Bt as a,
+  Li as c,
+  Ue as i,
+  ki as n,
+  Bi as p,
+  Le as r,
+  Ui as s
 };
-//# sourceMappingURL=list-workspace-base-ecOb4T2l.js.map
+//# sourceMappingURL=list-workspace-base-WwKNNHsT.js.map

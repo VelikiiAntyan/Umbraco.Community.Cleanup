@@ -26,6 +26,7 @@ New since 1.0.0-beta.1:
   - a property whose alias is only the name of a key in a JSON file or in the settings, for example in a map of fields.
 - Fixed: the last check before media goes to the recycle bin did not read the extra tables from the settings again.
 - Fixed: a file that only refers to itself was listed, but could not be moved to the recycle bin.
+- Fixed: with Hebrew or Arabic names the parts of a path stood in the wrong order, and in the list of the filter "Folder" some rows were on the right side.
 
 An update from the beta needs no extra steps. The results and the history of the checks stay.
 

@@ -24,7 +24,6 @@ import type {
 import {
   CleanupListWorkspaceBase,
   cleanupListStyles,
-  isolate,
   narrowTable,
   partSizeFor,
   splitIds,
@@ -47,6 +46,7 @@ import {
   startOfNextLocalDay,
   writeDateParam,
 } from "../components/dates.js";
+import { isolate } from "../components/names.js";
 import { DEFAULT_MEDIA_AGE_IN_DAYS } from "../constants.js";
 import { mediaIcon } from "../section/overview-icons.js";
 import "./media-name-cell.element.js";
@@ -504,6 +504,7 @@ export class UnusedMediaWorkspaceElement extends CleanupListWorkspaceBase<Unused
           (folder) => folder.count,
         ),
         note: folderNote,
+        hasPaths: true,
         onChange: (value) => (this._folderId = value),
       },
       {
