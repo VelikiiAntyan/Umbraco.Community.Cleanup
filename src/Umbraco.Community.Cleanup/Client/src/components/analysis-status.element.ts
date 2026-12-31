@@ -40,6 +40,9 @@ const DAY = 24 * HOUR;
 const WARNING_AGE_IN_DAYS = 3;
 const DANGER_AGE_IN_DAYS = 30;
 
+// The texts are only in English, so the age inside them is too
+const AGE_FORMAT = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+
 const ALMOST_DONE_PERCENT = 97;
 const LONGER_THAN_LAST_TIME = 1.5;
 
@@ -216,14 +219,14 @@ export class UmbracoCommunityCleanupAnalysisStatusElement extends UmbLitElement 
     }
 
     if (age < HOUR) {
-      return this.localize.relativeTime(-Math.round(age / MINUTE), "minute", { numeric: "auto" });
+      return AGE_FORMAT.format(-Math.round(age / MINUTE), "minute");
     }
 
     if (age < 2 * DAY) {
-      return this.localize.relativeTime(-Math.round(age / HOUR), "hour", { numeric: "auto" });
+      return AGE_FORMAT.format(-Math.round(age / HOUR), "hour");
     }
 
-    return this.localize.relativeTime(-Math.round(age / DAY), "day", { numeric: "auto" });
+    return AGE_FORMAT.format(-Math.round(age / DAY), "day");
   }
 
   #lastDuration(status: CleanupAnalysisStatus) {

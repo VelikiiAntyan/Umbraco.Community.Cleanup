@@ -167,6 +167,65 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
             Assert.NotNull(await FindListed(media));
         }
 
+        // The setting is newer than the analysis at first, so the removal has to find it itself. Then an analysis finds it
+        [Theory]
+        [InlineData("start node of a user", MediaUseKind.User)]
+        [InlineData("start node of a user group", MediaUseKind.UserGroup)]
+        [InlineData("start node of a picker", MediaUseKind.DataType)]
+        [InlineData("picture of a block", MediaUseKind.DataType)]
+        [InlineData("description of a type", MediaUseKind.ContentType)]
+        [InlineData("description of a property", MediaUseKind.ContentType)]
+        public async Task A_file_that_a_setting_of_Umbraco_names_is_used(string place, MediaUseKind kind)
+        {
+            IMedia media = AddMedia();
+            Assert.NotNull(await FindListed(media));
+
+            string? name = null;
+            string picture = $"![Example]({GetReference(media, "path")})";
+            switch (place)
+            {
+                case "start node of a user":
+                    name = site.AddUser(startMediaIds: new[] { media.Id }).Name;
+                    break;
+                case "start node of a user group":
+                    name = (await site.AddUserGroup(startMediaId: media.Id)).Name;
+                    break;
+                case "start node of a picker":
+                    name = (await site.AddDataType(UmbracoConstants.PropertyEditors.Aliases.MediaPicker3, new Dictionary<string, object> { ["startNodeId"] = media.Key })).Name;
+                    break;
+                case "picture of a block":
+                    var block = new Dictionary<string, object> { ["contentElementTypeKey"] = Guid.NewGuid(), ["thumbnail"] = "/wwwroot" + GetReference(media, "path") };
+                    name = (await site.AddDataType(UmbracoConstants.PropertyEditors.Aliases.BlockList, new Dictionary<string, object> { ["blocks"] = new[] { block } })).Name;
+                    break;
+                case "description of a type":
+                    ContentType type = site.NewDocumentType();
+                    type.Description = picture;
+                    await site.Save(type);
+                    name = type.Name;
+                    break;
+                case "description of a property":
+                    IPropertyType property = await site.NewProperty(_text);
+                    property.Description = picture;
+                    name = (await site.AddDocumentType(property)).Name;
+                    break;
+            }
+
+            MediaUsesItemResponseModel check = Check(media);
+            Assert.Equal(MediaUsesStatus.InUse, check.Status);
+            Assert.Equal((kind, name), check.Uses.Select(x => (x.Kind, x.Name)).Single());
+            Assert.Equal(DeleteUnusedMediaStatus.InUse, await Delete(media));
+            Assert.Null(await FindListed(media));
+        }
+
+        [Fact]
+        public async Task A_file_whose_name_or_number_is_in_the_settings_of_a_data_type_is_listed()
+        {
+            IMedia media = AddMedia();
+            await site.AddDataType(settings: new Dictionary<string, object> { ["placeholder"] = $"{Path.GetFileName(GetReference(media, "path"))} {media.Id}" });
+
+            Assert.NotNull(await FindListed(media));
+        }
+
         [Fact]
         public async Task A_file_that_only_uses_itself_is_listed_and_moved()
         {

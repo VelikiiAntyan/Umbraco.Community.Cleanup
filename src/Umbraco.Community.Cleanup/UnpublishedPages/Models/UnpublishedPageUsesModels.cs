@@ -44,6 +44,11 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages.Models
         Member,
         DictionaryItem,
         Table,
+        Setting,
+        User,
+        UserGroup,
+        DataType,
+        ContentType,
         Other
     }
 

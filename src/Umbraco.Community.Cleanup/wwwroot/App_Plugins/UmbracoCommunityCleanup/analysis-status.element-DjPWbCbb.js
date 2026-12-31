@@ -1,8 +1,8 @@
-import { css as T, property as d, customElement as G, nothing as c, html as o, state as g, query as St } from "@umbraco-cms/backoffice/external/lit";
-import { UmbLitElement as q } from "@umbraco-cms/backoffice/lit-element";
-import { tryExecute as B } from "@umbraco-cms/backoffice/resources";
-import { formatBytes as At } from "@umbraco-cms/backoffice/utils";
-const Ft = T`
+import { css as T, property as d, customElement as q, nothing as c, html as o, state as g, query as At } from "@umbraco-cms/backoffice/external/lit";
+import { UmbLitElement as B } from "@umbraco-cms/backoffice/lit-element";
+import { tryExecute as Q } from "@umbraco-cms/backoffice/resources";
+import { formatBytes as Ft } from "@umbraco-cms/backoffice/utils";
+const kt = T`
   .progress {
     display: block;
     flex: none;
@@ -41,7 +41,7 @@ const Ft = T`
       animation: none;
     }
   }
-`, tt = T`
+`, et = T`
   .change {
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -61,24 +61,24 @@ const Ft = T`
     color: color-mix(in srgb, var(--uui-color-text) 70%, var(--uui-color-surface));
   }
 `;
-var kt = Object.defineProperty, Tt = Object.getOwnPropertyDescriptor, et = (t) => {
+var Tt = Object.defineProperty, Et = Object.getOwnPropertyDescriptor, it = (t) => {
   throw TypeError(t);
-}, D = (t, e, i, s) => {
-  for (var r = s > 1 ? void 0 : s ? Tt(e, i) : e, l = t.length - 1, u; l >= 0; l--)
+}, E = (t, e, i, s) => {
+  for (var r = s > 1 ? void 0 : s ? Et(e, i) : e, l = t.length - 1, u; l >= 0; l--)
     (u = t[l]) && (r = (s ? u(e, i, r) : u(r)) || r);
-  return s && r && kt(e, i, r), r;
-}, Dt = (t, e, i) => e.has(t) || et("Cannot " + i), Et = (t, e, i) => e.has(t) ? et("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), N = (t, e, i) => (Dt(t, e, "access private method"), i), A, it, nt, at;
-function st(t) {
+  return s && r && Tt(e, i, r), r;
+}, Dt = (t, e, i) => e.has(t) || it("Cannot " + i), Ot = (t, e, i) => e.has(t) ? it("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), N = (t, e, i) => (Dt(t, e, "access private method"), i), A, nt, at, st;
+function rt(t) {
   return t === 0 ? "same" : t > 0 ? "more" : "less";
 }
-let v = class extends q {
+let v = class extends B {
   constructor() {
-    super(...arguments), Et(this, A), this.unitTerm = "", this.short = !1;
+    super(...arguments), Ot(this, A), this.unitTerm = "", this.short = !1;
   }
   render() {
     if (this.count === void 0 || !this.previous)
       return c;
-    const t = this.count - this.previous.itemCount, e = st(t), i = this.localize.term(
+    const t = this.count - this.previous.itemCount, e = rt(t), i = this.localize.term(
       "umbracoCommunityCleanup_changeHint",
       this.localize.number(this.previous.itemCount),
       this.localize.date(this.previous.finished, { dateStyle: "medium", timeStyle: "short" })
@@ -87,26 +87,26 @@ let v = class extends q {
       <span title=${i}>
         <span class="change ${e}">
           ${e === "same" ? c : o`<span class="arrow" aria-hidden="true">${e === "more" ? "▲" : "▼"}</span>`}
-          ${N(this, A, it).call(this, t)}
+          ${N(this, A, nt).call(this, t)}
         </span>
-        <span class="since">${N(this, A, nt).call(this, this.previous.finished)}</span>
-        ${N(this, A, at).call(this, this.previous.removedCount)}
+        <span class="since">${N(this, A, at).call(this, this.previous.finished)}</span>
+        ${N(this, A, st).call(this, this.previous.removedCount)}
       </span>
     `;
   }
 };
 A = /* @__PURE__ */ new WeakSet();
-it = function(t) {
+nt = function(t) {
   if (t === 0)
     return this.localize.term("umbracoCommunityCleanup_noChange");
   const e = t > 0 ? "+" : "−", i = Math.abs(t);
   return `${e}${this.localize.number(i)} ${this.localize.term(this.unitTerm, i)}`;
 };
-nt = function(t) {
+at = function(t) {
   const e = new Date(t).toDateString() === (/* @__PURE__ */ new Date()).toDateString(), i = this.localize.date(t, e ? { timeStyle: "short" } : { dateStyle: "medium" });
   return this.localize.term("umbracoCommunityCleanup_changeSince", i);
 };
-at = function(t) {
+st = function(t) {
   if (this.short || t === 0)
     return c;
   const e = this.localize.term(
@@ -117,7 +117,7 @@ at = function(t) {
   return o`<span class="removed">· ${e}</span>`;
 };
 v.styles = [
-  tt,
+  et,
   T`
       :host {
         display: block;
@@ -135,41 +135,41 @@ v.styles = [
       }
     `
 ];
-D([
+E([
   d({ type: Number })
 ], v.prototype, "count", 2);
-D([
+E([
   d({ attribute: !1 })
 ], v.prototype, "previous", 2);
-D([
+E([
   d()
 ], v.prototype, "unitTerm", 2);
-D([
+E([
   d({ type: Boolean })
 ], v.prototype, "short", 2);
-v = D([
-  G("umbraco-community-cleanup-change")
+v = E([
+  q("umbraco-community-cleanup-change")
 ], v);
-var Ot = Object.defineProperty, Mt = Object.getOwnPropertyDescriptor, rt = (t) => {
+var Mt = Object.defineProperty, Rt = Object.getOwnPropertyDescriptor, ot = (t) => {
   throw TypeError(t);
 }, b = (t, e, i, s) => {
-  for (var r = s > 1 ? void 0 : s ? Mt(e, i) : e, l = t.length - 1, u; l >= 0; l--)
+  for (var r = s > 1 ? void 0 : s ? Rt(e, i) : e, l = t.length - 1, u; l >= 0; l--)
     (u = t[l]) && (r = (s ? u(e, i, r) : u(r)) || r);
-  return s && r && Ot(e, i, r), r;
-}, Q = (t, e, i) => e.has(t) || rt("Cannot " + i), P = (t, e, i) => (Q(t, e, "read from private field"), i ? i.call(t) : e.get(t)), j = (t, e, i) => e.has(t) ? rt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), Lt = (t, e, i, s) => (Q(t, e, "write to private field"), e.set(t, i), i), f = (t, e, i) => (Q(t, e, "access private method"), i), Rt = (t, e, i, s) => ({
+  return s && r && Mt(e, i, r), r;
+}, Y = (t, e, i) => e.has(t) || ot("Cannot " + i), I = (t, e, i) => (Y(t, e, "read from private field"), i ? i.call(t) : e.get(t)), tt = (t, e, i) => e.has(t) ? ot("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), Lt = (t, e, i, s) => (Y(t, e, "write to private field"), e.set(t, i), i), f = (t, e, i) => (Y(t, e, "access private method"), i), Nt = (t, e, i, s) => ({
   set _(r) {
     Lt(t, e, r);
   },
   get _() {
-    return P(t, e, s);
+    return I(t, e, s);
   }
-}), F, p, Y, ot, lt, ut, ct, ht, pt, dt;
-let y = class extends q {
+}), F, p, K, lt, ut, ct, ht, pt, dt, mt;
+let y = class extends B {
   constructor() {
-    super(...arguments), j(this, p), this.lastFinished = "", this._isOpen = !1, this._loadFailed = !1, j(this, F, 0);
+    super(...arguments), tt(this, p), this.lastFinished = "", this._isOpen = !1, this._loadFailed = !1, tt(this, F, 0);
   }
   updated(t) {
-    super.updated(t), t.has("lastFinished") && this._isOpen && f(this, p, Y).call(this);
+    super.updated(t), t.has("lastFinished") && this._isOpen && f(this, p, K).call(this);
   }
   render() {
     const t = this.localize.term("umbracoCommunityCleanup_history");
@@ -179,13 +179,13 @@ let y = class extends q {
         id="history"
         placement="bottom-end"
         margin="6"
-        @beforetoggle=${f(this, p, ot)}
-        @toggle=${f(this, p, lt)}
-        @keydown=${f(this, p, ut)}
-        @focusout=${f(this, p, ct)}>
+        @beforetoggle=${f(this, p, lt)}
+        @toggle=${f(this, p, ut)}
+        @keydown=${f(this, p, ct)}
+        @focusout=${f(this, p, ht)}>
         ${this._isOpen ? o`
               <div class="popup">
-                <div class="panel" role="dialog" aria-label=${t} tabindex="0">${f(this, p, dt).call(this)}</div>
+                <div class="panel" role="dialog" aria-label=${t} tabindex="0">${f(this, p, mt).call(this)}</div>
                 <p class="note">${this.localize.term("umbracoCommunityCleanup_historyNote")}</p>
               </div>
             ` : c}
@@ -195,34 +195,34 @@ let y = class extends q {
 };
 F = /* @__PURE__ */ new WeakMap();
 p = /* @__PURE__ */ new WeakSet();
-Y = async function() {
-  Rt(this, F)._++;
-  const t = P(this, F);
+K = async function() {
+  Nt(this, F)._++;
+  const t = I(this, F);
   this._loadFailed = !1;
-  const { data: e } = await B(this, this.load(), { disableNotifications: !0 });
-  t === P(this, F) && (this._items = e?.items, this._loadFailed = !e);
+  const { data: e } = await Q(this, this.load(), { disableNotifications: !0 });
+  t === I(this, F) && (this._items = e?.items, this._loadFailed = !e);
 };
-ot = function(t) {
-  t.newState === "open" && (this._items = void 0, this._isOpen = !0, f(this, p, Y).call(this));
+lt = function(t) {
+  t.newState === "open" && (this._items = void 0, this._isOpen = !0, f(this, p, K).call(this));
 };
-lt = async function(t) {
+ut = async function(t) {
   if (t.newState !== "open") {
     this._isOpen = !1;
     return;
   }
   await this.updateComplete, this.shadowRoot?.querySelector(".panel")?.focus();
 };
-ut = function(t) {
+ct = function(t) {
   t.key === "Escape" && (t.preventDefault(), t.stopPropagation(), this._popover?.hidePopover(), this.shadowRoot?.querySelector("#main")?.focus());
 };
-ct = function(t) {
+ht = function(t) {
   const e = t.relatedTarget;
   e && e.id !== "main" && !this._popover?.contains(e) && this._popover?.hidePopover();
 };
-ht = function(t) {
+pt = function(t) {
   if (t == null)
     return o`<span class="none">–</span>`;
-  const e = st(t);
+  const e = rt(t);
   return e === "same" ? o`<span class="change same">0</span>` : o`
       <span class="change ${e}">
         <span class="arrow" aria-hidden="true">${e === "more" ? "▲" : "▼"}</span>
@@ -230,13 +230,13 @@ ht = function(t) {
       </span>
     `;
 };
-pt = function(t, e) {
-  const i = t.change === void 0 || t.change === null, s = At(t.totalFileSize ?? 0, { culture: this.localize.lang() });
+dt = function(t, e) {
+  const i = t.change === void 0 || t.change === null, s = Ft(t.totalFileSize ?? 0, { culture: this.localize.lang() });
   return o`
       <tr>
         <td>${this.localize.date(t.finished, { dateStyle: "medium", timeStyle: "short" })}</td>
         <td class="number">${this.localize.number(t.itemCount)}</td>
-        <td class="number">${f(this, p, ht).call(this, t.change)}</td>
+        <td class="number">${f(this, p, pt).call(this, t.change)}</td>
         <td class="number">
           ${i ? o`<span class="none">–</span>` : this.localize.number(t.removedCount)}
         </td>
@@ -244,7 +244,7 @@ pt = function(t, e) {
       </tr>
     `;
 };
-dt = function() {
+mt = function() {
   if (this._loadFailed)
     return o`<p>${this.localize.term("umbracoCommunityCleanup_historyFailed")}</p>`;
   if (!this._items)
@@ -262,13 +262,13 @@ dt = function() {
           </tr>
         </thead>
         <tbody>
-          ${this._items.map((e) => f(this, p, pt).call(this, e, t))}
+          ${this._items.map((e) => f(this, p, dt).call(this, e, t))}
         </tbody>
       </table>
     `;
 };
 y.styles = [
-  tt,
+  et,
   T`
       uui-button {
         --uui-button-font-weight: 700;
@@ -356,107 +356,107 @@ b([
   g()
 ], y.prototype, "_loadFailed", 2);
 b([
-  St("#history")
+  At("#history")
 ], y.prototype, "_popover", 2);
 y = b([
-  G("umbraco-community-cleanup-history")
+  q("umbraco-community-cleanup-history")
 ], y);
-var Nt = Object.defineProperty, Pt = Object.getOwnPropertyDescriptor, mt = (t) => {
+var Pt = Object.defineProperty, It = Object.getOwnPropertyDescriptor, ft = (t) => {
   throw TypeError(t);
 }, m = (t, e, i, s) => {
-  for (var r = s > 1 ? void 0 : s ? Pt(e, i) : e, l = t.length - 1, u; l >= 0; l--)
+  for (var r = s > 1 ? void 0 : s ? It(e, i) : e, l = t.length - 1, u; l >= 0; l--)
     (u = t[l]) && (r = (s ? u(e, i, r) : u(r)) || r);
-  return s && r && Nt(e, i, r), r;
-}, K = (t, e, i) => e.has(t) || mt("Cannot " + i), $ = (t, e, i) => (K(t, e, "read from private field"), e.get(t)), S = (t, e, i) => e.has(t) ? mt("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), x = (t, e, i, s) => (K(t, e, "write to private field"), e.set(t, i), i), a = (t, e, i) => (K(t, e, "access private method"), i), C, E, w, O, n, ft, M, L, V, X, R, J, Z, _t, yt, gt, vt, _, bt, I, Ct, W, wt, $t, xt;
-const zt = 3e3, It = 6e4, k = 1e3, z = 60 * k, H = 60 * z, U = 24 * H, Wt = 3, Ht = 30, Ut = 97, Gt = 1.5;
-let h = class extends q {
+  return s && r && Pt(e, i, r), r;
+}, V = (t, e, i) => e.has(t) || ft("Cannot " + i), $ = (t, e, i) => (V(t, e, "read from private field"), e.get(t)), S = (t, e, i) => e.has(t) ? ft("Cannot add the same private member more than once") : e instanceof WeakSet ? e.add(t) : e.set(t, i), x = (t, e, i, s) => (V(t, e, "write to private field"), e.set(t, i), i), a = (t, e, i) => (V(t, e, "access private method"), i), C, D, w, O, n, _t, M, R, X, J, L, Z, j, yt, gt, vt, bt, _, Ct, W, wt, H, $t, xt, zt;
+const St = 3e3, Wt = 6e4, k = 1e3, z = 60 * k, U = 60 * z, G = 24 * U, Ht = 3, Ut = 30, P = new Intl.RelativeTimeFormat("en", { numeric: "auto" }), Gt = 97, qt = 1.5;
+let h = class extends B {
   constructor() {
-    super(...arguments), S(this, n), this.display = "full", this._starting = !1, this._startFailed = !1, this._unreachable = !1, this._now = Date.now(), S(this, C), S(this, E), S(this, w, zt), S(this, O, !0);
+    super(...arguments), S(this, n), this.display = "full", this._starting = !1, this._startFailed = !1, this._unreachable = !1, this._now = Date.now(), S(this, C), S(this, D), S(this, w, St), S(this, O, !0);
   }
   connectedCallback() {
-    super.connectedCallback(), x(this, E, window.setInterval(() => a(this, n, ft).call(this), k)), a(this, n, L).call(this);
+    super.connectedCallback(), x(this, D, window.setInterval(() => a(this, n, _t).call(this), k)), a(this, n, R).call(this);
   }
   disconnectedCallback() {
-    super.disconnectedCallback(), window.clearInterval($(this, E)), a(this, n, R).call(this);
+    super.disconnectedCallback(), window.clearInterval($(this, D)), a(this, n, L).call(this);
   }
   /** For the number of removed items, which is a part of the state */
   reload() {
-    return a(this, n, L).call(this);
+    return a(this, n, R).call(this);
   }
   async runAnalysis() {
     if (!this.start)
       return;
     this._starting = !0, this._startFailed = !1;
-    const { data: t } = await B(this, this.start(), { disableNotifications: !0 });
+    const { data: t } = await Q(this, this.start(), { disableNotifications: !0 });
     if (this._starting = !1, !t) {
       this._startFailed = !0;
       return;
     }
-    a(this, n, V).call(this, t);
+    a(this, n, X).call(this, t);
   }
   render() {
     return o`
-      ${this.display === "problems" ? c : a(this, n, xt).call(this)}
-      ${this.display === "line" ? c : a(this, n, $t).call(this)}
+      ${this.display === "problems" ? c : a(this, n, zt).call(this)}
+      ${this.display === "line" ? c : a(this, n, xt).call(this)}
     `;
   }
 };
 C = /* @__PURE__ */ new WeakMap();
-E = /* @__PURE__ */ new WeakMap();
+D = /* @__PURE__ */ new WeakMap();
 w = /* @__PURE__ */ new WeakMap();
 O = /* @__PURE__ */ new WeakMap();
 n = /* @__PURE__ */ new WeakSet();
-ft = function() {
+_t = function() {
   const t = Date.now(), e = this._status?.isRunning ? k : z;
   t - this._now >= e - k / 2 && (this._now = t);
 };
 M = function(t) {
   return t?.isRunning === !0 || t?.isQueued === !0;
 };
-L = async function() {
-  if (a(this, n, R).call(this), !this.load)
+R = async function() {
+  if (a(this, n, L).call(this), !this.load)
     return;
-  const { data: t } = await B(this, this.load(), { disableNotifications: !0 });
+  const { data: t } = await Q(this, this.load(), { disableNotifications: !0 });
   if (this.isConnected) {
     if (!t) {
-      this._unreachable = !0, x(this, w, Math.min($(this, w) * 2, It)), a(this, n, X).call(this);
+      this._unreachable = !0, x(this, w, Math.min($(this, w) * 2, Wt)), a(this, n, J).call(this);
       return;
     }
-    this._unreachable = !1, x(this, w, zt), a(this, n, V).call(this, t);
+    this._unreachable = !1, x(this, w, St), a(this, n, X).call(this, t);
   }
 };
-V = function(t) {
+X = function(t) {
   const e = a(this, n, M).call(this, this._status), i = a(this, n, M).call(this, t), s = {
     status: t,
     isFirst: $(this, O),
     hasFinished: e && !i
   };
-  x(this, O, !1), this._status = t, this._now = Date.now(), this.dispatchEvent(new CustomEvent("analysis-change", { detail: s })), i && a(this, n, X).call(this);
+  x(this, O, !1), this._status = t, this._now = Date.now(), this.dispatchEvent(new CustomEvent("analysis-change", { detail: s })), i && a(this, n, J).call(this);
 };
-X = function() {
-  a(this, n, R).call(this), x(this, C, window.setTimeout(() => a(this, n, L).call(this), $(this, w)));
+J = function() {
+  a(this, n, L).call(this), x(this, C, window.setTimeout(() => a(this, n, R).call(this), $(this, w)));
 };
-R = function() {
+L = function() {
   $(this, C) !== void 0 && (window.clearTimeout($(this, C)), x(this, C, void 0));
 };
-J = function(t) {
+Z = function(t) {
   return this.localize.date(t, { dateStyle: "medium", timeStyle: "short" });
 };
-Z = function(t) {
+j = function(t) {
   return this._now - new Date(t).getTime();
 };
-_t = function(t) {
-  const e = Math.round(a(this, n, Z).call(this, t) / U);
-  return e >= Ht ? "danger" : e >= Wt ? "warning" : "done";
-};
 yt = function(t) {
-  const e = a(this, n, Z).call(this, t);
-  return e < z ? this.localize.term("umbracoCommunityCleanup_analysisJustNow") : e < H ? this.localize.relativeTime(-Math.round(e / z), "minute", { numeric: "auto" }) : e < 2 * U ? this.localize.relativeTime(-Math.round(e / H), "hour", { numeric: "auto" }) : this.localize.relativeTime(-Math.round(e / U), "day", { numeric: "auto" });
+  const e = Math.round(a(this, n, j).call(this, t) / G);
+  return e >= Ut ? "danger" : e >= Ht ? "warning" : "done";
 };
 gt = function(t) {
+  const e = a(this, n, j).call(this, t);
+  return e < z ? this.localize.term("umbracoCommunityCleanup_analysisJustNow") : e < U ? P.format(-Math.round(e / z), "minute") : e < 2 * G ? P.format(-Math.round(e / U), "hour") : P.format(-Math.round(e / G), "day");
+};
+vt = function(t) {
   return !t.lastAnalysisStarted || !t.lastAnalysisFinished ? 0 : new Date(t.lastAnalysisFinished).getTime() - new Date(t.lastAnalysisStarted).getTime();
 };
-vt = function(t, e) {
+bt = function(t, e) {
   const i = e - t;
   if (i >= 45 * k) {
     const r = Math.max(1, Math.round(i / z));
@@ -464,7 +464,7 @@ vt = function(t, e) {
   }
   if (i > 0)
     return this.localize.term("umbracoCommunityCleanup_analysisLessThanMinuteLeft");
-  const s = t > e * Gt && t > e + z;
+  const s = t > e * qt && t > e + z;
   return this.localize.term(
     s ? "umbracoCommunityCleanup_analysisLonger" : "umbracoCommunityCleanup_analysisAlmostDone"
   );
@@ -478,14 +478,14 @@ _ = function(t, e, i = "", s = c) {
       </div>
     `;
 };
-bt = function(t) {
-  const e = a(this, n, gt).call(this, t), i = t.runningSince ? this.localize.term("umbracoCommunityCleanup_analysisRunning", a(this, n, J).call(this, t.runningSince)) : "";
+Ct = function(t) {
+  const e = a(this, n, vt).call(this, t), i = t.runningSince ? this.localize.term("umbracoCommunityCleanup_analysisRunning", a(this, n, Z).call(this, t.runningSince)) : "";
   if (e <= 0 || !t.runningSince)
     return a(this, n, _).call(this, "running", this.localize.term("umbracoCommunityCleanup_analysisFirstRun"), i, o`<span class="progress unknown"><span></span></span>`);
-  const s = Math.max(0, this._now - new Date(t.runningSince).getTime()), r = Math.min(Ut, s / e * 100);
-  return a(this, n, _).call(this, "running", a(this, n, vt).call(this, s, e), i, o`<span class="progress"><span style="width: ${r}%"></span></span>`);
+  const s = Math.max(0, this._now - new Date(t.runningSince).getTime()), r = Math.min(Gt, s / e * 100);
+  return a(this, n, _).call(this, "running", a(this, n, bt).call(this, s, e), i, o`<span class="progress"><span style="width: ${r}%"></span></span>`);
 };
-I = function(t) {
+W = function(t) {
   const e = t ? "umbracoCommunityCleanup_runAgain" : "umbracoCommunityCleanup_runAnalysis";
   return o`
       <uui-button
@@ -497,7 +497,7 @@ I = function(t) {
         @click=${this.runAnalysis}></uui-button>
     `;
 };
-Ct = function(t) {
+wt = function(t) {
   const e = t.lastRunFailed || t.lastRunInterrupted, i = t.lastRunFailed ? "danger" : "warning", s = this.display === "line";
   if (s && e) {
     const u = t.lastRunFailed ? "umbracoCommunityCleanup_analysisLineFailed" : "umbracoCommunityCleanup_analysisLineStopped";
@@ -505,33 +505,33 @@ Ct = function(t) {
   }
   if (!t.lastAnalysisFinished) {
     const u = this.localize.term("umbracoCommunityCleanup_analysisNever");
-    return a(this, n, _).call(this, e ? i : "warning", u, "", s ? c : a(this, n, I).call(this, !1));
+    return a(this, n, _).call(this, e ? i : "warning", u, "", s ? c : a(this, n, W).call(this, !1));
   }
-  const r = a(this, n, _t).call(this, t.lastAnalysisFinished), l = !e || r === "danger";
-  return a(this, n, _).call(this, l ? r : i, this.localize.term("umbracoCommunityCleanup_analysisLast", a(this, n, yt).call(this, t.lastAnalysisFinished)), a(this, n, J).call(this, t.lastAnalysisFinished), s ? c : a(this, n, I).call(this, !0));
+  const r = a(this, n, yt).call(this, t.lastAnalysisFinished), l = !e || r === "danger";
+  return a(this, n, _).call(this, l ? r : i, this.localize.term("umbracoCommunityCleanup_analysisLast", a(this, n, gt).call(this, t.lastAnalysisFinished)), a(this, n, Z).call(this, t.lastAnalysisFinished), s ? c : a(this, n, W).call(this, !0));
 };
-W = function() {
+H = function() {
   if (!this.load)
     return a(this, n, _).call(this, "done", this.localize.term("umbracoCommunityCleanup_checkedLive"), this.localize.term("umbracoCommunityCleanup_checkedLiveHint"));
   const t = this._status;
-  return t ? t.isRunning ? a(this, n, bt).call(this, t) : t.isQueued ? a(this, n, _).call(this, "waiting", this.localize.term("umbracoCommunityCleanup_analysisQueued")) : a(this, n, Ct).call(this, t) : this.display === "line" && this._unreachable ? a(this, n, _).call(this, "warning", this.localize.term("umbracoCommunityCleanup_analysisUnreachable")) : o`<div class="line"></div>`;
+  return t ? t.isRunning ? a(this, n, Ct).call(this, t) : t.isQueued ? a(this, n, _).call(this, "waiting", this.localize.term("umbracoCommunityCleanup_analysisQueued")) : a(this, n, wt).call(this, t) : this.display === "line" && this._unreachable ? a(this, n, _).call(this, "warning", this.localize.term("umbracoCommunityCleanup_analysisUnreachable")) : o`<div class="line"></div>`;
 };
-wt = function() {
+$t = function() {
   return !this.loadHistory || !this._status?.history ? c : o`
       <umbraco-community-cleanup-history
         .load=${this.loadHistory}
         .lastFinished=${this._status.lastAnalysisFinished ?? ""}></umbraco-community-cleanup-history>
     `;
 };
-$t = function() {
+xt = function() {
   const t = this._status, e = a(this, n, M).call(this, t), i = [], s = (r, l) => i.push(o`<div class="notice ${r}" role="status">${this.localize.term(l)}</div>`);
   return !e && t?.lastRunFailed ? s("danger", "umbracoCommunityCleanup_analysisFailed") : !e && t?.lastRunInterrupted && s("warning", "umbracoCommunityCleanup_analysisInterrupted"), this._startFailed && s("danger", "umbracoCommunityCleanup_analysisStartFailed"), this._unreachable && s("warning", "umbracoCommunityCleanup_analysisUnreachable"), i;
 };
-xt = function() {
-  return this.display === "line" ? a(this, n, W).call(this) : o`<div class="head">${a(this, n, W).call(this)} ${a(this, n, wt).call(this)}</div>`;
+zt = function() {
+  return this.display === "line" ? a(this, n, H).call(this) : o`<div class="head">${a(this, n, H).call(this)} ${a(this, n, $t).call(this)}</div>`;
 };
 h.styles = [
-  Ft,
+  kt,
   T`
       :host {
         display: flex;
@@ -679,9 +679,9 @@ m([
   g()
 ], h.prototype, "_now", 2);
 h = m([
-  G("umbraco-community-cleanup-analysis-status")
+  q("umbraco-community-cleanup-analysis-status")
 ], h);
 export {
-  Ft as p
+  kt as p
 };
-//# sourceMappingURL=analysis-status.element-DYpcIWl2.js.map
+//# sourceMappingURL=analysis-status.element-DjPWbCbb.js.map

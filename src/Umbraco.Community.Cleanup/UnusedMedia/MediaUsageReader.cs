@@ -17,7 +17,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
 
         HashSet<(int MediaId, int OwnerId)> FindRelationUses(IScope scope, MediaReferenceFinder finder, CancellationToken cancellationToken);
 
-        // Uses in the texts of the dictionary items and in the extra tables from the settings
+        // Uses in the texts of the dictionary items, in the settings of Umbraco and in the extra tables from the settings of the plugin
         HashSet<(int MediaId, string Source, MediaUseKind Kind)> FindSourceUses(IScope scope, MediaReferenceFinder finder, CancellationToken cancellationToken);
 
         HashSet<(int MediaId, string Source, MediaUseKind Kind)> FindCodeUses(MediaReferenceFinder finder, CancellationToken cancellationToken);
@@ -261,12 +261,30 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 uses.Add((mediaId, dictionaryKey, MediaUseKind.DictionaryItem));
             }
 
+            foreach ((int mediaId, string name, UmbracoSettingKind settingKind) in UmbracoSettingReader.FindUses(scope, finder, cancellationToken))
+            {
+                uses.Add((mediaId, name, GetUseKind(settingKind)));
+            }
+
             foreach ((int mediaId, string source) in _extraSourceReader.FindUses(scope, _configuration.ExtraSources, finder, cancellationToken))
             {
                 uses.Add((mediaId, source, MediaUseKind.Table));
             }
 
             return uses;
+        }
+
+        private static MediaUseKind GetUseKind(UmbracoSettingKind settingKind)
+        {
+            MediaUseKind kind = settingKind switch
+            {
+                UmbracoSettingKind.User => MediaUseKind.User,
+                UmbracoSettingKind.UserGroup => MediaUseKind.UserGroup,
+                UmbracoSettingKind.DataType => MediaUseKind.DataType,
+                _ => MediaUseKind.ContentType
+            };
+
+            return kind;
         }
 
         public HashSet<(int MediaId, string Source, MediaUseKind Kind)> FindCodeUses(MediaReferenceFinder finder, CancellationToken cancellationToken)

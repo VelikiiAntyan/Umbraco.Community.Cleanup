@@ -76,7 +76,7 @@ namespace Umbraco.Community.Cleanup.UnusedDictionaryItems
             "SELECT mandatoryMessage AS LabelText FROM cmsPropertyType WHERE mandatoryMessage LIKE '%#%' OR mandatoryMessage LIKE '%umbLocalize%'",
             "SELECT validationRegExpMessage AS LabelText FROM cmsPropertyType WHERE validationRegExpMessage LIKE '%#%' OR validationRegExpMessage LIKE '%umbLocalize%'",
             "SELECT text AS LabelText FROM cmsPropertyTypeGroup WHERE text LIKE '%#%' OR text LIKE '%umbLocalize%'",
-            "SELECT n.text AS LabelText FROM umbracoNode n INNER JOIN cmsContentType ct ON ct.nodeId = n.id WHERE n.text LIKE '%#%' OR n.text LIKE '%umbLocalize%'",
+            "SELECT n.text AS LabelText FROM umbracoNode n LEFT JOIN umbracoContent c ON c.nodeId = n.id WHERE c.nodeId IS NULL AND (n.text LIKE '%#%' OR n.text LIKE '%umbLocalize%')",
             "SELECT description AS LabelText FROM cmsContentType WHERE description LIKE '%#%' OR description LIKE '%umbLocalize%'",
             "SELECT config AS LabelText FROM umbracoDataType WHERE config LIKE '%#%' OR config LIKE '%umbLocalize%'"
         };

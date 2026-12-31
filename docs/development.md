@@ -50,6 +50,7 @@ Decided against as tabs: the media recycle bin, empty media folders, duplicate m
 - The sidebar is the plugin's own element (`P/Client/src/section/sidebar-menu.element.ts`): Umbraco's `menu` kind always shows a header, which would repeat the name of the section.
 - The menu items are the plugin's own element (`P/Client/src/section/menu-item.element.ts`): Umbraco's element shows only icons of its own icon registry, not a drawing on a tile. Before Umbraco 17.11.0 it also does not highlight the open item after a page refresh, and "Overview" is not a workspace. A manifest has no `icon`, the element takes the drawing from `P/Client/src/section/overview-tabs.ts`.
 - Tab order: the `weight` in the manifests, for the menu and the Overview cards. The "Tabs" box has its own list, `TAB_BLOCKS` in `P/Client/src/section/cleanup-overview.element.ts`: change both.
+- The entry point (`P/Client/src/entrypoints/entrypoint.ts`) gives the API client its address and the sign-in of the user. It is a part of the bundle, not a file of its own: when that file came late, a tab sent its requests to the address in the generated client.
 - Section access: the user's allowed sections must contain `Umbraco.Community.Cleanup.Section` (`P/Authorization/CleanupSectionHandler.cs`, policy on the base controller). Umbraco's own section check is internal.
 - User group: the package creates the group "Cleanup" (alias `cleanup`) with this section only. An admin adds it to a user (Users > user > Groups). A group that already exists is left as it is, a group deleted later is not made again.
 - Each tab also needs the Umbraco section whose data it changes: a condition on the menu item and Umbraco's policy on the controller. A tab opened by its URL without the section shows "To see this tab, you need access to the … section.". Workspace conditions are not used: with one, such a page shows a loader forever.
@@ -128,7 +129,7 @@ Media, pages and properties read all saved values, which is too slow for a reque
 - `….AnalysisStarted` and `….AnalysisFinished` are written in the transaction that writes the result. A run that fails or stops keeps the previous result.
 - The actions also read the values saved since the start of the analysis minus 1 hour, so a use that is newer than the analysis is found.
 - A transaction that writes must write or take the lock before it reads. On SQLite one that reads first can't write any more when something else, for example a sign-in, wrote in between: it waits until the timeout of 1 hour, and the other analyses wait with it.
-- State line (`P/Client/src/components/analysis-status.element.ts`): green, orange from 3 days, red from 30 days. The server does not know how far a run is: the bar compares the time with the last run.
+- State line (`P/Client/src/components/analysis-status.element.ts`): green, orange from 3 days, red from 30 days. The server does not know how far a run is: the bar compares the time with the last run. The age ("22 hours ago") is always in English, like the texts around it.
 
 History (`P/Analysis/AnalysisHistoryService.cs`):
 - `itemCount` is the total that the tab opens with, for a user who sees everything. So the defaults of the filters are in two places. Change both:
@@ -147,6 +148,7 @@ What counts as a use:
 - a relation whose type is a dependency (`isDependency`), from an item outside the recycle bin;
 - the key, the UDI or the file path in a saved value: the current version of every document, media item, member and blueprint, and the published version of a published document;
 - the key, the UDI or the file path in a text of a dictionary item (`DictionaryTextReader`), also when that item is unused itself;
+- a setting of Umbraco in the database (`UmbracoSettingReader`): the start node of a user or a user group, the settings of a data type (the start node of a picker, the picture of a block), the description of a type or a property, which can show a picture;
 - a column of an extra table from the settings;
 - the key, the UDI or the file path in the DLLs, the files and the settings of the site (`MediaCodeReader`), also in a comment.
 
@@ -166,7 +168,7 @@ Relations and values are both needed: links in rich texts converted from 13 have
 - The file size and the file type are saved by the analysis, because reading them for the list is slow. The size is that of the original files, without the resized copies of the image cache.
 - Folder filter: a folder includes everything below it. The list holds the folders with the most files (`_maxFolderOptions`) and always the chosen one.
 - The list joins the candidates to `umbracoNode` instead of checking `umbracoRelation` per row: that table has no index on `childId` alone.
-- `delete` and `uses` check an item again: the relations, the values saved since the last analysis, the dictionary texts, the extra tables, the code, the files and the settings.
+- `delete` and `uses` check an item again: the relations, the values saved since the last analysis, the dictionary texts, the settings of Umbraco, the extra tables, the code, the files and the settings.
 - `DisableDeleteWhenReferenced`: when on, Umbraco refuses the move while any relation except "relate parent on delete" points to the item, also from the recycle bin. The dialog shows such items under "Will not be moved".
 
 ## Unpublished pages
@@ -176,10 +178,13 @@ Code: `P/UnpublishedPages/`, client `P/Client/src/unpublished-pages/`.
 Not listed:
 - pages of a type in `SkipDocumentTypes`;
 - pages that an item outside the recycle bin uses: a dependency relation, a link in a saved value that has no relation (`cleanupPageLink`), a link in a text of a dictionary item, or a row of an extra table. An owner that is the page itself or below it does not count, because it moves with the page;
+- pages that a setting of Umbraco names: the same settings as for media (`UmbracoSettingReader`), the 404 page (`Umbraco:CMS:Content:Error404Collection`), and the login page and the error page of a protected page. There the protected page is the owner, so one below the login page or in the recycle bin does not count;
 - pages with such an unpublished used page below them;
 - pages with a value in a property from `KeepPagesWithValueIn`, pages with a scheduled publish, and the unpublished pages above them;
 - pages that the user can't browse;
 - while `DisableDeleteWhenReferenced` is on, pages with any relation that makes Umbraco refuse the move, also a copy related to its original.
+
+Not a use: what belongs to the page itself and is deleted with it (host names, redirects, permissions, notifications), and the definition of a created package.
 
 How it works:
 - A page moves with every page below it, so a page with a published page below is never moved. A filter that is on by default hides such pages, and their rows have no checkbox. A site can still use such a published page, for example in its search index or in an API.
@@ -201,7 +206,7 @@ A key counts as used when one of these holds, case ignored:
 - it is a text in double quotes in a `*.cshtml` file outside `@* *@` (`ViewLiteralReader`: every folder of the site without the web root, `bin`, `obj`, `umbraco` and `node_modules`, read again when a file changes);
 - it starts with a literal of at least 4 characters that ends in `.`, `-` or `_`;
 - it starts with a text that the code joins with something else and passes to a dictionary read (`DictionaryKeyStartFinder`);
-- a backoffice label names it: `#Key`, `{#Key}` or `{umbLocalize: Key}` in names and descriptions of properties, groups and types, in the mandatory and validation messages of properties, and in data type settings. `.` and `_` are the same there, because a site can offer its dictionary items as backoffice terms with `_` for `.`.
+- a backoffice label names it: `#Key`, `{#Key}` or `{umbLocalize: Key}` in names and descriptions of properties, groups and types, in the names of data types, folders and templates, which the tree translates too, in the mandatory and validation messages of properties, and in data type settings. `.` and `_` are the same there, because a site can offer its dictionary items as backoffice terms with `_` for `.`.
 
 - Attributes (`AttributeTextFinder`) are, for example, a validation message or the JSON name of a field. Those of the compiler and of the project file are skipped (`System.Runtime`, `System.Reflection`, `System.Diagnostics`), they hold names from the code.
 - "Found" only means that the same text is somewhere, also in code that never runs. "Not found" is not a proof: a key built from parts without a fixed start, or read by another app, is not seen.
@@ -286,7 +291,7 @@ They cover the rules that decide if an item is in use, for all five lists, so th
 
 Run the tests with the new version first, see "Tests".
 
-Relies on in the server code: core tables read with SQL (`umbracoPropertyData`, `umbracoContentVersion`, `umbracoDocumentVersion`, `umbracoRelation`, `cmsPropertyType`, `cmsLanguageText` and others), the file size in `umbracoBytes`, the file type in `umbracoExtension`, the lock `Constants.Locks.KeyValues`, the format of links in saved texts (`umb://document/` UDIs, `{localLink:<guid>}`), the name of the service `IEnvironmentPermissions` and of its permissions. Check:
+Relies on in the server code: core tables read with SQL (`umbracoPropertyData`, `umbracoContentVersion`, `umbracoDocumentVersion`, `umbracoRelation`, `cmsPropertyType`, `cmsLanguageText`, `umbracoUserStartNode`, `umbracoUserGroup`, `umbracoAccess` and others), the file size in `umbracoBytes`, the file type in `umbracoExtension`, the lock `Constants.Locks.KeyValues`, the format of links in saved texts (`umb://document/` UDIs, `{localLink:<guid>}`), the name of the service `IEnvironmentPermissions` and of its permissions. Check:
 - every tab opens, "Run again" ends without an error;
 - "Unused media" shows file types, file sizes and a total size, its "Folder" filter shows folders with numbers;
 - a page linked only from a rich text is not in "Unpublished pages";
@@ -359,7 +364,8 @@ A version on nuget.org can't be replaced, only hidden, so the checks of "NuGet p
 
 - Media: a move takes seconds per item and runs only while the browser tab is open. A list with hundreds of thousands of files needs a job on the server.
 - Media: not seen is a use by the integer id in the code (`Umbraco.Media(1234)`), a path that the code builds without the folder of the file, and a file type that is not in `_fileExtensions`.
-- Pages: code, views and settings are not read. A path, key or id that is only there is not seen as a use.
+- Pages: code, views and settings are not read, except the 404 page of Umbraco. A path, key or id that is only there is not seen as a use.
+- Umbraco Forms: its tables are not read (decided), the texts only warn. A form can use a dictionary item as `#Key` and take its options from a data type.
 - The filter options send the users' emails to the browser. This is a decision: the plugin is made for admins.
 - Pages: `SkipDocumentTypes` is checked only for the page itself. A page of a skipped type below another page moves with it. The Overview says so.
 - Dictionary: a key that starts like the keys that the code builds counts as used, for example `SearchTitle` when the code reads `"Search" + name`.

@@ -98,6 +98,27 @@ namespace Umbraco.Community.Cleanup.Tests.Site
             return attempt.Result;
         }
 
+        public async Task<IUserGroup> AddUserGroup(int? startContentId = null, int? startMediaId = null)
+        {
+            string name = NewName("group");
+            var group = new UserGroup(Get<IShortStringHelper>()) { Alias = name, Name = name, StartContentId = startContentId, StartMediaId = startMediaId };
+            Attempt<IUserGroup, UserGroupOperationStatus> attempt = await Get<IUserGroupService>().CreateAsync(group, UserKey);
+            Assert.True(attempt.Success, attempt.Status.ToString());
+
+            return attempt.Result;
+        }
+
+        public IUser AddUser(int[]? startContentIds = null, int[]? startMediaIds = null)
+        {
+            string name = NewName("user");
+            IUser user = Get<IUserService>().CreateUserWithIdentity(name, $"{name}@example.com");
+            user.StartContentIds = startContentIds;
+            user.StartMediaIds = startMediaIds;
+            Get<IUserService>().Save(user);
+
+            return user;
+        }
+
         public async Task Analyze(string name)
         {
             var runner = Get<IAnalysisRunner>();

@@ -54,6 +54,10 @@ namespace Umbraco.Community.Cleanup.UnusedMedia.Models
         Table,
         File,
         Setting,
+        User,
+        UserGroup,
+        DataType,
+        ContentType,
         Other
     }
 

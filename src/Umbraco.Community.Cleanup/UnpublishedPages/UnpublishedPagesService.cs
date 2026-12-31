@@ -1213,6 +1213,11 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
                 }
             }
 
+            foreach ((int pageId, int ownerId) in _pageLinkReader.ReadPublicAccess(scope))
+            {
+                useRows.Add(new UnpublishedPageUseRowModel { PageId = pageId, OwnerId = ownerId });
+            }
+
             useRows.AddRange(GetLinkRows(scope));
             if (changedSinceUtc != null)
             {

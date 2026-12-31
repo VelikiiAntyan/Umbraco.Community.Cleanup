@@ -87,6 +87,7 @@ The Overview page shows the optional settings, with the JSON for `appsettings.js
 ## Limits
 
 - **The plugin can miss a use**, so look through a list before you delete. It does not see what another app or a headless front end reads, or a key or a path that the code builds from parts.
+- **Umbraco Forms:** the plugin does not read the forms. What only a form uses, for example a dictionary item or a data type, is listed as unused.
 - **Unused media:** a file that your code finds by its number, for example `Umbraco.Media(1234)`, is listed as unused.
 - **Unpublished pages:** a page that only your code or views name is listed as unused.
 - **Unused properties:** code that reads a whole page at once, for example to send it as JSON, is not seen. On a site with ModelsBuilder models the tab says so.

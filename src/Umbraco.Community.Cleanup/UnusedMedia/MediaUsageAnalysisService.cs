@@ -185,7 +185,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             }
 
             _logger.LogInformation(
-                "Media usage analysis finished in {seconds} s: {valueUses} uses in values, {relationUses} uses in relations, {sourceUses} uses in dictionary items and extra sources, {codeUses} uses in code, files and settings, {candidates} media items with no references",
+                "Media usage analysis finished in {seconds} s: {valueUses} uses in values, {relationUses} uses in relations, {sourceUses} uses in dictionary items, settings of Umbraco and extra sources, {codeUses} uses in code, files and settings, {candidates} media items with no references",
                 Math.Round(stopwatch.Elapsed.TotalSeconds, 1),
                 valueUses.Count,
                 relationUses.Count,

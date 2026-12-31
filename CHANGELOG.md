@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed: these were listed as unused although a setting of Umbraco uses them:
+  - an unpublished page or a file that is the start node of a user, a user group or a picker;
+  - an unpublished page that is the login page or the error page of a protected page, or the 404 page in the settings (`Error404Collection`);
+  - a file in the settings of a data type, for example the picture of a block, or in the description of a type or a property;
+  - a dictionary item in the name of a data type or of a folder.
+- "Unused media" leaves such files out after its next check. Click "Run again" after the update.
+- The Overview and the readme say that the plugin does not read Umbraco Forms. A dictionary item or a data type that only a form uses is listed as unused.
+- Fixed: on a slow connection a tab could say "The list could not be loaded", and the numbers on the Overview stayed empty.
+- Fixed: when the language of the user is not English, the time of the last check was in that language in the middle of an English text.
+
 ## 1.0.0
 
 The first stable version. It finds what an Umbraco 17 site no longer uses and gives you five lists: unused media, unpublished pages, unused dictionary items, unused properties and unused data types. You decide what goes, and every item is checked again right before it is removed.

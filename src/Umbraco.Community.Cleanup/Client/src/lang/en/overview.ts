@@ -34,7 +34,7 @@ export default {
   overviewDictionaryButton1: "The item and all items below it are deleted for good.",
   overviewDictionaryButton2: 'To keep a copy, click "Download" first.',
   overviewDictionaryCareful:
-    "A key can look unused when the code puts it together from parts, or when another app reads it. Check each item.",
+    "A key can look unused when the code puts it together from parts, or when another app or Umbraco Forms uses it. Check each item.",
   overviewUnusedPropertiesLists1: "Properties whose alias or model name is not found in the site's code, views, settings or block labels.",
   overviewUnusedPropertiesLists2: "Hidden by the filters: properties with saved values, properties with a custom editor.",
   overviewUnusedPropertiesButton1: "The property and all its values are deleted for good.",
@@ -44,7 +44,7 @@ export default {
   overviewUnusedPropertiesCareful2: "The tab warns you when the Delivery API is on or the site has ModelsBuilder models.",
   overviewDataTypesLists: "Data types that no property and no collection uses. Umbraco's default data types are never listed.",
   overviewDataTypesButton: "The data type is deleted for good. Data types have no recycle bin.",
-  overviewDataTypesCareful: "The plugin does not see data types that only code uses.",
+  overviewDataTypesCareful: "The plugin does not see data types that only code or Umbraco Forms uses.",
   overviewAllTabs1: "Every item is checked again just before it is removed. If a use is found, the item stays.",
   overviewAllTabs2:
     'Unused media, Unpublished pages and Unused properties rely on the last check of the saved content. Click "Run again" on the tab for a new one. On a large site it takes a few minutes.',

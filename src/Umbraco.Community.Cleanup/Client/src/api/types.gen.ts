@@ -182,7 +182,7 @@ export type MediaUsageAnalysisResponseModel = {
     history?: AnalysisHistoryStateResponseModel | null;
 };
 
-export type MediaUseKind = 'Document' | 'DocumentBlueprint' | 'Media' | 'Member' | 'DictionaryItem' | 'Table' | 'File' | 'Setting' | 'Other';
+export type MediaUseKind = 'Document' | 'DocumentBlueprint' | 'Media' | 'Member' | 'DictionaryItem' | 'Table' | 'File' | 'Setting' | 'User' | 'UserGroup' | 'DataType' | 'ContentType' | 'Other';
 
 export type MediaUseResponseModel = {
     kind: MediaUseKind;
@@ -259,7 +259,7 @@ export type UnpublishedPageResponseModel = {
 
 export type UnpublishedPageState = 'NeverPublished' | 'Unpublished';
 
-export type UnpublishedPageUseKind = 'Document' | 'DocumentBlueprint' | 'Media' | 'Member' | 'DictionaryItem' | 'Table' | 'Other';
+export type UnpublishedPageUseKind = 'Document' | 'DocumentBlueprint' | 'Media' | 'Member' | 'DictionaryItem' | 'Table' | 'Setting' | 'User' | 'UserGroup' | 'DataType' | 'ContentType' | 'Other';
 
 export type UnpublishedPageUseResponseModel = {
     kind: UnpublishedPageUseKind;

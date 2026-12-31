@@ -1025,7 +1025,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
         {
             var uses = new List<MediaUseResponseModel>();
             var seenOwnerIds = new HashSet<int>();
-            var seenSources = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var seenSources = new HashSet<(MediaUseKind Kind, string Source)>();
 
             foreach (MediaUseRowModel useRow in useRows)
             {
@@ -1048,7 +1048,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 }
                 else if (string.IsNullOrEmpty(useRow.Source) == false)
                 {
-                    bool isNewSource = seenSources.Add(useRow.Source);
+                    bool isNewSource = seenSources.Add((useRow.SourceKind, useRow.Source));
                     if (isNewSource == false)
                     {
                         continue;

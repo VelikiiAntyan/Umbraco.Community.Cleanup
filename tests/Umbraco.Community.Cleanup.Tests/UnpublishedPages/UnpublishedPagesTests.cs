@@ -94,9 +94,7 @@ namespace Umbraco.Community.Cleanup.Tests.UnpublishedPages
 
             Assert.False(await IsListed(page));
             Assert.False(await IsListed(parent));
-            UnpublishedPageUsesItemResponseModel check = site.Get<IUnpublishedPagesService>()
-                .GetUses(new List<Guid> { page.Key }, new HashSet<Guid> { page.Key }, CancellationToken.None).Items.Single();
-            Assert.Equal((UnpublishedPageUseKind.DictionaryItem, item.ItemKey), check.Uses.Select(x => (x.Kind, x.Name)).Single());
+            Assert.Equal((UnpublishedPageUseKind.DictionaryItem, item.ItemKey), GetUses(page).Select(x => (x.Kind, x.Name)).Single());
             Assert.Equal(DeleteUnpublishedPageStatus.InUse, await Delete(page));
             Assert.Equal(DeleteUnpublishedPageStatus.HasUsedPagesBelow, await Delete(parent));
 
@@ -111,6 +109,102 @@ namespace Umbraco.Community.Cleanup.Tests.UnpublishedPages
             await site.AddDictionaryItem($"See {page.Name}, number {page.Id}");
 
             Assert.True(await IsListed(page));
+        }
+
+        [Theory]
+        [InlineData("start node of a user", UnpublishedPageUseKind.User)]
+        [InlineData("start node of a user group", UnpublishedPageUseKind.UserGroup)]
+        [InlineData("start node of a picker", UnpublishedPageUseKind.DataType)]
+        [InlineData("description of a type", UnpublishedPageUseKind.ContentType)]
+        [InlineData("page for 404, by key", UnpublishedPageUseKind.Setting)]
+        [InlineData("page for 404, by id", UnpublishedPageUseKind.Setting)]
+        public async Task A_page_that_a_setting_of_Umbraco_names_is_used(string place, UnpublishedPageUseKind kind)
+        {
+            IContent parent = await AddPage();
+            IContent page = await AddPage(parent);
+            Assert.True(await IsListed(page));
+
+            ContentSettings settings = site.Get<IOptionsMonitor<ContentSettings>>().CurrentValue;
+            string? name = null;
+            switch (place)
+            {
+                case "start node of a user":
+                    name = site.AddUser(startContentIds: new[] { page.Id }).Name;
+                    break;
+                case "start node of a user group":
+                    name = (await site.AddUserGroup(startContentId: page.Id)).Name;
+                    break;
+                case "start node of a picker":
+                    var startNode = new Dictionary<string, object> { ["type"] = "content", ["id"] = page.Key };
+                    name = (await site.AddDataType(UmbracoConstants.PropertyEditors.Aliases.MultiNodeTreePicker, new Dictionary<string, object> { ["startNode"] = startNode })).Name;
+                    break;
+                case "description of a type":
+                    ContentType type = site.NewDocumentType();
+                    type.Description = $"See [the rules](/{{localLink:{page.Key}}})";
+                    await site.Save(type);
+                    name = type.Name;
+                    break;
+                case "page for 404, by key":
+                    name = "Umbraco:CMS:Content:Error404Collection";
+                    settings.Error404Collection = new[] { new ContentErrorPage { ContentKey = page.Key, Culture = "default" } };
+                    break;
+                case "page for 404, by id":
+                    name = "Umbraco:CMS:Content:Error404Collection";
+                    settings.Error404Collection = new[] { new ContentErrorPage { ContentId = page.Id, Culture = "default" } };
+                    break;
+            }
+
+            try
+            {
+                Assert.False(await IsListed(page));
+                Assert.False(await IsListed(parent));
+                Assert.Equal((kind, name), GetUses(page).Select(x => (x.Kind, x.Name)).Single());
+                Assert.Equal(DeleteUnpublishedPageStatus.InUse, await Delete(page));
+                Assert.Equal(DeleteUnpublishedPageStatus.HasUsedPagesBelow, await Delete(parent));
+            }
+            finally
+            {
+                settings.Error404Collection = Array.Empty<ContentErrorPage>();
+            }
+        }
+
+        [Fact]
+        public async Task A_page_whose_name_or_number_is_in_the_settings_of_a_data_type_is_listed()
+        {
+            IContent page = await AddPage();
+            await site.AddDataType(settings: new Dictionary<string, object> { ["placeholder"] = $"{page.Name} {page.Id}" });
+
+            Assert.True(await IsListed(page));
+        }
+
+        [Fact]
+        public async Task The_login_page_and_the_error_page_of_a_protected_page_are_used()
+        {
+            IContent loginPage = await AddPage();
+            IContent errorPage = await AddPage();
+            IContent protectedPage = await AddPage();
+            Protect(protectedPage, loginPage, errorPage);
+
+            Assert.False(await IsListed(loginPage));
+            Assert.False(await IsListed(errorPage));
+            Assert.True(await IsListed(protectedPage));
+            Assert.Equal((UnpublishedPageUseKind.Document, protectedPage.Name), GetUses(loginPage).Select(x => (x.Kind, x.Name)).Single());
+            Assert.Equal(DeleteUnpublishedPageStatus.InUse, await Delete(loginPage));
+
+            _contentService.MoveToRecycleBin(protectedPage);
+
+            Assert.True(await IsListed(loginPage));
+            Assert.True(await IsListed(errorPage));
+        }
+
+        [Fact]
+        public async Task A_login_page_above_the_protected_page_is_listed()
+        {
+            IContent loginPage = await AddPage();
+            IContent protectedPage = await AddPage(loginPage);
+            Protect(protectedPage, loginPage, loginPage);
+
+            Assert.True(await IsListed(loginPage));
         }
 
         [Fact]
@@ -290,6 +384,20 @@ namespace Umbraco.Community.Cleanup.Tests.UnpublishedPages
         private void Relate(IUmbracoEntity owner, IUmbracoEntity page, string relationType)
         {
             site.Get<IRelationService>().Relate(owner.Id, page.Id, relationType);
+        }
+
+        private void Protect(IContent page, IContent loginPage, IContent errorPage)
+        {
+            var rule = new PublicAccessRule { RuleType = UmbracoConstants.Conventions.PublicAccess.MemberRoleRuleType, RuleValue = "Members" };
+            Assert.True(site.Get<IPublicAccessService>().Save(new PublicAccessEntry(page, loginPage, errorPage, new[] { rule })).Success);
+        }
+
+        private List<UnpublishedPageUseResponseModel> GetUses(IContent page)
+        {
+            UnpublishedPageUsesResponseModel uses = site.Get<IUnpublishedPagesService>()
+                .GetUses(new List<Guid> { page.Key }, new HashSet<Guid> { page.Key }, CancellationToken.None);
+
+            return uses.Items.Single().Uses;
         }
 
         private async Task<bool> IsListed(IContent page)

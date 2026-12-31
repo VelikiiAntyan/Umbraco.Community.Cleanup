@@ -5,6 +5,7 @@ using Umbraco.Cms.Core.Services.OperationStatus;
 using Umbraco.Community.Cleanup.Tests.Site;
 using Umbraco.Community.Cleanup.UnusedDictionaryItems;
 using Umbraco.Community.Cleanup.UnusedDictionaryItems.Models;
+using UmbracoConstants = Umbraco.Cms.Core.Constants;
 
 namespace Umbraco.Community.Cleanup.Tests.UnusedDictionaryItems
 {
@@ -74,6 +75,8 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedDictionaryItems
         [InlineData("type name")]
         [InlineData("type description")]
         [InlineData("data type settings")]
+        [InlineData("data type name")]
+        [InlineData("folder of types")]
         public async Task Every_place_with_labels_is_read(string place)
         {
             IDictionaryItem item = await AddItem();
@@ -106,11 +109,30 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedDictionaryItems
                 case "data type settings":
                     await site.AddDataType(settings: new Dictionary<string, object> { ["placeholder"] = label });
                     break;
+                case "data type name":
+                    IDataType dataType = await site.AddDataType();
+                    dataType.Name += " " + label;
+                    Assert.True((await site.Get<IDataTypeService>().UpdateAsync(dataType, UmbracoSite.UserKey)).Success);
+                    break;
+                case "folder of types":
+                    Assert.True((await site.Get<IContentTypeContainerService>().CreateAsync(null, label, null, UmbracoSite.UserKey)).Success);
+                    break;
             }
 
             await site.Save(type);
 
             Assert.False(await IsListed(item));
+        }
+
+        [Fact]
+        public async Task The_name_of_a_page_is_not_a_label()
+        {
+            IDictionaryItem item = await AddItem();
+            ContentType type = await site.AddDocumentType();
+            IContent page = site.Get<IContentService>().Create("#" + item.ItemKey, UmbracoConstants.System.Root, type.Alias);
+            Assert.True(site.Get<IContentService>().Save(page).Success);
+
+            Assert.True(await IsListed(item));
         }
 
         [Fact]
