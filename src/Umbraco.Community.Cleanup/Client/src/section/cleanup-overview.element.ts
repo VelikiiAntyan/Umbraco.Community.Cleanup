@@ -29,7 +29,7 @@ const TAB_BLOCKS: Array<TabBlock> = [
     listsTerms: ["umbracoCommunityCleanup_overviewMediaLists1", "umbracoCommunityCleanup_overviewMediaLists2"],
     buttonNameTerm: "umbracoCommunityCleanup_moveToRecycleBin",
     buttonTerms: ["umbracoCommunityCleanup_overviewMediaButton"],
-    carefulTerms: ["umbracoCommunityCleanup_overviewMediaCareful1", "umbracoCommunityCleanup_overviewMediaCareful2"],
+    carefulTerms: ["umbracoCommunityCleanup_overviewMediaCareful1", "umbracoCommunityCleanup_overviewCarefulOwnTables"],
   },
   {
     titleTerm: "umbracoCommunityCleanup_unpublishedPages",
@@ -40,7 +40,7 @@ const TAB_BLOCKS: Array<TabBlock> = [
     carefulTerms: [
       "umbracoCommunityCleanup_overviewPagesCareful1",
       "umbracoCommunityCleanup_overviewPagesCareful2",
-      "umbracoCommunityCleanup_overviewPagesCareful3",
+      "umbracoCommunityCleanup_overviewCarefulOwnTables",
     ],
   },
   {

@@ -16,6 +16,8 @@ using Umbraco.Cms.Infrastructure.Scoping;
 using Umbraco.Community.Cleanup.Actions;
 using Umbraco.Community.Cleanup.Analysis;
 using Umbraco.Community.Cleanup.Analysis.Models;
+using Umbraco.Community.Cleanup.Filters;
+using Umbraco.Community.Cleanup.References;
 using Umbraco.Community.Cleanup.UnpublishedPages.Models;
 using Umbraco.Extensions;
 using UmbracoConstants = Umbraco.Cms.Core.Constants;
@@ -469,7 +471,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
                 .Select(x => new PageStateOptionResponseModel { State = x.Key, Count = x.Value })
                 .ToList();
 
-            options.Creators = GetUserOptions(creatorCounts);
+            options.Creators = _userService.GetUserOptions(creatorCounts);
 
             return options;
         }
@@ -647,7 +649,12 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
                 return results;
             }
 
-            HashSet<Guid> referencedByActiveItemIds = GetIdsReferencedByActiveItems(refusedIds);
+            HashSet<Guid> referencedByActiveItemIds;
+            using (IScope scope = _scopeProvider.CreateScope(autoComplete: true))
+            {
+                referencedByActiveItemIds = ActiveReferenceReader.GetIdsReferencedByActiveItems(scope, refusedIds, _relateParentOnDeleteAlias);
+            }
+
             foreach (DeleteUnpublishedPageResultModel result in results)
             {
                 bool isReferencedOnlyByTrashedItems = result.Status == DeleteUnpublishedPageStatus.MoveRefused
@@ -827,29 +834,6 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
             return aliases;
         }
 
-        private HashSet<Guid> GetIdsReferencedByActiveItems(List<Guid> pageKeys)
-        {
-            List<Guid> ids;
-            using (IScope scope = _scopeProvider.CreateScope(autoComplete: true))
-            {
-                Sql<ISqlContext> sql = scope.SqlContext.Sql()
-                    .Select("DISTINCT n.uniqueId")
-                    .From("umbracoRelation r")
-                    .InnerJoin("umbracoRelationType rt").On("rt.id = r.relType")
-                    .InnerJoin("umbracoNode n").On("n.id = r.childId")
-                    .InnerJoin("umbracoNode p").On("p.id = r.parentId")
-                    .Where("rt.alias <> @0", _relateParentOnDeleteAlias)
-                    .Where("p.trashed = 0")
-                    .Where("n.uniqueId IN (@0)", pageKeys);
-
-                ids = scope.Database.Fetch<Guid>(sql);
-            }
-
-            var referencedIds = new HashSet<Guid>(ids);
-
-            return referencedIds;
-        }
-
         private Sql<ISqlContext> BuildPageSql(
             IScope scope,
             string select,
@@ -925,20 +909,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
                 sql = sql.Where("cv.versionDate < @0", filter.LastEditedTo.Value.UtcDateTime);
             }
 
-            if (startNodePaths != null)
-            {
-                var conditions = new List<string>();
-                var parameters = new List<object>();
-                foreach (string startNodePath in startNodePaths)
-                {
-                    conditions.Add($"n.path = @{parameters.Count} OR n.path LIKE @{parameters.Count + 1}");
-                    parameters.Add(startNodePath);
-                    parameters.Add(startNodePath + ",%");
-                }
-
-                string startNodeCondition = "(" + string.Join(" OR ", conditions) + ")";
-                sql = sql.Where(startNodeCondition, parameters.ToArray());
-            }
+            sql = sql.WhereInStartNodes(startNodePaths);
 
             return sql;
         }
@@ -1732,46 +1703,6 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
             return UnpublishedPageUseKind.Other;
         }
 
-        private List<PageUserOptionResponseModel> GetUserOptions(Dictionary<int, int> counts)
-        {
-            var options = new List<PageUserOptionResponseModel>();
-            if (counts.Count == 0)
-            {
-                return options;
-            }
-
-            var foundUserIds = new HashSet<int>();
-            IEnumerable<IUser> users = _userService.GetUsersById(counts.Keys.ToArray());
-            foreach (IUser user in users)
-            {
-                var option = new PageUserOptionResponseModel
-                {
-                    Id = user.Id,
-                    Name = user.Name ?? user.Username,
-                    Email = user.Email,
-                    Count = counts[user.Id]
-                };
-
-                options.Add(option);
-                foundUserIds.Add(user.Id);
-            }
-
-            foreach (int userId in counts.Keys)
-            {
-                if (foundUserIds.Contains(userId) == false)
-                {
-                    options.Add(new PageUserOptionResponseModel { Id = userId, Name = userId.ToString(), Count = counts[userId] });
-                }
-            }
-
-            List<PageUserOptionResponseModel> sortedOptions = options
-                .OrderByDescending(x => x.Count)
-                .ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
-                .ToList();
-
-            return sortedOptions;
-        }
-
         private List<string>? GetStartNodePaths(IUser user)
         {
             var noAccess = new List<string>();
@@ -1800,21 +1731,8 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
 
         private Dictionary<int, string> GetUserNames(IEnumerable<int> userIds)
         {
-            int[] ids = userIds
-                .Distinct()
-                .ToArray();
-
-            var userNames = new Dictionary<int, string>();
-            if (ids.Length == 0)
-            {
-                return userNames;
-            }
-
-            IEnumerable<IUser> users = _userService.GetUsersById(ids);
-            foreach (IUser user in users)
-            {
-                userNames[user.Id] = user.Name ?? user.Username;
-            }
+            Dictionary<int, string> userNames = _userService.GetUsers(userIds)
+                .ToDictionary(x => x.Key, x => x.Value.Name ?? x.Value.Username);
 
             return userNames;
         }

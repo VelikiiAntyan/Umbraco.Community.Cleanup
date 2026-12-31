@@ -4,9 +4,9 @@ import { umbInfoModal as Ot, umbConfirmModal as Pt } from "@umbraco-cms/backoffi
 import { UMB_NOTIFICATION_CONTEXT as Dt } from "@umbraco-cms/backoffice/notification";
 import { tryExecute as Ft, UmbCancelError as Se, UmbApiError as Mt } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles as Tt } from "@umbraco-cms/backoffice/style";
-import { D as j, P as Ne, a as At } from "./bundle.manifests-l8P9jnPJ.js";
-import { p as Rt } from "./analysis-status.element-DjPWbCbb.js";
-import { P as Z, Q as oe } from "./tab-icon.element-CX9lnLos.js";
+import { D as j, P as Ne, a as At } from "./bundle.manifests-jf9oyWsE.js";
+import { p as Rt } from "./analysis-status.element-DGBTPlBE.js";
+import { P as Z, Q as oe } from "./tab-icon.element-DviWQAad.js";
 import { UmbChangeEvent as fe } from "@umbraco-cms/backoffice/event";
 import { formatBytes as Nt } from "@umbraco-cms/backoffice/utils";
 import { UmbTableElement as Ie } from "@umbraco-cms/backoffice/components";
@@ -748,14 +748,11 @@ O.styles = [
 
       .option {
         flex: none;
-        overflow: hidden;
         padding: 7px 12px;
         border: 0;
         border-radius: var(--uui-border-radius);
         background: none;
         text-align: start;
-        text-overflow: ellipsis;
-        white-space: nowrap;
         cursor: pointer;
       }
 
@@ -783,7 +780,6 @@ O.styles = [
       /* The end of a folder path is its most important part, so a long name is not cut */
       .option .name {
         overflow-wrap: anywhere;
-        white-space: normal;
       }
 
       .count {
@@ -2078,7 +2074,7 @@ class f extends T {
       }
     }), await this.afterChange();
     const r = a.filter((C) => !this.#F(C.id)), n = r.slice(0, gi).map((C) => `${Ue(C.name)}: ${C.reason}`), g = r.length - n.length;
-    g > 0 && n.push(this.localize.term("umbracoCommunityCleanup_moreLines", this.localize.number(g)));
+    g > 0 && n.push(this.localize.term("umbracoCommunityCleanup_andMore", this.localize.number(g)));
     const { notProcessedCount: p, serverErrorCount: h, noAnswerCount: w, hasLeft: V } = s;
     if (p > 0) {
       const C = V ? "umbracoCommunityCleanup_notSentAfterLeaving" : "umbracoCommunityCleanup_notSent";
@@ -2562,4 +2558,3 @@ export {
   Le as r,
   Li as s
 };
-//# sourceMappingURL=list-workspace-base-D_prTRoT.js.map

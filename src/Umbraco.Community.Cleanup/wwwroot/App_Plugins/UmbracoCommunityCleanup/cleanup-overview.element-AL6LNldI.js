@@ -4,11 +4,11 @@ import { umbExtensionsRegistry as ce } from "@umbraco-cms/backoffice/extension-r
 import { UmbLitElement as E } from "@umbraco-cms/backoffice/lit-element";
 import { tryExecute as B } from "@umbraco-cms/backoffice/resources";
 import { UmbTextStyles as D } from "@umbraco-cms/backoffice/style";
-import { g as pe } from "./tab-icon.element-CX9lnLos.js";
-import { C as de, N as ve, a as he } from "./bundle.manifests-l8P9jnPJ.js";
-import { O as I } from "./overview-tabs-BAPQKlY3.js";
+import { g as pe } from "./tab-icon.element-DviWQAad.js";
+import { C as de, N as ve, a as he } from "./bundle.manifests-jf9oyWsE.js";
+import { O as I } from "./overview-tabs-CwLW8vT5.js";
 import { formatBytes as be } from "@umbraco-cms/backoffice/utils";
-import "./analysis-status.element-DjPWbCbb.js";
+import "./analysis-status.element-DGBTPlBE.js";
 var fe = Object.defineProperty, Ce = Object.getOwnPropertyDescriptor, A = (e) => {
   throw TypeError(e);
 }, U = (e, t, a, i) => {
@@ -299,20 +299,20 @@ var Te = Object.defineProperty, $e = Object.getOwnPropertyDescriptor, J = (e) =>
   for (var o = i > 1 ? void 0 : i ? $e(t, a) : t, c = e.length - 1, p; c >= 0; c--)
     (p = e[c]) && (o = (i ? p(t, a, o) : p(o)) || o);
   return i && o && Te(t, a, o), o;
-}, N = (e, t, a) => t.has(e) || J("Cannot " + a), S = (e, t, a) => (N(e, t, "read from private field"), a ? a.call(e) : t.get(e)), F = (e, t, a) => t.has(e) ? J("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, a), ze = (e, t, a, i) => (N(e, t, "write to private field"), t.set(e, a), a), b = (e, t, a) => (N(e, t, "access private method"), a), Se = (e, t, a, i) => ({
+}, O = (e, t, a) => t.has(e) || J("Cannot " + a), S = (e, t, a) => (O(e, t, "read from private field"), a ? a.call(e) : t.get(e)), F = (e, t, a) => t.has(e) ? J("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, a), ze = (e, t, a, i) => (O(e, t, "write to private field"), t.set(e, a), a), b = (e, t, a) => (O(e, t, "access private method"), a), Se = (e, t, a, i) => ({
   set _(o) {
     ze(e, t, o);
   },
   get _() {
     return S(e, t, i);
   }
-}), _, d, O, Y, H, Q, X, Z;
+}), _, d, N, Y, H, Q, X, Z;
 let v = class extends E {
   constructor() {
     super(...arguments), F(this, d), this.label = "", this.href = "", this._loadFailed = !1, F(this, _, 0);
   }
   connectedCallback() {
-    super.connectedCallback(), b(this, d, O).call(this);
+    super.connectedCallback(), b(this, d, N).call(this);
   }
   render() {
     return r`
@@ -329,7 +329,7 @@ let v = class extends E {
 };
 _ = /* @__PURE__ */ new WeakMap();
 d = /* @__PURE__ */ new WeakSet();
-O = async function() {
+N = async function() {
   Se(this, _)._++;
   const e = S(this, _);
   this._total = void 0, this._loadFailed = !1;
@@ -337,7 +337,7 @@ O = async function() {
   e === S(this, _) && (this._total = t, this._loadFailed = !t);
 };
 Y = function(e) {
-  this._status = e.detail.status, e.detail.hasFinished && b(this, d, O).call(this);
+  this._status = e.detail.status, e.detail.hasFinished && b(this, d, N).call(this);
 };
 H = function() {
   if (this._status !== void 0 && !this._status.lastAnalysisFinished || this._loadFailed)
@@ -505,14 +505,14 @@ var Pe = Object.defineProperty, ke = Object.getOwnPropertyDescriptor, j = (e) =>
     (p = e[c]) && (o = (i ? p(t, a, o) : p(o)) || o);
   return i && o && Pe(t, a, o), o;
 }, Ee = (e, t, a) => t.has(e) || j("Cannot " + a), Ue = (e, t, a) => t.has(e) ? j("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, a), s = (e, t, a) => (Ee(e, t, "access private method"), a), n, ee, te, $, f, ae, ie, re, oe, ne, se, ue;
-const Ne = [
+const Oe = [
   {
     titleTerm: "umbracoCommunityCleanup_unusedMedia",
     sectionTerm: "sections_media",
     listsTerms: ["umbracoCommunityCleanup_overviewMediaLists1", "umbracoCommunityCleanup_overviewMediaLists2"],
     buttonNameTerm: "umbracoCommunityCleanup_moveToRecycleBin",
     buttonTerms: ["umbracoCommunityCleanup_overviewMediaButton"],
-    carefulTerms: ["umbracoCommunityCleanup_overviewMediaCareful1", "umbracoCommunityCleanup_overviewMediaCareful2"]
+    carefulTerms: ["umbracoCommunityCleanup_overviewMediaCareful1", "umbracoCommunityCleanup_overviewCarefulOwnTables"]
   },
   {
     titleTerm: "umbracoCommunityCleanup_unpublishedPages",
@@ -523,7 +523,7 @@ const Ne = [
     carefulTerms: [
       "umbracoCommunityCleanup_overviewPagesCareful1",
       "umbracoCommunityCleanup_overviewPagesCareful2",
-      "umbracoCommunityCleanup_overviewPagesCareful3"
+      "umbracoCommunityCleanup_overviewCarefulOwnTables"
     ]
   },
   {
@@ -681,7 +681,7 @@ oe = function() {
 };
 ne = function() {
   return r`
-      ${Ne.map((e) => s(this, n, ae).call(this, e))}
+      ${Oe.map((e) => s(this, n, ae).call(this, e))}
       ${s(this, n, f).call(this, ["umbracoCommunityCleanup_overviewAllTabs1", "umbracoCommunityCleanup_overviewAllTabs2"])}
     `;
 };
@@ -951,4 +951,3 @@ export {
   h as UmbracoCommunityCleanupOverviewElement,
   Ke as default
 };
-//# sourceMappingURL=cleanup-overview.element-DdA90RWQ.js.map

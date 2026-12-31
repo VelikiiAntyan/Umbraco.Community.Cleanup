@@ -18,7 +18,7 @@ namespace Umbraco.Community.Cleanup.Analysis
 
     public interface IAnalysisRunner
     {
-        AnalysisStatusModel GetStatus(string name);
+        T GetStatus<T>(string name) where T : AnalysisStatusModel, new();
 
         LastAnalysisModel? GetLastAnalysis(string name);
 
@@ -106,7 +106,7 @@ namespace Umbraco.Community.Cleanup.Analysis
             _serverName = Environment.MachineName + "|" + AppContext.BaseDirectory;
         }
 
-        public AnalysisStatusModel GetStatus(string name)
+        public T GetStatus<T>(string name) where T : AnalysisStatusModel, new()
         {
             AnalysisRunModel? run = ReadRun(name);
             LastAnalysisModel? lastAnalysis = GetLastAnalysis(name);
@@ -117,7 +117,7 @@ namespace Umbraco.Community.Cleanup.Analysis
                 isActiveHere = _activeAnalyses.ContainsKey(name);
             }
 
-            var status = new AnalysisStatusModel();
+            var status = new T();
             if (run != null)
             {
                 bool hasFinished = HasFinished(run, lastAnalysis);

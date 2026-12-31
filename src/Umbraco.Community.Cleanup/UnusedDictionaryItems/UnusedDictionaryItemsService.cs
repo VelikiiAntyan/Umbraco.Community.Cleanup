@@ -425,16 +425,16 @@ namespace Umbraco.Community.Cleanup.UnusedDictionaryItems
             switch (orderBy)
             {
                 case UnusedDictionaryItemsOrderBy.Value:
-                    sortedItems = OrderBy(items, x => GetValue(x, orderIsoCode), StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedItems = items.OrderBy(x => GetValue(x, orderIsoCode), StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
                 case UnusedDictionaryItemsOrderBy.Parent:
-                    sortedItems = OrderBy(items, x => tree.GetParent(x)?.ItemKey ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedItems = items.OrderBy(x => tree.GetParent(x)?.ItemKey ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
                 case UnusedDictionaryItemsOrderBy.ItemsBelow:
-                    sortedItems = OrderBy(items, x => itemsBelow[x.Key], Comparer<int>.Default, orderDescending);
+                    sortedItems = items.OrderBy(x => itemsBelow[x.Key], Comparer<int>.Default, orderDescending);
                     break;
                 default:
-                    sortedItems = OrderBy(items, x => x.ItemKey, StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedItems = items.OrderBy(x => x.ItemKey, StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
             }
 
@@ -454,20 +454,6 @@ namespace Umbraco.Community.Cleanup.UnusedDictionaryItems
             List<IDictionaryItem> result = sortedItems.ToList();
 
             return result;
-        }
-
-        private static IOrderedEnumerable<IDictionaryItem> OrderBy<TKey>(
-            IEnumerable<IDictionaryItem> items,
-            Func<IDictionaryItem, TKey> keySelector,
-            IComparer<TKey> comparer,
-            bool orderDescending)
-        {
-            if (orderDescending)
-            {
-                return items.OrderByDescending(keySelector, comparer);
-            }
-
-            return items.OrderBy(keySelector, comparer);
         }
 
         private static string GetExportFileName(string itemKey, HashSet<string> fileNames)

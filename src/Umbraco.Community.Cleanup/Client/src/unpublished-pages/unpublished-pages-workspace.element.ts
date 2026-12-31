@@ -452,7 +452,7 @@ export class UnpublishedPagesWorkspaceElement extends CleanupListWorkspaceBase<U
       <ul>
         ${usesItem.uses.map((use) => html`<li>${this.#renderUse(use)}</li>`)}
         ${moreUses > 0
-          ? html`<li>${this.localize.term("umbracoCommunityCleanup_moreUses", this.localize.number(moreUses))}</li>`
+          ? html`<li>${this.localize.term("umbracoCommunityCleanup_andMore", this.localize.number(moreUses))}</li>`
           : nothing}
       </ul>
     `;
@@ -480,7 +480,7 @@ export class UnpublishedPagesWorkspaceElement extends CleanupListWorkspaceBase<U
       case "HasPublishedPagesBelow":
         return this.localize.term("umbracoCommunityCleanup_pagesStatusHasPublishedPagesBelow");
       case "InUse":
-        return this.localize.term("umbracoCommunityCleanup_pagesStatusInUse");
+        return this.localize.term("umbracoCommunityCleanup_statusInUse");
       case "HasUsedPagesBelow":
         return this.localize.term("umbracoCommunityCleanup_pagesStatusHasUsedPagesBelow");
       case "Kept":

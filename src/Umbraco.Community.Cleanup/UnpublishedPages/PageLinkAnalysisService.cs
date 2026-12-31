@@ -51,18 +51,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages
 
         public PageLinkAnalysisResponseModel GetStatus()
         {
-            AnalysisStatusModel runStatus = _analysisRunner.GetStatus(Name);
-
-            var status = new PageLinkAnalysisResponseModel
-            {
-                IsRunning = runStatus.IsRunning,
-                IsQueued = runStatus.IsQueued,
-                RunningSince = runStatus.RunningSince,
-                LastRunFailed = runStatus.LastRunFailed,
-                LastRunInterrupted = runStatus.LastRunInterrupted,
-                LastAnalysisStarted = runStatus.LastAnalysisStarted,
-                LastAnalysisFinished = runStatus.LastAnalysisFinished
-            };
+            PageLinkAnalysisResponseModel status = _analysisRunner.GetStatus<PageLinkAnalysisResponseModel>(Name);
 
             return status;
         }

@@ -513,14 +513,11 @@ export class UmbracoCommunityCleanupFilterChipElement extends UmbLitElement {
 
       .option {
         flex: none;
-        overflow: hidden;
         padding: 7px 12px;
         border: 0;
         border-radius: var(--uui-border-radius);
         background: none;
         text-align: start;
-        text-overflow: ellipsis;
-        white-space: nowrap;
         cursor: pointer;
       }
 
@@ -548,7 +545,6 @@ export class UmbracoCommunityCleanupFilterChipElement extends UmbLitElement {
       /* The end of a folder path is its most important part, so a long name is not cut */
       .option .name {
         overflow-wrap: anywhere;
-        white-space: normal;
       }
 
       .count {

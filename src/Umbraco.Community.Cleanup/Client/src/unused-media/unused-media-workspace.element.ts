@@ -408,7 +408,7 @@ export class UnusedMediaWorkspaceElement extends CleanupListWorkspaceBase<Unused
     const texts = check.uses.map((use) => this.#useText(use));
     const moreUses = check.totalUses - check.uses.length;
     if (moreUses > 0) {
-      texts.push(this.localize.term("umbracoCommunityCleanup_moreUses", this.localize.number(moreUses)));
+      texts.push(this.localize.term("umbracoCommunityCleanup_andMore", this.localize.number(moreUses)));
     }
 
     return texts.join(", ");
@@ -432,7 +432,7 @@ export class UnusedMediaWorkspaceElement extends CleanupListWorkspaceBase<Unused
       case "HasItemsBelow":
         return this.localize.term("umbracoCommunityCleanup_mediaStatusHasItemsBelow");
       case "InUse":
-        return this.localize.term("umbracoCommunityCleanup_mediaStatusInUse");
+        return this.localize.term("umbracoCommunityCleanup_statusInUse");
       case "MoveRefused":
         return this.localize.term("umbracoCommunityCleanup_moveBlocked");
       case "ReferencedByTrashedItem":

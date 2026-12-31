@@ -1,5 +1,4 @@
-import { m as a } from "./bundle.manifests-l8P9jnPJ.js";
+import { m as a } from "./bundle.manifests-jf9oyWsE.js";
 export {
   a as manifests
 };
-//# sourceMappingURL=umbraco-community-cleanup.js.map

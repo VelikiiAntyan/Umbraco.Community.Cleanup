@@ -45,7 +45,6 @@ export default {
     count === 1 ? "1 media item" : `${shown} media items`,
   mediaNotMovedHeadline: (count: number, shown: string) =>
     count === 1 ? "1 media item was not moved" : `${shown} media items were not moved`,
-  mediaStatusInUse: "it is in use",
   mediaStatusInUseBy: "it is in use by",
   mediaStatusNotListed: "it is not in the list of the last check",
   mediaStatusHasItemsBelow: "it has items below it",

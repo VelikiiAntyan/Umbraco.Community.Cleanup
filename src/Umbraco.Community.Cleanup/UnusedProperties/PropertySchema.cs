@@ -174,15 +174,6 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
 
             var propertyTypes = new Dictionary<string, PropertyTypeRowModel>(StringComparer.OrdinalIgnoreCase);
 
-            List<PropertyTypeRowModel>? ownPropertyTypes = _propertyTypesByTypeId.GetValueOrDefault(contentTypeId);
-            if (ownPropertyTypes != null)
-            {
-                foreach (PropertyTypeRowModel propertyType in ownPropertyTypes)
-                {
-                    propertyTypes.TryAdd(propertyType.Alias, propertyType);
-                }
-            }
-
             foreach (int typeId in GetCompositionClosure(contentTypeId))
             {
                 List<PropertyTypeRowModel>? typeProperties = _propertyTypesByTypeId.GetValueOrDefault(typeId);

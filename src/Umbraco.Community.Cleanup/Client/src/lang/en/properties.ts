@@ -64,7 +64,6 @@ export default {
       : `${shown} items have values inside blocks in versions saved since ${date}.`,
   propertiesCustomEditorNote: "Its data type has an editor that is not Umbraco's.",
   propertiesComposingTypesNote: "Also removed from the types that compose its type:",
-  propertiesMoreTypes: "and %0% more",
   propertiesRemoveConfirm: "Remove",
   propertiesRemovedMessage: (count: number, shown: string) =>
     count === 1 ? "1 property" : `${shown} properties`,

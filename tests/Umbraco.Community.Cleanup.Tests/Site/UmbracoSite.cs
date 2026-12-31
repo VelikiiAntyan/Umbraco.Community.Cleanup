@@ -20,7 +20,6 @@ using Umbraco.Cms.Infrastructure.Scoping;
 using Umbraco.Community.Cleanup.Actions;
 using Umbraco.Community.Cleanup.Analysis;
 using Umbraco.Community.Cleanup.Analysis.Models;
-using Umbraco.Community.Cleanup.Tests.Site;
 using Umbraco.Extensions;
 using UmbracoConstants = Umbraco.Cms.Core.Constants;
 
@@ -129,11 +128,11 @@ namespace Umbraco.Community.Cleanup.Tests.Site
             ICleanupAnalysis analysis = _app!.Services.GetServices<ICleanupAnalysis>().Single(x => x.Name == name);
             runner.Start(analysis);
 
-            AnalysisStatusModel status = runner.GetStatus(name);
+            AnalysisStatusModel status = runner.GetStatus<AnalysisStatusModel>(name);
             while (status.IsQueued || status.IsRunning)
             {
                 await Task.Delay(20);
-                status = runner.GetStatus(name);
+                status = runner.GetStatus<AnalysisStatusModel>(name);
             }
 
             Assert.False(status.LastRunFailed);

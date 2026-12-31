@@ -64,18 +64,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
 
         public MediaUsageAnalysisResponseModel GetStatus()
         {
-            AnalysisStatusModel runStatus = _analysisRunner.GetStatus(Name);
-
-            var status = new MediaUsageAnalysisResponseModel
-            {
-                IsRunning = runStatus.IsRunning,
-                IsQueued = runStatus.IsQueued,
-                RunningSince = runStatus.RunningSince,
-                LastRunFailed = runStatus.LastRunFailed,
-                LastRunInterrupted = runStatus.LastRunInterrupted,
-                LastAnalysisStarted = runStatus.LastAnalysisStarted,
-                LastAnalysisFinished = runStatus.LastAnalysisFinished
-            };
+            MediaUsageAnalysisResponseModel status = _analysisRunner.GetStatus<MediaUsageAnalysisResponseModel>(Name);
 
             return status;
         }
@@ -137,10 +126,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             int newRunId = currentRunId + 1;
 
             var ownerUses = new HashSet<(int MediaId, int OwnerId)>(valueUses);
-            foreach ((int mediaId, int ownerId) in relationUses)
-            {
-                ownerUses.Add((mediaId, ownerId));
-            }
+            ownerUses.UnionWith(relationUses);
 
             var rows = new List<MediaUsageTableModel>();
             foreach ((int mediaId, int ownerId) in ownerUses)

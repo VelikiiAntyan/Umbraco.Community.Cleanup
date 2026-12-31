@@ -1,5 +1,3 @@
-using NPoco;
-using Umbraco.Cms.Infrastructure.Persistence;
 using Umbraco.Cms.Infrastructure.Scoping;
 
 namespace Umbraco.Community.Cleanup.References

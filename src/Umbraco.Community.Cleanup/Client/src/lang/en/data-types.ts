@@ -20,6 +20,5 @@ export default {
       : `Delete these ${shown} data types for good? Data types have no recycle bin.`,
   notDeletedDataTypesHeadline: (count: number, shown: string) =>
     count === 1 ? "1 data type was not deleted" : `${shown} data types were not deleted`,
-  statusInUse: "it is in use",
   statusProtected: "Umbraco needs it",
 };

@@ -991,7 +991,7 @@ export abstract class CleanupListWorkspaceBase<TItem extends { id: string }> ext
       .map((result) => `${isolate(result.name)}: ${result.reason}`);
     const hiddenLines = hiddenResults.length - lines.length;
     if (hiddenLines > 0) {
-      lines.push(this.localize.term("umbracoCommunityCleanup_moreLines", this.localize.number(hiddenLines)));
+      lines.push(this.localize.term("umbracoCommunityCleanup_andMore", this.localize.number(hiddenLines)));
     }
 
     const { notProcessedCount, serverErrorCount, noAnswerCount, hasLeft } = counts;

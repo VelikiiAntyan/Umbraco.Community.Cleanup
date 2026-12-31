@@ -75,7 +75,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia.Models
 
         public string? Source { get; set; }
 
-        public MediaUseKind SourceKind { get; set; } = MediaUseKind.Table;
+        public MediaUseKind SourceKind { get; set; }
     }
 
     public class MediaRelationUseRowModel : MediaUseRowModel

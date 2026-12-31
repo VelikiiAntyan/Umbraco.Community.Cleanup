@@ -64,7 +64,6 @@ export default {
   movedHeadline: "Moved to the recycle bin",
   deletedHeadline: "Deleted",
   removedHeadline: "Removed",
-  moreLines: "and %0% more",
   notSent: (count: number, shown: string) =>
     count === 1
       ? "1 item was not processed, because a request failed. Select it and try again."
@@ -81,6 +80,7 @@ export default {
     count === 1 ? "1 item may have been processed or not, check the list. The details are in the Umbraco log." : `Some of ${shown} items may have been processed, check the list. The details are in the Umbraco log.`,
   checkFailedHeadline: "Nothing was changed",
   checkFailed: "The selected items could not be checked. Try again. If it happens again, look in the Umbraco log.",
+  statusInUse: "it is in use",
   statusNotFound: "it was not found",
   statusNotAllowed: "you have no permission",
   statusForbidden: "this site forbids it (Environment Permissions)",
@@ -89,7 +89,7 @@ export default {
   moveBlocked: "another item refers to it and the DisableDeleteWhenReferenced setting is on",
   statusReferencedByTrashedItem: "an item in the recycle bin refers to it, delete that item from the recycle bin first",
   usedBy: "Used by:",
-  moreUses: "and %0% more",
+  andMore: "and %0% more",
   inRecycleBin: "in the recycle bin",
   useKindDocument: "Content",
   useKindDocumentBlueprint: "Document blueprint",

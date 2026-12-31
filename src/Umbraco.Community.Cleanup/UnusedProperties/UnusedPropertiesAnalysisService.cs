@@ -51,18 +51,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
 
         public UnusedPropertiesAnalysisResponseModel GetStatus()
         {
-            AnalysisStatusModel runStatus = _analysisRunner.GetStatus(Name);
-
-            var status = new UnusedPropertiesAnalysisResponseModel
-            {
-                IsRunning = runStatus.IsRunning,
-                IsQueued = runStatus.IsQueued,
-                RunningSince = runStatus.RunningSince,
-                LastRunFailed = runStatus.LastRunFailed,
-                LastRunInterrupted = runStatus.LastRunInterrupted,
-                LastAnalysisStarted = runStatus.LastAnalysisStarted,
-                LastAnalysisFinished = runStatus.LastAnalysisFinished
-            };
+            UnusedPropertiesAnalysisResponseModel status = _analysisRunner.GetStatus<UnusedPropertiesAnalysisResponseModel>(Name);
 
             return status;
         }

@@ -42,7 +42,6 @@ export default {
   pagesStatusHasPublishedPagesBelow: "published pages are below it",
   pagesStatusPublishedPagesBelowCount: (count: number, shown: string) =>
     count === 1 ? "1 published page is below it" : `${shown} published pages are below it`,
-  pagesStatusInUse: "it is in use",
   pagesStatusHasUsedPagesBelow: "a page below it is in use",
   pagesStatusKept: "the KeepPagesWithValueIn setting keeps it",
   pagesStatusHasKeptPagesBelow: "the KeepPagesWithValueIn setting keeps a page below it",

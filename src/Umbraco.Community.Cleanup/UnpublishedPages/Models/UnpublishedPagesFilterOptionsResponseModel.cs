@@ -1,3 +1,5 @@
+using Umbraco.Community.Cleanup.Filters.Models;
+
 namespace Umbraco.Community.Cleanup.UnpublishedPages.Models
 {
     public class UnpublishedPagesFilterOptionsResponseModel
@@ -8,7 +10,7 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages.Models
 
         public List<PageStateOptionResponseModel> States { get; set; } = new();
 
-        public List<PageUserOptionResponseModel> Creators { get; set; } = new();
+        public List<UserOptionResponseModel> Creators { get; set; } = new();
     }
 
     public class RootPageOptionResponseModel
@@ -34,17 +36,6 @@ namespace Umbraco.Community.Cleanup.UnpublishedPages.Models
     public class PageStateOptionResponseModel
     {
         public UnpublishedPageState State { get; set; }
-
-        public int Count { get; set; }
-    }
-
-    public class PageUserOptionResponseModel
-    {
-        public int Id { get; set; }
-
-        public string Name { get; set; } = string.Empty;
-
-        public string? Email { get; set; }
 
         public int Count { get; set; }
     }

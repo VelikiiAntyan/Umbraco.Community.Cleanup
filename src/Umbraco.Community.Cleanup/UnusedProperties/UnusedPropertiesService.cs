@@ -753,25 +753,25 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             switch (orderBy)
             {
                 case UnusedPropertiesOrderBy.Type:
-                    sortedCandidates = OrderBy(candidates, x => x.TypeName, StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedCandidates = candidates.OrderBy(x => x.TypeName, StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
                 case UnusedPropertiesOrderBy.Kind:
-                    sortedCandidates = OrderBy(candidates, x => (int)x.Kind, Comparer<int>.Default, orderDescending);
+                    sortedCandidates = candidates.OrderBy(x => (int)x.Kind, Comparer<int>.Default, orderDescending);
                     break;
                 case UnusedPropertiesOrderBy.TabGroup:
-                    sortedCandidates = OrderBy(candidates, x => x.TabGroup ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedCandidates = candidates.OrderBy(x => x.TabGroup ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
                 case UnusedPropertiesOrderBy.DataType:
-                    sortedCandidates = OrderBy(candidates, x => x.DataType?.Name ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedCandidates = candidates.OrderBy(x => x.DataType?.Name ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
                 case UnusedPropertiesOrderBy.Items:
-                    sortedCandidates = OrderBy(candidates, x => x.Count.DirectItems + x.Count.BlockItems, Comparer<int>.Default, orderDescending);
+                    sortedCandidates = candidates.OrderBy(x => x.Count.DirectItems + x.Count.BlockItems, Comparer<int>.Default, orderDescending);
                     break;
                 case UnusedPropertiesOrderBy.LastValue:
-                    sortedCandidates = OrderBy(candidates, x => x.Count.LastValueDate, Comparer<DateTime?>.Default, orderDescending);
+                    sortedCandidates = candidates.OrderBy(x => x.Count.LastValueDate, Comparer<DateTime?>.Default, orderDescending);
                     break;
                 default:
-                    sortedCandidates = OrderBy(candidates, x => x.Name, StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedCandidates = candidates.OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
             }
 
@@ -793,20 +793,6 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             List<UnusedPropertyCandidateModel> result = sortedCandidates.ToList();
 
             return result;
-        }
-
-        private static IOrderedEnumerable<UnusedPropertyCandidateModel> OrderBy<TKey>(
-            IEnumerable<UnusedPropertyCandidateModel> candidates,
-            Func<UnusedPropertyCandidateModel, TKey> keySelector,
-            IComparer<TKey> comparer,
-            bool orderDescending)
-        {
-            if (orderDescending)
-            {
-                return candidates.OrderByDescending(keySelector, comparer);
-            }
-
-            return candidates.OrderBy(keySelector, comparer);
         }
 
         private static UnusedPropertyResponseModel BuildItem(UnusedPropertyCandidateModel candidate)

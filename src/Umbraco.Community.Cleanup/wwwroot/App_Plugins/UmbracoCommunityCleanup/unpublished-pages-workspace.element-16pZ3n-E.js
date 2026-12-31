@@ -1,19 +1,19 @@
 import { html as d, nothing as $, css as _e, state as g, customElement as ge } from "@umbraco-cms/backoffice/external/lit";
 import { UMB_EDIT_DOCUMENT_WORKSPACE_PATH_PATTERN as ye } from "@umbraco-cms/backoffice/document";
-import { y as Ce, D as be, j as Pe, w as W, r as x, b as we, i as Te, E as fe, u as Ee, F as ve, s as Ie, A as Se, G as Ae, H as Ue } from "./tab-icon.element-CX9lnLos.js";
-import { C as Be, s as G, p as ze, c as Ne, n as Oe } from "./list-workspace-base-D_prTRoT.js";
-import { f as De } from "./bundle.manifests-l8P9jnPJ.js";
-var Me = Object.defineProperty, Fe = Object.getOwnPropertyDescriptor, q = (e) => {
+import { y as Ce, D as be, j as Pe, w as W, r as x, b as we, i as Te, E as fe, u as Ee, F as ve, s as Ie, A as Se, G as Ae, H as Ue } from "./tab-icon.element-DviWQAad.js";
+import { C as Be, s as G, p as ze, c as Ne, n as Oe } from "./list-workspace-base-BliN_uEb.js";
+import { f as Me } from "./bundle.manifests-jf9oyWsE.js";
+var De = Object.defineProperty, Fe = Object.getOwnPropertyDescriptor, q = (e) => {
   throw TypeError(e);
 }, p = (e, t, s, n) => {
   for (var l = n > 1 ? void 0 : n ? Fe(t, s) : t, c = e.length - 1, h; c >= 0; c--)
     (h = e[c]) && (l = (n ? h(t, s, l) : h(l)) || l);
-  return n && l && Me(t, s, l), l;
-}, K = (e, t, s) => t.has(e) || q("Cannot " + s), r = (e, t, s) => (K(e, t, "read from private field"), s ? s.call(e) : t.get(e)), b = (e, t, s) => t.has(e) ? q("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, s), o = (e, t, s) => (K(e, t, "access private method"), s), y, A, U, B, a, z, Y, Q, V, D, X, Z, M, J, F, j, m, N, ee, R, te;
+  return n && l && De(t, s, l), l;
+}, K = (e, t, s) => t.has(e) || q("Cannot " + s), r = (e, t, s) => (K(e, t, "read from private field"), s ? s.call(e) : t.get(e)), b = (e, t, s) => t.has(e) ? q("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, s), o = (e, t, s) => (K(e, t, "access private method"), s), y, A, U, B, a, z, Y, Q, V, M, X, Z, D, J, F, j, m, N, ee, R, te;
 const O = "Name", se = "RootPage", ae = "Type", ie = "State", oe = "Created", ne = "LastEdited", le = "LastPublished", re = "Unpublished", ue = "PagesBelow", Re = "var(--name-min-width)", he = "var(--root-page-width)", de = "var(--type-width)", ce = "var(--state-width)", _ = "var(--date-width)", me = "var(--pages-below-width)", pe = "NeverPublished", L = "Unpublished", Le = "icon-document", He = 500, We = 5, w = "root", T = "type", f = "state", E = "creator", v = "editedFrom", I = "editedTo", S = "publishedBelow", k = "show";
 let u = class extends Be {
   constructor() {
-    super(), b(this, a), this.section = "content", this._rootPageId = "", this._documentTypeId = "", this._state = "", this._creatorId = "", this._lastEditedFrom = "", this._lastEditedTo = "", this._hidePagesWithPublishedPagesBelow = !0, b(this, y, Ce(De)), b(this, A, () => Te()), b(this, U, () => fe({ query: { timeZoneId: Ee() } })), b(this, B, () => ve()), this._orderBy = O;
+    super(), b(this, a), this.section = "content", this._rootPageId = "", this._documentTypeId = "", this._state = "", this._creatorId = "", this._lastEditedFrom = "", this._lastEditedTo = "", this._hidePagesWithPublishedPagesBelow = !0, b(this, y, Ce(Me)), b(this, A, () => Te()), b(this, U, () => fe({ query: { timeZoneId: Ee() } })), b(this, B, () => ve()), this._orderBy = O;
   }
   async loadFilterOptions() {
     const e = await this.requestFilterOptions(be({ query: r(this, a, z) }));
@@ -238,7 +238,7 @@ Q = function() {
       }
       const H = o(this, a, X).call(this, C);
       if (H) {
-        n.push({ id: i, name: P, reason: H, shortReason: o(this, a, D).call(this, C) });
+        n.push({ id: i, name: P, reason: H, shortReason: o(this, a, M).call(this, C) });
         continue;
       }
       s.push({ id: i, name: P, notes: o(this, a, Z).call(this, C) });
@@ -286,14 +286,14 @@ V = async function(e) {
   }
   return this._progress = void 0, t;
 };
-D = function(e) {
+M = function(e) {
   const t = e.notMovedStatus;
   if (t)
     return t === "HasPublishedPagesBelow" ? this.countTerm("umbracoCommunityCleanup_pagesStatusPublishedPagesBelowCount", e.publishedPagesBelow) : o(this, a, F).call(this, t);
 };
 X = function(e) {
-  const t = e.notMovedStatus, s = o(this, a, D).call(this, e);
-  return (t === "InUse" || t === "MoveRefused") && e.totalUses > 0 ? d`${s} ${o(this, a, M).call(this, e)}` : s;
+  const t = e.notMovedStatus, s = o(this, a, M).call(this, e);
+  return (t === "InUse" || t === "MoveRefused") && e.totalUses > 0 ? d`${s} ${o(this, a, D).call(this, e)}` : s;
 };
 Z = function(e) {
   const t = [];
@@ -302,15 +302,15 @@ Z = function(e) {
     text: this.countTerm("umbracoCommunityCleanup_pagesBelowNote", e.pagesBelow)
   }), e.totalUses > 0 && t.push({
     level: "warning",
-    text: d`${this.localize.term("umbracoCommunityCleanup_pagesTrashedOnlyNote")} ${o(this, a, M).call(this, e)}`
+    text: d`${this.localize.term("umbracoCommunityCleanup_pagesTrashedOnlyNote")} ${o(this, a, D).call(this, e)}`
   }), t;
 };
-M = function(e) {
+D = function(e) {
   const t = e.totalUses - e.uses.length;
   return d`
       <ul>
         ${e.uses.map((s) => d`<li>${o(this, a, J).call(this, s)}</li>`)}
-        ${t > 0 ? d`<li>${this.localize.term("umbracoCommunityCleanup_moreUses", this.localize.number(t))}</li>` : $}
+        ${t > 0 ? d`<li>${this.localize.term("umbracoCommunityCleanup_andMore", this.localize.number(t))}</li>` : $}
       </ul>
     `;
 };
@@ -333,7 +333,7 @@ F = function(e, t) {
     case "HasPublishedPagesBelow":
       return this.localize.term("umbracoCommunityCleanup_pagesStatusHasPublishedPagesBelow");
     case "InUse":
-      return this.localize.term("umbracoCommunityCleanup_pagesStatusInUse");
+      return this.localize.term("umbracoCommunityCleanup_statusInUse");
     case "HasUsedPagesBelow":
       return this.localize.term("umbracoCommunityCleanup_pagesStatusHasUsedPagesBelow");
     case "Kept":
@@ -492,4 +492,3 @@ export {
   u as UnpublishedPagesWorkspaceElement,
   Ke as default
 };
-//# sourceMappingURL=unpublished-pages-workspace.element-D_AoF96r.js.map

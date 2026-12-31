@@ -8,6 +8,8 @@ using Umbraco.Cms.Core.Services.OperationStatus;
 using Umbraco.Cms.Infrastructure.Persistence;
 using Umbraco.Cms.Infrastructure.Scoping;
 using Umbraco.Community.Cleanup.Actions;
+using Umbraco.Community.Cleanup.Filters;
+using Umbraco.Community.Cleanup.Filters.Models;
 using Umbraco.Community.Cleanup.UnusedDataTypes.Models;
 using Umbraco.Extensions;
 
@@ -102,7 +104,7 @@ namespace Umbraco.Community.Cleanup.UnusedDataTypes
                 }
             }
 
-            Dictionary<int, IUser> users = GetUsers(userIds);
+            Dictionary<int, IUser> users = _userService.GetUsers(userIds);
 
             var items = new List<UnusedDataTypeResponseModel>();
             foreach (UnusedDataTypeRowModel dataType in pageDataTypes)
@@ -197,39 +199,16 @@ namespace Umbraco.Community.Cleanup.UnusedDataTypes
                 folders.Add(new FolderOptionResponseModel { Id = folderId, Path = path, Count = folderCounts[folderId] });
             }
 
-            Dictionary<int, IUser> users = GetUsers(creatorCounts.Keys);
-
-            var creators = new List<UserOptionResponseModel>();
-            foreach (int creatorId in creatorCounts.Keys)
-            {
-                IUser? user = users.GetValueOrDefault(creatorId);
-                var creator = new UserOptionResponseModel
-                {
-                    Id = creatorId,
-                    Name = GetUserName(users, creatorId) ?? creatorId.ToString(),
-                    Email = user?.Email,
-                    Count = creatorCounts[creatorId]
-                };
-
-                creators.Add(creator);
-            }
-
             List<FolderOptionResponseModel> sortedFolders = folders
                 .OrderByDescending(x => x.Count)
                 .ThenBy(x => x.Path, StringComparer.OrdinalIgnoreCase)
-                .ToList();
-
-            List<UserOptionResponseModel> sortedCreators = creators
-                .OrderByDescending(x => x.Count)
-                .ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
-                .ThenBy(x => x.Email, StringComparer.OrdinalIgnoreCase)
                 .ToList();
 
             var options = new UnusedDataTypesFilterOptionsResponseModel
             {
                 Editors = editors,
                 Folders = sortedFolders,
-                Creators = sortedCreators
+                Creators = _userService.GetUserOptions(creatorCounts)
             };
 
             return options;
@@ -384,22 +363,22 @@ namespace Umbraco.Community.Cleanup.UnusedDataTypes
             switch (orderBy)
             {
                 case UnusedDataTypesOrderBy.Editor:
-                    sortedDataTypes = OrderBy(dataTypes, x => x.EditorAlias, StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedDataTypes = dataTypes.OrderBy(x => x.EditorAlias, StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
                 case UnusedDataTypesOrderBy.EditorUi:
-                    sortedDataTypes = OrderBy(dataTypes, x => x.EditorUiAlias ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedDataTypes = dataTypes.OrderBy(x => x.EditorUiAlias ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
                 case UnusedDataTypesOrderBy.Folder:
-                    sortedDataTypes = OrderBy(dataTypes, x => folderPaths.GetValueOrDefault(x.ParentId) ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedDataTypes = dataTypes.OrderBy(x => folderPaths.GetValueOrDefault(x.ParentId) ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
                 case UnusedDataTypesOrderBy.Created:
-                    sortedDataTypes = OrderBy(dataTypes, x => createDates[x.Id], Comparer<DateTimeOffset>.Default, orderDescending);
+                    sortedDataTypes = dataTypes.OrderBy(x => createDates[x.Id], Comparer<DateTimeOffset>.Default, orderDescending);
                     break;
                 case UnusedDataTypesOrderBy.LastSaved:
-                    sortedDataTypes = OrderBy(dataTypes, x => lastSaves.GetValueOrDefault(x.Id)?.Datestamp, Comparer<DateTime?>.Default, orderDescending);
+                    sortedDataTypes = dataTypes.OrderBy(x => lastSaves.GetValueOrDefault(x.Id)?.Datestamp, Comparer<DateTime?>.Default, orderDescending);
                     break;
                 default:
-                    sortedDataTypes = OrderBy(dataTypes, x => x.Name ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
+                    sortedDataTypes = dataTypes.OrderBy(x => x.Name ?? string.Empty, StringComparer.OrdinalIgnoreCase, orderDescending);
                     break;
             }
 
@@ -419,20 +398,6 @@ namespace Umbraco.Community.Cleanup.UnusedDataTypes
             List<UnusedDataTypeRowModel> result = sortedDataTypes.ToList();
 
             return result;
-        }
-
-        private static IOrderedEnumerable<UnusedDataTypeRowModel> OrderBy<TKey>(
-            IEnumerable<UnusedDataTypeRowModel> dataTypes,
-            Func<UnusedDataTypeRowModel, TKey> keySelector,
-            IComparer<TKey> comparer,
-            bool orderDescending)
-        {
-            if (orderDescending)
-            {
-                return dataTypes.OrderByDescending(keySelector, comparer);
-            }
-
-            return dataTypes.OrderBy(keySelector, comparer);
         }
 
         private DataTypeAuditModel GetAudit()
@@ -497,24 +462,6 @@ namespace Umbraco.Community.Cleanup.UnusedDataTypes
             }
 
             return folderPaths;
-        }
-
-        private Dictionary<int, IUser> GetUsers(IEnumerable<int> userIds)
-        {
-            int[] ids = userIds.Distinct().ToArray();
-            var users = new Dictionary<int, IUser>();
-            if (ids.Length == 0)
-            {
-                return users;
-            }
-
-            IEnumerable<IUser> foundUsers = _userService.GetUsersById(ids);
-            foreach (IUser user in foundUsers)
-            {
-                users[user.Id] = user;
-            }
-
-            return users;
         }
 
         private static string? GetUserName(Dictionary<int, IUser> users, int? userId)

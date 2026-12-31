@@ -9,7 +9,6 @@ export default defineConfig({
     },
     outDir: "../wwwroot/App_Plugins/UmbracoCommunityCleanup",
     emptyOutDir: true,
-    sourcemap: true,
     rollupOptions: {
       external: [/^@umbraco/],
     },

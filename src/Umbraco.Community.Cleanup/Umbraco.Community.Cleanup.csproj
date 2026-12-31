@@ -54,9 +54,7 @@
   </Target>
 
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms.Api.Common" Version="[17.4.0, 18)" />
     <PackageReference Include="Umbraco.Cms.Api.Management" Version="[17.4.0, 18)" />
-    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[17.4.0, 18)" />
     <!-- The backoffice client. Without it an install on an older 17 raises only the server, and the old client can't run the plugin -->
     <PackageReference Include="Umbraco.Cms.StaticAssets" Version="[17.4.0, 18)" />
   </ItemGroup>

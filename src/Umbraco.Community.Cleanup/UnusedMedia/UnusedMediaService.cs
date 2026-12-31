@@ -16,6 +16,9 @@ using Umbraco.Cms.Infrastructure.Scoping;
 using Umbraco.Community.Cleanup.Actions;
 using Umbraco.Community.Cleanup.Analysis;
 using Umbraco.Community.Cleanup.Analysis.Models;
+using Umbraco.Community.Cleanup.Filters;
+using Umbraco.Community.Cleanup.Filters.Models;
+using Umbraco.Community.Cleanup.References;
 using Umbraco.Community.Cleanup.UnusedMedia.Models;
 using Umbraco.Extensions;
 using UmbracoConstants = Umbraco.Cms.Core.Constants;
@@ -136,7 +139,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 .Select(x => x.NodeUser!.Value)
                 .ToList();
 
-            Dictionary<int, IUser> users = GetUsers(userIds);
+            Dictionary<int, IUser> users = _userService.GetUsers(userIds);
 
             foreach (MediaCandidateRowModel row in rows)
             {
@@ -247,7 +250,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 .OrderByDescending(x => x.Count)
                 .ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
                 .ToList();
-            options.AddedBy = GetAddedByOptions(creatorCounts);
+            options.AddedBy = _userService.GetUserOptions(creatorCounts);
 
             return options;
         }
@@ -325,7 +328,12 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 return results;
             }
 
-            HashSet<Guid> referencedByActiveItemIds = GetIdsReferencedByActiveItems(refusedIds);
+            HashSet<Guid> referencedByActiveItemIds;
+            using (IScope scope = _scopeProvider.CreateScope(autoComplete: true))
+            {
+                referencedByActiveItemIds = ActiveReferenceReader.GetIdsReferencedByActiveItems(scope, refusedIds, _relateParentOnDeleteAlias);
+            }
+
             foreach (DeleteUnusedMediaResultModel result in results)
             {
                 bool isReferencedOnlyByTrashedItems = result.Status == DeleteUnusedMediaStatus.MoveRefused
@@ -589,12 +597,11 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             foreach (int[] chunk in chunks)
             {
                 Sql<ISqlContext> sql = scope.SqlContext.Sql()
-                    .Select("mu.mediaId AS MediaId, o.id AS OwnerId, o.text AS OwnerName, o.nodeObjectType AS OwnerObjectType, o.trashed AS OwnerTrashed, mu.source AS Source")
+                    .Select("mu.mediaId AS MediaId, o.id AS OwnerId, o.text AS OwnerName, o.nodeObjectType AS OwnerObjectType, o.trashed AS OwnerTrashed")
                     .From($"{usageTable} mu")
-                    .LeftJoin("umbracoNode o").On("o.id = mu.ownerId")
+                    .InnerJoin("umbracoNode o").On("o.id = mu.ownerId")
                     .Where("mu.runId = @0", runId)
-                    .Where("mu.mediaId IN (@0)", chunk)
-                    .Where("(mu.ownerId IS NULL OR o.id IS NOT NULL)");
+                    .Where("mu.mediaId IN (@0)", chunk);
 
                 rows.AddRange(scope.Database.Fetch<MediaUseRowModel>(sql));
             }
@@ -635,29 +642,6 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             return moveStatus;
         }
 
-        private HashSet<Guid> GetIdsReferencedByActiveItems(List<Guid> mediaKeys)
-        {
-            List<Guid> ids;
-            using (IScope scope = _scopeProvider.CreateScope(autoComplete: true))
-            {
-                Sql<ISqlContext> sql = scope.SqlContext.Sql()
-                    .Select("DISTINCT n.uniqueId")
-                    .From("umbracoRelation r")
-                    .InnerJoin("umbracoRelationType rt").On("rt.id = r.relType")
-                    .InnerJoin("umbracoNode n").On("n.id = r.childId")
-                    .InnerJoin("umbracoNode p").On("p.id = r.parentId")
-                    .Where("rt.alias <> @0", _relateParentOnDeleteAlias)
-                    .Where("p.trashed = 0")
-                    .Where("n.uniqueId IN (@0)", mediaKeys);
-
-                ids = scope.Database.Fetch<Guid>(sql);
-            }
-
-            var referencedIds = new HashSet<Guid>(ids);
-
-            return referencedIds;
-        }
-
         private static List<int> GetFolderIds(MediaOptionRowModel row)
         {
             if (row.ParentId == _rootId)
@@ -676,7 +660,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             return folderIds;
         }
 
-        private List<MediaFolderOptionResponseModel> GetFolderOptions(Dictionary<int, int> folderCounts, IEnumerable<List<int>> folderIdLists, int? selectedFolderId)
+        private List<FolderOptionResponseModel> GetFolderOptions(Dictionary<int, int> folderCounts, IEnumerable<List<int>> folderIdLists, int? selectedFolderId)
         {
             List<int> shownFolderIds = folderCounts
                 .OrderByDescending(x => x.Value)
@@ -722,7 +706,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
 
             Dictionary<int, string> names = GetFolderNames(namedFolderIds);
 
-            var folders = new List<MediaFolderOptionResponseModel>();
+            var folders = new List<FolderOptionResponseModel>();
             foreach (int folderId in shownFolderIds)
             {
                 string path = string.Empty;
@@ -732,7 +716,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                     path = string.Join(" / ", pathNames);
                 }
 
-                var folder = new MediaFolderOptionResponseModel
+                var folder = new FolderOptionResponseModel
                 {
                     Id = folderId,
                     Path = path,
@@ -742,7 +726,7 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 folders.Add(folder);
             }
 
-            List<MediaFolderOptionResponseModel> sortedFolders = folders
+            List<FolderOptionResponseModel> sortedFolders = folders
                 .OrderByDescending(x => x.Count)
                 .ThenBy(x => x.Path, StringComparer.OrdinalIgnoreCase)
                 .ToList();
@@ -775,39 +759,6 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             }
 
             return names;
-        }
-
-        private List<AddedByOptionResponseModel> GetAddedByOptions(Dictionary<int, int> creatorCounts)
-        {
-            List<int> userIds = creatorCounts.Keys.ToList();
-            Dictionary<int, IUser> users = GetUsers(userIds);
-
-            var addedBy = new List<AddedByOptionResponseModel>();
-            foreach (int userId in userIds)
-            {
-                var option = new AddedByOptionResponseModel
-                {
-                    Id = userId,
-                    Name = userId.ToString(),
-                    Count = creatorCounts[userId]
-                };
-
-                IUser? user = users.GetValueOrDefault(userId);
-                if (user != null)
-                {
-                    option.Name = user.Name ?? user.Username;
-                    option.Email = user.Email;
-                }
-
-                addedBy.Add(option);
-            }
-
-            List<AddedByOptionResponseModel> sortedAddedBy = addedBy
-                .OrderByDescending(x => x.Count)
-                .ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase)
-                .ToList();
-
-            return sortedAddedBy;
         }
 
         private static MediaTotalsRowModel ReadTotals(IScope scope, UnusedMediaFilterModel filter, List<string>? startNodePaths, int runId)
@@ -915,22 +866,8 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 .LeftJoin("umbracoUser u").On("u.id = n.nodeUser")
                 .Where("mc.runId = @0", runId)
                 .Where("n.nodeObjectType = @0", UmbracoConstants.ObjectTypes.Media)
-                .Where("n.trashed = 0");
-
-            if (startNodePaths != null)
-            {
-                var conditions = new List<string>();
-                var parameters = new List<object>();
-                foreach (string startNodePath in startNodePaths)
-                {
-                    conditions.Add($"n.path = @{parameters.Count} OR n.path LIKE @{parameters.Count + 1}");
-                    parameters.Add(startNodePath);
-                    parameters.Add(startNodePath + ",%");
-                }
-
-                string startNodeCondition = "(" + string.Join(" OR ", conditions) + ")";
-                sql = sql.Where(startNodeCondition, parameters.ToArray());
-            }
+                .Where("n.trashed = 0")
+                .WhereInStartNodes(startNodePaths);
 
             return sql;
         }
@@ -1172,27 +1109,6 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
             string? imageUrl = _imageUrlGenerator.GetImageUrl(options);
 
             return imageUrl;
-        }
-
-        private Dictionary<int, IUser> GetUsers(IEnumerable<int> userIds)
-        {
-            int[] ids = userIds
-                .Distinct()
-                .ToArray();
-
-            var users = new Dictionary<int, IUser>();
-            if (ids.Length == 0)
-            {
-                return users;
-            }
-
-            IEnumerable<IUser> foundUsers = _userService.GetUsersById(ids);
-            foreach (IUser user in foundUsers)
-            {
-                users[user.Id] = user;
-            }
-
-            return users;
         }
     }
 }

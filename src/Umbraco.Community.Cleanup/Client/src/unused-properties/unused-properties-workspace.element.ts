@@ -429,7 +429,7 @@ export class UnusedPropertiesWorkspaceElement extends CleanupListWorkspaceBase<U
       const moreTypes = item.totalComposingTypes - item.composingTypes.length;
       const moreText =
         moreTypes > 0
-          ? ` ${this.localize.term("umbracoCommunityCleanup_propertiesMoreTypes", this.localize.number(moreTypes))}`
+          ? ` ${this.localize.term("umbracoCommunityCleanup_andMore", this.localize.number(moreTypes))}`
           : "";
 
       notes.push({

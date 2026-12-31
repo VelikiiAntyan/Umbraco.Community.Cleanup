@@ -150,15 +150,7 @@ namespace Umbraco.Community.Cleanup.UnusedDictionaryItems
         private static HashSet<string> GetKeyPrefixes(IReadOnlySet<string> codeLiterals, IReadOnlySet<string> viewLiterals)
         {
             var keyPrefixes = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string literal in codeLiterals)
-            {
-                if (IsKeyPrefix(literal))
-                {
-                    keyPrefixes.Add(literal);
-                }
-            }
-
-            foreach (string literal in viewLiterals)
+            foreach (string literal in codeLiterals.Concat(viewLiterals))
             {
                 if (IsKeyPrefix(literal))
                 {

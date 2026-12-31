@@ -15,7 +15,6 @@ const o = {
   deleteDataTypesHeadline: "Delete data types",
   deleteDataTypesText: (e, t) => e === 1 ? "Delete this data type for good? Data types have no recycle bin." : `Delete these ${t} data types for good? Data types have no recycle bin.`,
   notDeletedDataTypesHeadline: (e, t) => e === 1 ? "1 data type was not deleted" : `${t} data types were not deleted`,
-  statusInUse: "it is in use",
   statusProtected: "Umbraco needs it"
 }, s = {
   unusedDictionaryItems: "Unused dictionary items",
@@ -71,7 +70,6 @@ const o = {
   mediaMoveRefusedWarning: (e, t) => e === 1 ? "1 of the selected items will not be moved: another item refers to it and the DisableDeleteWhenReferenced setting is on. Items in the recycle bin count too." : `${t} of the selected items will not be moved: other items refer to them and the DisableDeleteWhenReferenced setting is on. Items in the recycle bin count too.`,
   mediaMovedMessage: (e, t) => e === 1 ? "1 media item" : `${t} media items`,
   mediaNotMovedHeadline: (e, t) => e === 1 ? "1 media item was not moved" : `${t} media items were not moved`,
-  mediaStatusInUse: "it is in use",
   mediaStatusInUseBy: "it is in use by",
   mediaStatusNotListed: "it is not in the list of the last check",
   mediaStatusHasItemsBelow: "it has items below it"
@@ -90,18 +88,17 @@ const o = {
   overviewLists: "What it lists",
   overviewButton: 'What "%0%" does',
   overviewCareful: "Be careful",
+  overviewCarefulOwnTables: 'The same goes for your own database tables, unless you add them to ExtraSources (see the "Settings" box).',
   overviewMediaLists1: "Files that no content, media, member or dictionary item used at the last check, and that the code, views, CSS and settings of the site did not name.",
   overviewMediaLists2: "Hidden by the filters: files added in the last 30 days, files used only in the recycle bin.",
   overviewMediaButton: "The files go to the media recycle bin. You can restore them from there. The space is free only after you empty the recycle bin.",
   overviewMediaCareful1: "The plugin does not see files that only another app uses, or that the code finds by a number or by a path it builds from parts.",
-  overviewMediaCareful2: 'The same goes for your own database tables, unless you add them to ExtraSources (see the "Settings" box).',
   overviewPagesLists1: "Pages that are not published and that nothing uses. Pages with a scheduled publish are not listed.",
   overviewPagesLists2: "Hidden by the filters: pages edited in the last year, pages with published pages below.",
   overviewPagesButton1: "The page and all pages below it go to the content recycle bin. You can restore them from there.",
   overviewPagesButton2: "A page stays if it or a page below it is published, scheduled, in use or kept by the settings.",
   overviewPagesCareful1: "Someone may still need the draft. Check who edited it last, and when.",
   overviewPagesCareful2: "The plugin does not see pages that only code or another app uses.",
-  overviewPagesCareful3: 'The same goes for your own database tables, unless you add them to ExtraSources (see the "Settings" box).',
   overviewDictionaryLists1: "Items whose key is not found in the site's code, views or backoffice labels.",
   overviewDictionaryLists2: "An item with a used item below it is not listed.",
   overviewDictionaryButton1: "The item and all items below it are deleted for good.",
@@ -191,7 +188,6 @@ const o = {
   propertiesValuesInBlocksSince: (e, t, i) => e === 1 ? `1 item has a value inside blocks in versions saved since ${i}.` : `${t} items have values inside blocks in versions saved since ${i}.`,
   propertiesCustomEditorNote: "Its data type has an editor that is not Umbraco's.",
   propertiesComposingTypesNote: "Also removed from the types that compose its type:",
-  propertiesMoreTypes: "and %0% more",
   propertiesRemoveConfirm: "Remove",
   propertiesRemovedMessage: (e, t) => e === 1 ? "1 property" : `${t} properties`,
   propertiesNotRemovedHeadline: (e, t) => e === 1 ? "1 property was not removed" : `${t} properties were not removed`,
@@ -263,7 +259,6 @@ const o = {
   movedHeadline: "Moved to the recycle bin",
   deletedHeadline: "Deleted",
   removedHeadline: "Removed",
-  moreLines: "and %0% more",
   notSent: (e, t) => e === 1 ? "1 item was not processed, because a request failed. Select it and try again." : `${t} items were not processed, because a request failed. Select them and try again.`,
   notSentAfterLeaving: (e, t) => e === 1 ? "1 item was not processed, because you left the tab." : `${t} items were not processed, because you left the tab.`,
   noAnswerHeadline: "The server has not answered yet",
@@ -272,6 +267,7 @@ const o = {
   serverError: (e, t) => e === 1 ? "1 item may have been processed or not, check the list. The details are in the Umbraco log." : `Some of ${t} items may have been processed, check the list. The details are in the Umbraco log.`,
   checkFailedHeadline: "Nothing was changed",
   checkFailed: "The selected items could not be checked. Try again. If it happens again, look in the Umbraco log.",
+  statusInUse: "it is in use",
   statusNotFound: "it was not found",
   statusNotAllowed: "you have no permission",
   statusForbidden: "this site forbids it (Environment Permissions)",
@@ -280,7 +276,7 @@ const o = {
   moveBlocked: "another item refers to it and the DisableDeleteWhenReferenced setting is on",
   statusReferencedByTrashedItem: "an item in the recycle bin refers to it, delete that item from the recycle bin first",
   usedBy: "Used by:",
-  moreUses: "and %0% more",
+  andMore: "and %0% more",
   inRecycleBin: "in the recycle bin",
   useKindDocument: "Content",
   useKindDocumentBlueprint: "Document blueprint",
@@ -364,7 +360,6 @@ const o = {
   pagesStatusPublished: "it is published",
   pagesStatusHasPublishedPagesBelow: "published pages are below it",
   pagesStatusPublishedPagesBelowCount: (e, t) => e === 1 ? "1 published page is below it" : `${t} published pages are below it`,
-  pagesStatusInUse: "it is in use",
   pagesStatusHasUsedPagesBelow: "a page below it is in use",
   pagesStatusKept: "the KeepPagesWithValueIn setting keeps it",
   pagesStatusHasKeptPagesBelow: "the KeepPagesWithValueIn setting keeps a page below it",
@@ -384,4 +379,3 @@ const o = {
 export {
   h as default
 };
-//# sourceMappingURL=en-CxCbqeh5.js.map

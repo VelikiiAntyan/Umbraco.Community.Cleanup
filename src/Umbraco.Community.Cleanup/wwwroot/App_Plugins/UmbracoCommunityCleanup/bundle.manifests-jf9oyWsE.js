@@ -577,7 +577,7 @@ const fe = () => ({
     },
     trace: n("TRACE")
   };
-}, Ce = he(J({ baseUrl: "https://localhost:44342", throwOnError: !0 })), Ue = async (t) => {
+}, Ce = he(J({ throwOnError: !0 })), Ue = async (t) => {
   const e = await t.getContext(ee);
   e && e.configureClient(Ce);
 }, Se = () => {
@@ -608,7 +608,7 @@ const fe = () => ({
     type: "sectionSidebarApp",
     alias: "Umbraco.Community.Cleanup.SectionSidebarApp",
     name: "Cleanup Sidebar Menu",
-    element: () => import("./sidebar-menu.element-p-2nPDwD.js"),
+    element: () => import("./sidebar-menu.element-CfLTFEYN.js"),
     conditions: [
       {
         alias: "Umb.Condition.SectionAlias",
@@ -625,7 +625,7 @@ const fe = () => ({
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.Overview",
     name: "Cleanup Overview Menu Item",
-    element: () => import("./menu-item.element-4Ydqid4f.js"),
+    element: () => import("./menu-item.element-qxZjRXK7.js"),
     weight: 600,
     meta: {
       label: "#umbracoCommunityCleanup_overview",
@@ -636,7 +636,7 @@ const fe = () => ({
     type: "dashboard",
     alias: "Umbraco.Community.Cleanup.Dashboard",
     name: "Cleanup Overview Dashboard",
-    element: () => import("./cleanup-overview.element-DdA90RWQ.js"),
+    element: () => import("./cleanup-overview.element-AL6LNldI.js"),
     meta: {
       label: "#umbracoCommunityCleanup_overview",
       pathname: "overview"
@@ -653,7 +653,7 @@ const fe = () => ({
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedMedia",
     name: "Unused Media Menu Item",
-    element: () => import("./menu-item.element-4Ydqid4f.js"),
+    element: () => import("./menu-item.element-qxZjRXK7.js"),
     weight: 500,
     meta: {
       label: "#umbracoCommunityCleanup_unusedMedia",
@@ -671,7 +671,7 @@ const fe = () => ({
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedMedia",
     name: "Unused Media Workspace",
-    element: () => import("./unused-media-workspace.element-CnD4nHqm.js"),
+    element: () => import("./unused-media-workspace.element-CixRgmG9.js"),
     meta: {
       entityType: B
     }
@@ -681,7 +681,7 @@ const fe = () => ({
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedDataTypes",
     name: "Unused Data Types Menu Item",
-    element: () => import("./menu-item.element-4Ydqid4f.js"),
+    element: () => import("./menu-item.element-qxZjRXK7.js"),
     weight: 100,
     meta: {
       label: "#umbracoCommunityCleanup_unusedDataTypes",
@@ -699,7 +699,7 @@ const fe = () => ({
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedDataTypes",
     name: "Unused Data Types Workspace",
-    element: () => import("./unused-data-types-workspace.element-BpXRV_Gr.js"),
+    element: () => import("./unused-data-types-workspace.element-DKFJaVqZ.js"),
     meta: {
       entityType: W
     }
@@ -709,7 +709,7 @@ const fe = () => ({
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnpublishedPages",
     name: "Unpublished Pages Menu Item",
-    element: () => import("./menu-item.element-4Ydqid4f.js"),
+    element: () => import("./menu-item.element-qxZjRXK7.js"),
     weight: 400,
     meta: {
       label: "#umbracoCommunityCleanup_unpublishedPages",
@@ -727,7 +727,7 @@ const fe = () => ({
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnpublishedPages",
     name: "Unpublished Pages Workspace",
-    element: () => import("./unpublished-pages-workspace.element-D_AoF96r.js"),
+    element: () => import("./unpublished-pages-workspace.element-16pZ3n-E.js"),
     meta: {
       entityType: R
     }
@@ -737,7 +737,7 @@ const fe = () => ({
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedDictionaryItems",
     name: "Unused Dictionary Items Menu Item",
-    element: () => import("./menu-item.element-4Ydqid4f.js"),
+    element: () => import("./menu-item.element-qxZjRXK7.js"),
     weight: 300,
     meta: {
       label: "#umbracoCommunityCleanup_unusedDictionaryItems",
@@ -755,7 +755,7 @@ const fe = () => ({
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedDictionaryItems",
     name: "Unused Dictionary Items Workspace",
-    element: () => import("./unused-dictionary-items-workspace.element-DVDN36ON.js"),
+    element: () => import("./unused-dictionary-items-workspace.element-C7ejv8i3.js"),
     meta: {
       entityType: L
     }
@@ -765,7 +765,7 @@ const fe = () => ({
     type: "menuItem",
     alias: "Umbraco.Community.Cleanup.MenuItem.UnusedProperties",
     name: "Unused Properties Menu Item",
-    element: () => import("./menu-item.element-4Ydqid4f.js"),
+    element: () => import("./menu-item.element-qxZjRXK7.js"),
     weight: 200,
     meta: {
       label: "#umbracoCommunityCleanup_unusedProperties",
@@ -783,7 +783,7 @@ const fe = () => ({
     type: "workspace",
     alias: "Umbraco.Community.Cleanup.Workspace.UnusedProperties",
     name: "Unused Properties Workspace",
-    element: () => import("./unused-properties-workspace.element-Z2zl74rE.js"),
+    element: () => import("./unused-properties-workspace.element-CHyO7-WX.js"),
     meta: {
       entityType: H
     }
@@ -796,7 +796,7 @@ const fe = () => ({
     meta: {
       culture: "en"
     },
-    js: () => import("./en-CxCbqeh5.js")
+    js: () => import("./en-BfgjIglu.js")
   }
 ], $e = [
   ...we,
@@ -824,4 +824,3 @@ export {
   Ce as h,
   $e as m
 };
-//# sourceMappingURL=bundle.manifests-l8P9jnPJ.js.map
