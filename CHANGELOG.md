@@ -9,13 +9,12 @@
   - a dictionary item in the name of a data type or of a folder.
 - "Unused media" leaves such files out after its next check. Click "Run again" after the update.
 - Fixed: when a view could not be read for a moment, its dictionary items and properties could be listed as unused until a view changed or the site restarted.
-- The Overview and the readme say that the plugin does not read Umbraco Forms. A dictionary item or a data type that only a form uses is listed as unused.
 - Fixed: on a slow connection a tab could say "The list could not be loaded", and the numbers on the Overview stayed empty.
 - Fixed: when the language of the user is not English, the time of the last check was in that language in the middle of an English text.
+- The Overview and the readme say that the plugin does not read Umbraco Forms. A dictionary item or a data type that only a form uses is listed as unused.
 - The Umbraco log names the dictionary items, properties and data types that were deleted, because they have no recycle bin.
 - The Umbraco log has a warning for each JSON file and folder that "Unused properties" can't read. A file that "Unused media" can't read is there once, not at every check.
-- More error messages say that the Umbraco log has the details.
-- The Umbraco log says "check" where it said "analysis", as the backoffice does.
+- More error messages say that the Umbraco log has the details. The log now says "check" instead of "analysis", as the backoffice does.
 - Clearer texts. The Overview and the readme say that moved media takes up space until you empty the recycle bin. "Clear filters" is now "Reset filters", because it brings back the filters of a new list.
 - The menu on the left has a slightly smaller font and smaller items.
 

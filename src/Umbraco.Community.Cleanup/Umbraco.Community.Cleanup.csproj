@@ -12,7 +12,7 @@
     <PackageId>Umbraco.Community.Cleanup</PackageId>
     <Product>Umbraco.Community.Cleanup</Product>
     <Title>Umbraco.Community.Cleanup</Title>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>Anton Olefirenko</Authors>
     <Copyright>Copyright (c) 2026 Anton Olefirenko</Copyright>
     <Description>Find and remove what your Umbraco 17 site no longer uses: unused media, unpublished pages, unused dictionary items, properties and data types. Clean up in the backoffice: look through the lists and select what to delete. Every file, page, dictionary item, property and data type is checked again right before it is removed.</Description>
