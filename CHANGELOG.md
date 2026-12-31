@@ -17,6 +17,7 @@
 - More error messages say that the Umbraco log has the details.
 - The Umbraco log says "check" where it said "analysis", as the backoffice does.
 - Clearer texts. The Overview and the readme say that moved media takes up space until you empty the recycle bin. "Clear filters" is now "Reset filters", because it brings back the filters of a new list.
+- The menu on the left has a slightly smaller font and smaller items.
 
 ## 1.0.0
 

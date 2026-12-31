@@ -1,9 +1,9 @@
 import { html as _, css as w, property as b, state as y, customElement as g } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement as C } from "@umbraco-cms/backoffice/lit-element";
 import { ensureSlash as E } from "@umbraco-cms/backoffice/router";
-import { a as x } from "./bundle.manifests-B8H6VqM1.js";
-import { o as $ } from "./tab-icon.element-DZBBi-Wr.js";
-import { O } from "./overview-tabs-BvxnV6r-.js";
+import { a as x } from "./bundle.manifests-l8P9jnPJ.js";
+import { o as $ } from "./tab-icon.element-CX9lnLos.js";
+import { O } from "./overview-tabs-BAPQKlY3.js";
 var k = Object.defineProperty, A = Object.getOwnPropertyDescriptor, d = (t) => {
   throw TypeError(t);
 }, l = (t, e, n, a) => {
@@ -49,19 +49,19 @@ o.styles = [
       /* No room for the arrow of an item with children: the tile stands there */
       uui-menu-item {
         --uui-menu-item-flat-structure: 1;
-        font-size: 16px;
+        font-size: 15px;
       }
 
-      /* The tile and its margins make the item 46px high */
+      /* The tile and its margins make the item 42px high */
       umbraco-community-cleanup-tab-icon {
-        --drawing-size: 23px;
-        width: 32px;
-        height: 32px;
-        margin: 7px 4px 7px 0;
+        --drawing-size: 22px;
+        width: 30px;
+        height: 30px;
+        margin: 6px 4px 6px 0;
       }
 
       /* A side menu that the user made narrow: with the large font it cuts the longest name */
-      @container (max-width: 235px) {
+      @container (max-width: 222px) {
         uui-menu-item {
           font-size: 14px;
         }
@@ -91,4 +91,4 @@ export {
   o as UmbracoCommunityCleanupMenuItemElement,
   U as default
 };
-//# sourceMappingURL=menu-item.element-CxMpMZdx.js.map
+//# sourceMappingURL=menu-item.element-4Ydqid4f.js.map

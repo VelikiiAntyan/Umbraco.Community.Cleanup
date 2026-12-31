@@ -71,19 +71,19 @@ export class UmbracoCommunityCleanupMenuItemElement extends UmbLitElement implem
       /* No room for the arrow of an item with children: the tile stands there */
       uui-menu-item {
         --uui-menu-item-flat-structure: 1;
-        font-size: 16px;
+        font-size: 15px;
       }
 
-      /* The tile and its margins make the item 46px high */
+      /* The tile and its margins make the item 42px high */
       umbraco-community-cleanup-tab-icon {
-        --drawing-size: 23px;
-        width: 32px;
-        height: 32px;
-        margin: 7px 4px 7px 0;
+        --drawing-size: 22px;
+        width: 30px;
+        height: 30px;
+        margin: 6px 4px 6px 0;
       }
 
       /* A side menu that the user made narrow: with the large font it cuts the longest name */
-      @container (max-width: 235px) {
+      @container (max-width: 222px) {
         uui-menu-item {
           font-size: 14px;
         }

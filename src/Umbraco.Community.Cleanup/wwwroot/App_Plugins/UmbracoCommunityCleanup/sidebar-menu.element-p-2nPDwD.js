@@ -1,6 +1,6 @@
 import { html as m, css as p, customElement as c } from "@umbraco-cms/backoffice/external/lit";
 import { UmbLitElement as d } from "@umbraco-cms/backoffice/lit-element";
-import { C as _ } from "./bundle.manifests-B8H6VqM1.js";
+import { C as _ } from "./bundle.manifests-l8P9jnPJ.js";
 import "@umbraco-cms/backoffice/menu";
 var v = Object.getOwnPropertyDescriptor, l = (e) => {
   throw TypeError(e);
@@ -36,4 +36,4 @@ export {
   n as UmbracoCommunityCleanupSidebarMenuElement,
   g as default
 };
-//# sourceMappingURL=sidebar-menu.element-DqD96Ou2.js.map
+//# sourceMappingURL=sidebar-menu.element-p-2nPDwD.js.map

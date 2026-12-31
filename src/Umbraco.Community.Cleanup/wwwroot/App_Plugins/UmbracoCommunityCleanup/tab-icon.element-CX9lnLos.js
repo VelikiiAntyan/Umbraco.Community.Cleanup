@@ -1,5 +1,5 @@
 import { svg as n, css as m, property as d, customElement as h, html as y } from "@umbraco-cms/backoffice/external/lit";
-import { h as t } from "./bundle.manifests-B8H6VqM1.js";
+import { h as t } from "./bundle.manifests-l8P9jnPJ.js";
 import { UmbLitElement as b } from "@umbraco-cms/backoffice/lit-element";
 const M = n`
   <rect class="paper" x="3.5" y="3.5" width="11" height="11" rx="3" />
@@ -327,4 +327,4 @@ export {
   ce as y,
   q as z
 };
-//# sourceMappingURL=tab-icon.element-DZBBi-Wr.js.map
+//# sourceMappingURL=tab-icon.element-CX9lnLos.js.map
