@@ -14,7 +14,7 @@ export default {
   dictionaryEmptyFiltered: "No unused dictionary items match the filters.",
   dictionaryDownload: "Download",
   dictionaryDownloadFailedHeadline: "Download failed",
-  dictionaryDownloadFailedMessage: "The selected dictionary items could not be downloaded.",
+  dictionaryDownloadFailedMessage: "The selected dictionary items could not be downloaded. If it happens again, look in the Umbraco log.",
   dictionaryDeleteHeadline: "Delete dictionary items",
   dictionaryDeleteText: (count: number, shown: string) =>
     count === 1

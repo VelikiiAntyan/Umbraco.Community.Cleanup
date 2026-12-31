@@ -46,5 +46,5 @@ body:
     id: log
     attributes:
       label: Errors
-      description: From the Umbraco log (Settings > Log Viewer) or the browser console, if there are any.
+      description: From the Umbraco log or the browser console, if there are any. In Settings > Log Viewer search for `StartsWith(SourceContext, 'Umbraco.Community.Cleanup')`, and look also for other errors from the same time.
       render: text

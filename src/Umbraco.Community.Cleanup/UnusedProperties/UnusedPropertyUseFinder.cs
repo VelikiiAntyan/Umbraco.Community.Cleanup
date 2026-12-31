@@ -474,7 +474,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogDebug(ex, "Skipped the folder {folder} in the unused properties check", folder);
+                    _logger.LogWarning(ex, "Could not read the folder {folder} in the unused properties check", folder);
                     continue;
                 }
 
@@ -503,7 +503,7 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                     }
                     catch (Exception ex)
                     {
-                        _logger.LogDebug(ex, "Skipped {path} in the unused properties check", path);
+                        _logger.LogWarning(ex, "Could not read {path} in the unused properties check", path);
                     }
                 }
             }

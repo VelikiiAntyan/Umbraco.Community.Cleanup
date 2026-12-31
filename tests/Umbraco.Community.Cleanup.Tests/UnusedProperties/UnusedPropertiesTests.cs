@@ -31,6 +31,7 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
 
             Assert.Equal(new[] { DeleteUnusedPropertyStatus.Removed, DeleteUnusedPropertyStatus.InUse }, results.Select(x => x.Status));
             Assert.Equal(new[] { used.Alias }, site.Get<IContentTypeService>().Get(type.Key)!.PropertyTypes.Select(x => x.Alias));
+            Assert.EndsWith($": {type.Alias}.{unused.Alias}", site.ActionLog.Entries.Last().Message);
         }
 
         [Fact]

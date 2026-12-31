@@ -31,6 +31,8 @@ namespace Umbraco.Community.Cleanup.CodeScan
         private readonly IWebHostEnvironment _webHostEnvironment;
         private readonly ILogger<ViewLiteralReader> _logger;
 
+        private readonly HashSet<string> _loggedPaths = new(StringComparer.OrdinalIgnoreCase);
+
         private int? _signature;
         private HashSet<string> _literals = new(StringComparer.OrdinalIgnoreCase);
         private HashSet<string> _dictionaryKeyStarts = new(StringComparer.OrdinalIgnoreCase);
@@ -85,6 +87,7 @@ namespace Umbraco.Community.Cleanup.CodeScan
             var literals = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var dictionaryKeyStarts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var words = new HashSet<string>();
+            bool isEveryViewRead = true;
             foreach (FileInfo file in files)
             {
                 try
@@ -105,21 +108,37 @@ namespace Umbraco.Community.Cleanup.CodeScan
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogWarning(ex, "Could not read the view {path}", file.FullName);
+                    isEveryViewRead = false;
+
+                    bool isNew = _loggedPaths.Add(file.FullName);
+                    if (isNew)
+                    {
+                        _logger.LogWarning(ex, "Could not read the view {path}", file.FullName);
+                    }
                 }
             }
 
-            stopwatch.Stop();
-            _logger.LogInformation(
-                "Read {literalCount} strings from {viewCount} views in {milliseconds} ms",
-                literals.Count,
-                files.Count,
-                stopwatch.ElapsedMilliseconds);
+            // What the views named before counts until all of them can be read again, so without a signature the next call tries it
+            if (isEveryViewRead == false)
+            {
+                literals.UnionWith(_literals);
+                dictionaryKeyStarts.UnionWith(_dictionaryKeyStarts);
+                words.UnionWith(_words);
+            }
+
+            if (isEveryViewRead)
+            {
+                _logger.LogInformation(
+                    "Read {literalCount} strings from {viewCount} views in {milliseconds} ms",
+                    literals.Count,
+                    files.Count,
+                    stopwatch.ElapsedMilliseconds);
+            }
 
             _literals = literals;
             _dictionaryKeyStarts = dictionaryKeyStarts;
             _words = words;
-            _signature = signature;
+            _signature = isEveryViewRead ? signature : null;
         }
 
         // Umbraco and ASP.NET also find views outside the folder Views, for example in App_Plugins, Areas and Pages

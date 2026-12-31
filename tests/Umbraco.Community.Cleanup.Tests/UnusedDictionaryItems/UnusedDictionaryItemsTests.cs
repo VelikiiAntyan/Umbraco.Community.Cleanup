@@ -171,6 +171,20 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedDictionaryItems
             Assert.Null(await site.Get<IDictionaryItemService>().GetAsync(unused.Key));
         }
 
+        [Fact]
+        public async Task The_log_names_the_deleted_items_and_the_items_below_them()
+        {
+            IDictionaryItem parent = await AddItem();
+            IDictionaryItem child = await AddItem(parentKey: parent.Key);
+            IDictionaryItem used = await AddItem("Errors." + UmbracoSite.NewName());
+
+            await site.Get<IUnusedDictionaryItemsService>().Delete(new[] { parent.Key, used.Key }, UmbracoSite.UserKey);
+
+            string message = site.ActionLog.Entries.Last().Message;
+            Assert.EndsWith($": {parent.ItemKey}, {child.ItemKey}", message);
+            Assert.DoesNotContain(used.ItemKey, message);
+        }
+
         private async Task<IDictionaryItem> AddItem(string? key = null, Guid? parentKey = null)
         {
             Attempt<IDictionaryItem, DictionaryItemOperationStatus> attempt = await site.Get<IDictionaryItemService>()

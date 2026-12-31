@@ -12,7 +12,6 @@ using Umbraco.Community.Cleanup.CodeScan;
 using Umbraco.Community.Cleanup.Tests.Site;
 using Umbraco.Community.Cleanup.UnusedMedia;
 using Umbraco.Community.Cleanup.UnusedMedia.Models;
-using LogLevel = Microsoft.Extensions.Logging.LogLevel;
 
 namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
 {
@@ -170,13 +169,34 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
 
             string path = Path.Combine(_site.Path, "wwwroot/css/site.css");
             File.AppendAllText(path, " p { color: black }");
-            using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+            using (_site.LockFile("wwwroot/css/site.css"))
             {
                 Assert.Single(FindUses());
             }
 
             File.WriteAllText(path, "p { color: black }");
             Assert.Empty(FindUses());
+        }
+
+        [Fact]
+        public void A_file_that_cannot_be_read_is_logged_once()
+        {
+            _site.AddFile("Views/Home.cshtml", _path);
+            _site.AddFile("wwwroot/site.css", _path);
+            var logger = new ListLogger<MediaCodeReader>();
+            MediaCodeReader reader = CreateReader(logger: logger);
+
+            using (_site.LockFile("Views/Home.cshtml"))
+            using (_site.LockFile("wwwroot/site.css"))
+            {
+                Assert.Empty(FindUses(reader));
+                Assert.Empty(FindUses(reader));
+            }
+
+            Assert.Equal(2, logger.Warnings.Count);
+            Assert.Contains(logger.Warnings, x => x.Contains("Views/Home.cshtml"));
+            Assert.Contains(logger.Warnings, x => x.Contains("wwwroot/site.css"));
+            Assert.Equal(2, FindUses(reader).Count);
         }
 
         // In development the list of static files also names files that the site does not serve: a name with a dot at the start, a file deleted after the build
@@ -190,7 +210,7 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
             UseStaticWebAssets(environment, ".eslintrc.json", "deleted.js", "site.css");
             Assert.Equal(3, environment.WebRootFileProvider.GetDirectoryContents(string.Empty).Count());
 
-            var logger = new WarningLogger();
+            var logger = new ListLogger<MediaCodeReader>();
             Assert.Equal(new[] { "File wwwroot/site.css" }, FindUses(CreateReader(environment, logger)));
             Assert.Empty(logger.Warnings);
         }
@@ -263,30 +283,6 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedMedia
             }
 
             return uses;
-        }
-
-        private class WarningLogger : ILogger<MediaCodeReader>
-        {
-            public List<string> Warnings { get; } = new();
-
-            public IDisposable? BeginScope<TState>(TState state)
-                where TState : notnull
-            {
-                return null;
-            }
-
-            public bool IsEnabled(LogLevel logLevel)
-            {
-                return true;
-            }
-
-            public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
-            {
-                if (logLevel >= LogLevel.Warning)
-                {
-                    Warnings.Add(formatter(state, exception));
-                }
-            }
         }
     }
 }

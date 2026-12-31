@@ -112,7 +112,7 @@ Every tab extends `CleanupListWorkspaceBase` (`P/Client/src/components/list-work
 - When a part fails or the user leaves the tab, the rest is not sent, and the result names how many items were not processed. The part already sent goes on on the server.
 - No answer (lost connection, 408, 502, 503, 504, 524) and a server error (500) have their own warnings: some items may be processed. Only the statuses in `NOT_PROCESSED_STATUSES` count as not processed.
 - An item that stays is deselected and shows the reason under its name. For items on other pages the message lists the reasons.
-- Log (`P/Actions/ActionLogger.cs`): one Information entry per request with the tab, the counts and the user. An item that Umbraco refuses writes a Warning, an exception an Error.
+- Log (`P/Actions/ActionLogger.cs`): one Information entry per request with the tab, the counts and the user, and for what is deleted for good also the names: the keys of the dictionary items with all items below them, `typeAlias.alias` of the properties, the names of the data types. An item that Umbraco refuses writes a Warning, an exception an Error.
 - Names of items have `dir="auto"`, and Unicode isolates in messages, so Hebrew and Arabic names keep their punctuation in place.
 - A path (folders, tab and group) is shown name by name, each in its own direction (`renderPath` in `P/Client/src/components/names.ts`). As one text, its first Hebrew or Latin letter would set the order of the whole path. The server joins the names with ` / `, and the client splits the path there. A filter with paths needs `hasPaths`.
 - The chip of such a filter shows the last three names. The chosen folder is the last one, so the others are cut first. The tooltip has the whole path.
@@ -160,6 +160,7 @@ Relations and values are both needed: links in rich texts converted from 13 have
   - the files of the content root and the web root with an extension from `_fileExtensions`, through the file providers of the site, so in development also the static files of referenced projects;
   - the settings as the site sees them, so environment variables too.
 - It skips what names media without using them: `uSync` folders, the media folder, the logs, `*.staticwebassets.*`. Also `bin`, `obj`, `umbraco` and `node_modules`.
+- A file or folder that can't be read is logged once per app run, because every move of a file reads the site again.
 - It keeps what it found in a file until the size or the date of the file changes, so a check before a move mostly lists the files. With 200 DLLs and 3,000 files the first check takes 2 s, a later one 0.1 s.
 - Never listed: folders, items with children, items in the recycle bin.
 - Media used only by items in the recycle bin are hidden by a filter that is on by default. The tag shows the state at the last analysis.
@@ -203,7 +204,7 @@ Code: `P/UnusedDictionaryItems/`, `P/CodeScan/`, client `P/Client/src/unused-dic
 
 A key counts as used when one of these holds, case ignored:
 - it is a string literal in a scanned assembly, also in an attribute (`CodeLiteralReader`: the metadata of the DLLs, read once per app run);
-- it is a text in double quotes in a `*.cshtml` file outside `@* *@` (`ViewLiteralReader`: every folder of the site without the web root, `bin`, `obj`, `umbraco` and `node_modules`, read again when a file changes);
+- it is a text in double quotes in a `*.cshtml` file outside `@* *@` (`ViewLiteralReader`: every folder of the site without the web root, `bin`, `obj`, `umbraco` and `node_modules`, read again when a file changes or when one could not be read. Until then the texts found before count too);
 - it starts with a literal of at least 4 characters that ends in `.`, `-` or `_`;
 - it starts with a text that the code joins with something else and passes to a dictionary read (`DictionaryKeyStartFinder`);
 - a backoffice label names it: `#Key`, `{#Key}` or `{umbLocalize: Key}` in names and descriptions of properties, groups and types, in the names of data types, folders and templates, which the tree translates too, in the mandatory and validation messages of properties, and in data type settings. `.` and `_` are the same there, because a site can offer its dictionary items as backoffice terms with `_` for `.`.

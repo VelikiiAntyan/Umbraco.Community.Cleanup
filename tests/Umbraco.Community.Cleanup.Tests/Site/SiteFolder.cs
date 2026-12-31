@@ -30,6 +30,12 @@ namespace Umbraco.Community.Cleanup.Tests.Site
             File.WriteAllText(path, text);
         }
 
+        // Nobody can read the file until the result is disposed
+        public IDisposable LockFile(string relativePath)
+        {
+            return new FileStream(System.IO.Path.Combine(Path, relativePath), FileMode.Open, FileAccess.Read, FileShare.None);
+        }
+
         public void AddUmbracoAssembly()
         {
             string path = typeof(Umbraco.Cms.Core.Models.IContent).Assembly.Location;

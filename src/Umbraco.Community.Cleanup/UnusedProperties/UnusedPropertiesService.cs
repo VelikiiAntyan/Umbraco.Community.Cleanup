@@ -435,7 +435,8 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogError(ex, "Could not remove properties from the type {alias}", contentType.Alias);
+                    string aliases = string.Join(", ", typeResults.Select(x => x.Alias));
+                    _logger.LogError(ex, "Could not remove the properties {aliases} from the type {type}", aliases, contentType.Alias);
 
                     foreach (DeleteUnusedPropertyResultModel result in typeResults)
                     {
@@ -445,14 +446,21 @@ namespace Umbraco.Community.Cleanup.UnusedProperties
             }
 
             var results = new List<DeleteUnusedPropertyResultModel>();
+            var removedAliases = new List<string>();
             foreach (Guid id in distinctIds)
             {
-                results.Add(resultsById[id]);
+                DeleteUnusedPropertyResultModel result = resultsById[id];
+                results.Add(result);
+
+                if (result.Status == DeleteUnusedPropertyStatus.Removed)
+                {
+                    ContentTypeRowModel contentType = schema.ContentTypes[propertyTypesByKey[id].ContentTypeId];
+                    removedAliases.Add($"{contentType.Alias}.{result.Alias}");
+                }
             }
 
-            int removedCount = results.Count(x => x.Status == DeleteUnusedPropertyStatus.Removed);
-            _actionLogger.LogResult("Unused properties", ActionLogger.Deleted, removedCount, results.Count);
-            _analysisHistoryService.AddRemovedItems(UnusedPropertiesAnalysisService.AnalysisName, removedCount);
+            _actionLogger.LogResult("Unused properties", ActionLogger.Deleted, removedAliases.Count, results.Count, removedAliases);
+            _analysisHistoryService.AddRemovedItems(UnusedPropertiesAnalysisService.AnalysisName, removedAliases.Count);
 
             return results;
         }

@@ -1,8 +1,8 @@
 import { html as d, nothing as $, css as _e, state as g, customElement as ge } from "@umbraco-cms/backoffice/external/lit";
 import { UMB_EDIT_DOCUMENT_WORKSPACE_PATH_PATTERN as ye } from "@umbraco-cms/backoffice/document";
-import { y as Ce, D as be, j as Pe, w as W, r as x, b as we, i as Te, E as fe, u as Ee, F as ve, s as Ie, A as Se, G as Ae, H as Ue } from "./tab-icon.element-DUK1-d1J.js";
-import { C as ze, s as G, p as Be, c as Ne, n as Oe } from "./list-workspace-base-oGGKFPdT.js";
-import { f as Me } from "./bundle.manifests-iZhJEPpa.js";
+import { y as Ce, D as be, j as Pe, w as W, r as x, b as we, i as Te, E as fe, u as Ee, F as ve, s as Ie, A as Se, G as Ae, H as Ue } from "./tab-icon.element-5-e_qfy8.js";
+import { C as ze, s as G, p as Be, c as Ne, n as Oe } from "./list-workspace-base-CTHnznBo.js";
+import { f as Me } from "./bundle.manifests-CCSYq-ej.js";
 var De = Object.defineProperty, Fe = Object.getOwnPropertyDescriptor, q = (e) => {
   throw TypeError(e);
 }, p = (e, t, s, n) => {
@@ -492,4 +492,4 @@ export {
   u as UnpublishedPagesWorkspaceElement,
   Ke as default
 };
-//# sourceMappingURL=unpublished-pages-workspace.element-CpBd_sXQ.js.map
+//# sourceMappingURL=unpublished-pages-workspace.element-DRGCZ_JM.js.map

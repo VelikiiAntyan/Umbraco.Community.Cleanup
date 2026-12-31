@@ -6,7 +6,8 @@ namespace Umbraco.Community.Cleanup.Actions
 {
     public interface IActionLogger
     {
-        void LogResult(string tab, string action, int doneCount, int totalCount);
+        // The names are for items that have no recycle bin: later only the log can tell what was deleted
+        void LogResult(string tab, string action, int doneCount, int totalCount, IReadOnlyCollection<string>? names = null);
     }
 
     public class ActionLogger : IActionLogger
@@ -23,10 +24,26 @@ namespace Umbraco.Community.Cleanup.Actions
             _logger = logger;
         }
 
-        public void LogResult(string tab, string action, int doneCount, int totalCount)
+        public void LogResult(string tab, string action, int doneCount, int totalCount, IReadOnlyCollection<string>? names = null)
         {
             IUser? user = _backOfficeSecurityAccessor.BackOfficeSecurity?.CurrentUser;
             int notDoneCount = totalCount - doneCount;
+
+            bool hasNames = names != null && names.Count > 0;
+            if (hasNames)
+            {
+                _logger.LogInformation(
+                    "Cleanup, tab {tab}: {doneCount} items {action}, {notDoneCount} items not, by the user {userName} ({userKey}): {names}",
+                    tab,
+                    doneCount,
+                    action,
+                    notDoneCount,
+                    user?.Name,
+                    user?.Key,
+                    string.Join(", ", names!));
+
+                return;
+            }
 
             _logger.LogInformation(
                 "Cleanup, tab {tab}: {doneCount} items {action}, {notDoneCount} items not, by the user {userName} ({userKey})",

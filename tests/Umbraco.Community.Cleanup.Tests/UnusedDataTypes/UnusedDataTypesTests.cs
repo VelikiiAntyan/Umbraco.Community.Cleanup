@@ -18,6 +18,7 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedDataTypes
             Assert.True(await IsListed(dataType.Key));
             Assert.Equal(DeleteUnusedDataTypeStatus.Deleted, await Delete(dataType.Key));
             Assert.Null(await site.Get<IDataTypeService>().GetAsync(dataType.Key));
+            Assert.EndsWith($": {dataType.Name}", site.ActionLog.Entries.Last().Message);
         }
 
         [Fact]
@@ -28,6 +29,7 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedDataTypes
 
             Assert.False(await IsListed(dataType.Key));
             Assert.Equal(DeleteUnusedDataTypeStatus.InUse, await Delete(dataType.Key));
+            Assert.DoesNotContain(dataType.Name!, site.ActionLog.Entries.Last().Message);
         }
 
         [Fact]

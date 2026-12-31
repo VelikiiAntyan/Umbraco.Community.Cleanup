@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Serilog;
 using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.DependencyInjection;
@@ -16,6 +17,7 @@ using Umbraco.Cms.Core.Services;
 using Umbraco.Cms.Core.Services.OperationStatus;
 using Umbraco.Cms.Core.Strings;
 using Umbraco.Cms.Infrastructure.Scoping;
+using Umbraco.Community.Cleanup.Actions;
 using Umbraco.Community.Cleanup.Analysis;
 using Umbraco.Community.Cleanup.Analysis.Models;
 using Umbraco.Community.Cleanup.Tests.Site;
@@ -52,6 +54,8 @@ namespace Umbraco.Community.Cleanup.Tests.Site
 
         private readonly SiteFolder _folder = new();
         private WebApplication? _app;
+
+        public ListLogger<ActionLogger> ActionLog { get; } = new();
 
         public static string NewName(string start = "item")
         {
@@ -229,6 +233,7 @@ namespace Umbraco.Community.Cleanup.Tests.Site
                 .Build();
 
             builder.Services.AddSingleton<IBackOfficeSecurityAccessor, SuperUserAccessor>();
+            builder.Services.AddSingleton<ILogger<ActionLogger>>(ActionLog);
 
             _app = builder.Build();
             await _app.BootUmbracoAsync();

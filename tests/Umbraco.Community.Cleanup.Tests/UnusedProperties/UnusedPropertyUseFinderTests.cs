@@ -21,6 +21,7 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
         private readonly Dictionary<string, string?> _settings = new();
         private readonly Guid _cardKey = Guid.NewGuid();
         private readonly Guid _cardSettingsKey = Guid.NewGuid();
+        private readonly ListLogger<UnusedPropertyUseFinder> _logger = new();
         private bool _hasInMemoryModels;
 
         public void Dispose()
@@ -73,6 +74,16 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
             _site.AddFile("map.json", json);
 
             Assert.True(IsUsed("heroTitle"));
+        }
+
+        [Fact]
+        public void A_JSON_file_that_cannot_be_read_is_in_the_log()
+        {
+            _site.AddFile("config/good.json", "{ \"title\": 1 }");
+            _site.AddFile("config/map.json", "{ \"heroTitle\": ");
+
+            Assert.False(IsUsed("heroTitle"));
+            Assert.Contains("map.json", Assert.Single(_logger.Warnings));
         }
 
         [Theory]
@@ -357,7 +368,7 @@ namespace Umbraco.Community.Cleanup.Tests.UnusedProperties
                 SiteModels.ShortStringHelper,
                 new ConfigurationBuilder().AddInMemoryCollection(_settings).Build(),
                 environment,
-                NullLogger<UnusedPropertyUseFinder>.Instance);
+                _logger);
 
             return finder.GetUses(schema).IsUsed(propertyType);
         }

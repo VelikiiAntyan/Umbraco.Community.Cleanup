@@ -32,7 +32,7 @@ const o = {
   dictionaryEmptyFiltered: "No unused dictionary items match the filters.",
   dictionaryDownload: "Download",
   dictionaryDownloadFailedHeadline: "Download failed",
-  dictionaryDownloadFailedMessage: "The selected dictionary items could not be downloaded.",
+  dictionaryDownloadFailedMessage: "The selected dictionary items could not be downloaded. If it happens again, look in the Umbraco log.",
   dictionaryDeleteHeadline: "Delete dictionary items",
   dictionaryDeleteText: (e, t) => e === 1 ? "Delete this dictionary item, with the items below it, for good? Dictionary items have no recycle bin." : `Delete these ${t} dictionary items, with the items below them, for good? Dictionary items have no recycle bin.`,
   dictionaryRestoreText: `To keep a copy, cancel and click "Download". To restore an item, unzip the file and import its .udt file in Translation: use Import on Dictionary or on the item's old parent.`,
@@ -228,7 +228,7 @@ const o = {
   pagerPage: "Page",
   pagerOf: "of %0%",
   pagerGoTo: "Go to page",
-  loadFailed: "The list could not be loaded.",
+  loadFailed: "The list could not be loaded. If it happens again, look in the Umbraco log.",
   retry: "Retry",
   optionsFailed: "The filter options could not be loaded.",
   emptyHeadline: "Nothing to clean up",
@@ -272,7 +272,7 @@ const o = {
   serverErrorHeadline: "The server reported an error",
   serverError: (e, t) => e === 1 ? "1 item may be processed or not, check the list. The details are in the Umbraco log." : `Some of ${t} items may be processed, check the list. The details are in the Umbraco log.`,
   checkFailedHeadline: "Nothing was changed",
-  checkFailed: "The selected items could not be checked. Try again.",
+  checkFailed: "The selected items could not be checked. Try again. If it happens again, look in the Umbraco log.",
   statusNotFound: "it was not found",
   statusNotAllowed: "you have no permission",
   statusForbidden: "this site forbids it (Environment Permissions)",
@@ -312,7 +312,7 @@ const o = {
   analysisInterrupted: "The last check stopped before it finished, for example because the site restarted.",
   analysisLineFailed: "The last check failed",
   analysisLineStopped: "The last check did not finish",
-  analysisStartFailed: "The check could not be started. Try again.",
+  analysisStartFailed: "The check could not be started. Try again. If it happens again, look in the Umbraco log.",
   analysisUnreachable: "The state of the check could not be read. Trying again.",
   runAnalysis: "Run check",
   runAgain: "Run again",
@@ -386,4 +386,4 @@ const o = {
 export {
   h as default
 };
-//# sourceMappingURL=en-C5KxsouK.js.map
+//# sourceMappingURL=en-DxdFWwid.js.map

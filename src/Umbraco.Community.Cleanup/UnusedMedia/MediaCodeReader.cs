@@ -57,6 +57,9 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
         private readonly GlobalSettings _globalSettings;
         private readonly ILogger<MediaCodeReader> _logger;
 
+        // Every move of a file reads the site again, so a path that can't be read is logged once per app run
+        private readonly HashSet<string> _loggedPaths = new();
+
         private Regex? _pathRegex;
         private List<MediaCodeTextsModel>? _assemblyTexts;
         private Dictionary<string, FileTextsModel> _fileTexts = new();
@@ -169,7 +172,11 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogWarning(ex, "Could not read {path} in the unused media check", path);
+                    bool isNew = _loggedPaths.Add(path);
+                    if (isNew)
+                    {
+                        _logger.LogWarning(ex, "Could not read {path} in the unused media check", path);
+                    }
 
                     // What the file named before counts until it can be read again
                     if (knownTexts != null)
@@ -218,7 +225,12 @@ namespace Umbraco.Community.Cleanup.UnusedMedia
                 }
                 catch (Exception ex)
                 {
-                    _logger.LogWarning(ex, "Could not read the folder {folder} in the unused media check", folder);
+                    bool isNew = _loggedPaths.Add(folder);
+                    if (isNew)
+                    {
+                        _logger.LogWarning(ex, "Could not read the folder {folder} in the unused media check", folder);
+                    }
+
                     continue;
                 }
 

@@ -206,6 +206,7 @@ namespace Umbraco.Community.Cleanup.UnusedDictionaryItems
                 .ToList();
 
             var deletedIds = new HashSet<Guid>();
+            var deletedKeys = new List<string>();
             var resultsById = new Dictionary<Guid, DeleteUnusedDictionaryItemResultModel>();
             foreach (Guid id in orderedIds)
             {
@@ -251,9 +252,11 @@ namespace Umbraco.Community.Cleanup.UnusedDictionaryItems
                 {
                     result.Status = DeleteUnusedDictionaryItemStatus.Deleted;
                     deletedIds.Add(id);
+                    deletedKeys.Add(item.ItemKey);
                     foreach (IDictionaryItem descendant in descendants)
                     {
                         deletedIds.Add(descendant.Key);
+                        deletedKeys.Add(descendant.ItemKey);
                     }
 
                     continue;
@@ -279,7 +282,7 @@ namespace Umbraco.Community.Cleanup.UnusedDictionaryItems
             }
 
             int deletedCount = results.Count(x => x.Status == DeleteUnusedDictionaryItemStatus.Deleted);
-            _actionLogger.LogResult("Unused dictionary items", ActionLogger.Deleted, deletedCount, results.Count);
+            _actionLogger.LogResult("Unused dictionary items", ActionLogger.Deleted, deletedCount, results.Count, deletedKeys);
 
             return results;
         }

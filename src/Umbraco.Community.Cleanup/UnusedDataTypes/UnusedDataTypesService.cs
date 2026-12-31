@@ -258,8 +258,12 @@ namespace Umbraco.Community.Cleanup.UnusedDataTypes
                 results.Add(result);
             }
 
-            int deletedCount = results.Count(x => x.Status == DeleteUnusedDataTypeStatus.Deleted);
-            _actionLogger.LogResult("Unused data types", ActionLogger.Deleted, deletedCount, results.Count);
+            List<string> deletedNames = results
+                .Where(x => x.Status == DeleteUnusedDataTypeStatus.Deleted)
+                .Select(x => x.Name ?? x.Id.ToString())
+                .ToList();
+
+            _actionLogger.LogResult("Unused data types", ActionLogger.Deleted, deletedNames.Count, results.Count, deletedNames);
 
             return results;
         }
